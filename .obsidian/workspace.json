@@ -13,13 +13,26 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "测试相关知识/安卓设备ADB控制命令.md",
+                "file": "随笔小记/自动化测试项目框架.md",
+                "mode": "source",
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "cea64b2d67d4eff9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Markdown语法.md",
                 "mode": "source",
                 "source": false
               }
             }
           }
-        ]
+        ],
+        "stacked": true
       }
     ],
     "direction": "vertical"
@@ -85,7 +98,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "测试相关知识/安卓设备ADB控制命令.md",
+                "file": "随笔小记/自动化测试项目框架.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +115,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "测试相关知识/安卓设备ADB控制命令.md",
+                "file": "随笔小记/自动化测试项目框架.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +138,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "测试相关知识/安卓设备ADB控制命令.md"
+                "file": "随笔小记/自动化测试项目框架.md"
               }
             }
           }
@@ -148,19 +161,28 @@
   },
   "active": "fcb50c52cfa1e4f5",
   "lastOpenFiles": [
-    "测试相关知识/车机软件测试行业术语.md",
-    "测试相关知识/YQ软件测试相关架构.md",
-    "测试相关知识/安卓设备ADB控制命令.md",
+    "随笔小记/软件开发流程.md",
+    "随笔小记/自动化测试项目框架.md",
     "随笔小记/培训课金句.md",
-    "测试相关知识/~$动化测试概览.doc",
     "Markdown语法.md",
+    "测试相关知识/YQ软件测试相关架构.md",
+    "我的图库/软件测试能力建设.png",
+    "测试相关知识/自动化测试框架",
+    "测试相关知识/接口测试自动化",
+    "测试相关知识/测试工具概览",
+    "测试相关知识/~$动化测试概览.doc",
+    "测试相关知识/Selenium-Appium端测自动化",
+    "测试相关知识/自动化测试框架/Pytest自动化测试框架",
+    "测试相关知识/自动化测试框架/Robot Framework自动化测试框架",
+    "未命名",
     "Obsidian使用.md",
-    "测试相关知识/自动化测试概览.doc",
+    "测试相关知识/安卓设备ADB控制命令.md",
+    "测试相关知识/车机软件测试行业术语.md",
+    "测试相关知识/自动化测试框架/自动化测试概览.doc",
     "测试相关知识/~$接口测试.docx",
     "测试相关知识/接口测试相关.md",
     "我的图库/Pasted image 20241212143018.jpg",
     "我的图库/Pasted image 20241212142701.jpg",
-    "测试相关知识/接口测试相关知识.docx",
     "我的图库/Pasted image 20241212142935.jpg",
     "我的图库/Pasted image 20241212143208.jpg",
     "我的图库/Pasted image 20241212143200.jpg",
@@ -170,14 +192,9 @@
     "该方法可用于插入链接对象.md",
     "xxx.md",
     "我的图库/车辆报警信息.png",
-    "我的图库/车辆信号获取.png",
-    "我的图库",
-    "创建自己的网站",
     "2024-12-12.md",
     "未命名.canvas",
-    "随笔小记",
     "README.md",
-    "我的第二篇笔记.md",
-    "测试相关知识"
+    "我的第二篇笔记.md"
   ]
 }
