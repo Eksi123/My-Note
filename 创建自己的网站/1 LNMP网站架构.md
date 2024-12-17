@@ -21,7 +21,7 @@ date: 2024-12-16
 **前提条件**：有一个自己的Linux服务器，操作系统一般为centos或unbuntu，权限为root
 
 【1】安装并部署Nginx
-```bash
+```mysql
 step1: 更新nginx官方yum源
 vim /etc/yum.repos.d/nginx.repo
 	[nginx-stable]
@@ -50,7 +50,7 @@ systemctl reload nginx
 
 【2】安装并部署Mysql
 mysql和mariadb基本一致
-```bash
+```mysql
 step1: 安装数据库软件
 yum install mariadb-server mariadb -y
 

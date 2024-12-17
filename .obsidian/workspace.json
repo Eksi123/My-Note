@@ -49,14 +49,14 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Linux命令汇总.md",
+                "file": "创建自己的网站/0 服务器详情.md",
                 "mode": "source",
                 "source": false
               }
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -122,7 +122,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "创建自己的网站/1 LNMP网站架构.md",
+                "file": "Mysql基本命令.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -139,7 +139,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "创建自己的网站/1 LNMP网站架构.md",
+                "file": "Mysql基本命令.md",
                 "linksCollapsed": true,
                 "unlinkedCollapsed": true
               }
@@ -162,7 +162,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "创建自己的网站/1 LNMP网站架构.md"
+                "file": "Mysql基本命令.md"
               }
             }
           }
@@ -183,12 +183,12 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "4d3cb0308790f638",
+  "active": "8fb5ba69d8ffbfc1",
   "lastOpenFiles": [
-    "Mysql基本命令.md",
     "创建自己的网站/1 LNMP网站架构.md",
-    "Linux命令汇总.md",
+    "Mysql基本命令.md",
     "创建自己的网站/0 服务器详情.md",
+    "Linux命令汇总.md",
     "随笔小记/迭代流转状态.md",
     "我的图库/YQ相关/流转状态.png",
     "测试相关知识/UI端测试与自动化/YQ端侧自动化测试框架.md",

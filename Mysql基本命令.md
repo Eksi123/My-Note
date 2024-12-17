@@ -148,3 +148,16 @@ select table_a.variable1, table_b.variable2 from table_a right join table_b
 select table_a.variable1, table_b.variable2 from table_a full join table_b
 	on table_a.variable==table_b.variable; 
 ```
+
+### Mysqladmin
+`mysqladmin` 是一个命令行工具，用于管理 MySQL 和 MariaDB 数据库服务器（两者几乎一致），在linux终端命令行上，可无需登陆mysql直接利用mysqladmin来控制数据库，常见命令如下
+```mysql
+mysqladmin -u root -p status 
+显示服务器的状态信息，包括运行时间、线程数、创建的临时表等。
+
+mysqladmin -u root -p shutdown
+关闭数据库服务器
+
+mysqladmin -u root -p password 'new_password'
+设置 root 用户的新密码
+```
