@@ -26,3 +26,5 @@ git clone 粘贴复制的SSH地址 #克隆远程仓库
 git pull
 
 git add xxx / commit -m "xx" / git push
+
+git fetch origin /  git reset --hard origin/master 
