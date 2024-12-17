@@ -18,12 +18,50 @@ date: 2024-12-16
 
 ### LNMP部署方法
 
-**前提条件**：有一个自己的Linux服务器，操作系统一般为centos或unbuntu
+**前提条件**：有一个自己的Linux服务器，操作系统一般为centos或unbuntu，权限为root
 
 【1】安装并部署Nginx
+```bash
+step1: 更新nginx官方yum源
+vim /etc/yum.repos.d/nginx.repo
+	[nginx-stable]
+	name=nginx stable repo
+	baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
+	gpgcheck=1
+	enabled=1
+	gpgkey=https://nginx.org/keys/nginx_signing.key
 
+step2: yum安装nginx软件
+yum install -y nginx
+
+step3: 启动nginx服务,检查服务是否安装正确
+systemctl start nginx
+systemctl enable nginx
+采用ip地址访问nginx服务
+
+step4：修改nginx进程所有者为xxx
+useradd -s /sbin/nologin -M xxx
+vim /etc/nginx/nginx.conf 
+	user  xxx;
+
+step5：重新加载nginx配置文件
+systemctl reload nginx
+```
 
 【2】安装并部署Mysql
+mysql和mariadb基本一致
+```bash
+step1: 安装数据库软件
+yum install mariadb-server mariadb -y
+
+step2: 启动数据库服务
+systemctl start mariadb.service 
+systemctl enable mariadb.service
+
+step3: 给mysql数据库服务设置密码
+mysqladmin -u root  password '123456' --- 设置密码   
+mysql -u root -p123456
+```
 
 【3】安装Php
 

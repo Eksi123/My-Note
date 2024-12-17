@@ -72,3 +72,13 @@ shutdown -h：关机命令
 shutdown -r：重启命令，使用方法同上
 ```
 
+### 应用控制
+```powershell
+systemctl status xxx: 查看某服务状态
+systemctl start xxx: 开启某服务
+systemctl restart xxx: 重启某服务
+systemctl stop xxx: 关闭某服务
+systemctl enable xxx: 设某服务为开机自启动
+systemctl disable xxx: 阻止某服务开机自启动
+systemctl reload nginx： 重新加载某服务的配置文件，而不需要停止和重启服务
+```

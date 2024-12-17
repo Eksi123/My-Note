@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "ff477c81ef7fe854",
+        "id": "c2820a36b190b9f0",
         "type": "tabs",
         "children": [
           {
-            "id": "0b791aa7a2a75774",
+            "id": "b3d5f6c0f4611ce0",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -20,12 +20,36 @@
             }
           },
           {
-            "id": "06a083e2561b9e52",
+            "id": "4d3cb0308790f638",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "测试相关知识/接口测试与自动化/接口基本知识.md",
+                "file": "创建自己的网站/1 LNMP网站架构.md",
+                "mode": "source",
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "8fb5ba69d8ffbfc1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Mysql基本命令.md",
+                "mode": "source",
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "7a56848c7f1c184a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Linux命令汇总.md",
                 "mode": "source",
                 "source": false
               }
@@ -98,7 +122,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "测试相关知识/接口测试与自动化/接口基本知识.md",
+                "file": "创建自己的网站/1 LNMP网站架构.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -115,8 +139,8 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "测试相关知识/接口测试与自动化/接口基本知识.md",
-                "linksCollapsed": false,
+                "file": "创建自己的网站/1 LNMP网站架构.md",
+                "linksCollapsed": true,
                 "unlinkedCollapsed": true
               }
             }
@@ -138,7 +162,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "测试相关知识/接口测试与自动化/接口基本知识.md"
+                "file": "创建自己的网站/1 LNMP网站架构.md"
               }
             }
           }
@@ -159,18 +183,32 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "06a083e2561b9e52",
+  "active": "4d3cb0308790f638",
   "lastOpenFiles": [
+    "Mysql基本命令.md",
+    "创建自己的网站/1 LNMP网站架构.md",
+    "Linux命令汇总.md",
     "创建自己的网站/0 服务器详情.md",
+    "随笔小记/迭代流转状态.md",
+    "我的图库/YQ相关/流转状态.png",
+    "测试相关知识/UI端测试与自动化/YQ端侧自动化测试框架.md",
+    "测试相关知识/接口测试与自动化/YQ接口自动化测试框架.md",
+    "我的图库/YQ相关/接口自动化测试框架.png",
+    "测试相关知识/测试工具概览/Selenium自动化测试工具.md",
+    "测试相关知识/测试工具概览/Appium自动化测试工具.md",
+    "测试相关知识/~$动化测试概览.doc",
+    "测试相关知识/自动化测试框架.md",
+    "测试相关知识/测试基础知识.md",
+    "测试相关知识/车机软件测试行业术语.md",
+    "测试相关知识/YQ软件相关架构.md",
     "测试相关知识/接口测试与自动化/接口基本知识.md",
+    "测试相关知识/安卓设备ADB控制命令.md",
+    "我的图库/YQ相关/端侧自动化测试架构.png",
     "我的图库/YQ相关/URL介绍.png",
     "测试相关知识/接口测试与自动化/~$测试相关知识.docx",
-    "测试相关知识/测试基础知识.md",
-    "创建自己的网站/1 LNMP网站架构.md",
     "我的图库/网站搭建/LNMP工作原理.png",
     "我的图库/网站搭建/LNMP工作原理.png.crdownload",
     "git基本命令.md",
-    "Linux命令汇总.md",
     "我的图库/网站搭建/linux文件架构.jpg",
     "我的图库/网站搭建/linux文件架构.jpg.crdownload",
     "我的图库/其他",
@@ -178,30 +216,21 @@
     "我的图库/YQ相关/车辆报警信息.png",
     "我的图库/YQ相关",
     "我的图库/YQ相关/项目开发上线流程.jpg",
-    "测试相关知识/车机软件测试行业术语.md",
-    "我的图库/YQ相关/流转状态.png",
-    "测试相关知识/YQ软件测试相关架构.md",
-    "测试相关知识/安卓设备ADB控制命令.md",
     "我的图库/YQ相关/测试用例设计.png",
     "我的图库/测试用例设计.png.crdownload",
     "Markdown语法.md",
     "随笔小记/小说构思.md",
-    "随笔小记/自动化测试项目框架.md",
     "随笔小记/软件开发流程.md",
     "随笔小记/培训课金句.md",
     "我的图库/YQ相关/软件测试能力建设.png",
     "测试相关知识/自动化测试框架",
     "测试相关知识/接口测试与自动化",
-    "测试相关知识/测试工具概览",
     "Obsidian使用.md",
     "测试相关知识/接口测试相关.md",
-    "我的图库/Pasted image 20241212143018.jpg",
-    "我的图库/Pasted image 20241212142701.jpg",
     "该方法可用于插入链接对象.md",
     "xxx.md",
     "2024-12-12.md",
     "未命名.canvas",
-    "README.md",
-    "我的第二篇笔记.md"
+    "README.md"
   ]
 }
