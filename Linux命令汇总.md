@@ -46,16 +46,20 @@ tar -xvf xx.tar -C dir：解压xx.tar至指定文件夹
 *类似压缩和解压还有zip, rar等
 ```
 
-### **软件下载与更新**
+### **应用下载与更新**
 ```powershell
 yum是linux中非常便捷好用的应用管理器，其基本命令如下：
-yum list：查看yum中安装的所有应用
-yum list
+yum repolist：查看系统中配置的软件仓库
+yum list：查看yum中所有可安装的应用包
+yum list inistalled: 查看已经安装的所有应用
 yum -y install 应用名：下载应用并回复yes
 yum -y update 应用名：更新应用并回复yes
 yum -y remove 应用名：卸载应用并回复yes
+yum clear all: 清除缓存
 
-ps aux | grep xxx: 查找应用xxx的进程信息
+与yum用法类似的是Linux中内置的dnf应用管理器
+
+rpm -qa:查看已安装的软件（应用）
 rpm -qa xxx: 查找某软件（应用）包是否安装
 rpm -ql xxx: 查找软件（应用）xxx的文件列表
 ```
@@ -72,7 +76,10 @@ shutdown -h：关机命令
 shutdown -r：重启命令，使用方法同上
 ```
 
-### 应用控制
+### 后台服务管理
+在Linux中，应用、服务和进程的关系为：
+- **应用**是指为用户或系统执行特定功能的软件，**服务**是一种特殊的应用，通常在后台运行，提供特定的功能或接口，如Web服务器、数据库服务器等
+- **进程**是操作系统进行资源分配和调度的基本单位，是**应用**运行的实体，一个应用可开启多个进程
 ```powershell
 systemctl status xxx: 查看某服务状态
 systemctl start xxx: 开启某服务
@@ -81,4 +88,26 @@ systemctl stop xxx: 关闭某服务
 systemctl enable xxx: 设某服务为开机自启动
 systemctl disable xxx: 阻止某服务开机自启动
 systemctl reload nginx： 重新加载某服务的配置文件，而不需要停止和重启服务
+
+如果是启动普通的应用，一般通过图形化界面GUI来实现，或者直接命令行输入应用名称（如 vim）
+```
+
+### 进程管理
+```Powershell
+ps aux: 显示当前运行的进程信息，输出信息如下
+
+USER：进程所有者的用户名称。
+PID：进程ID。
+%CPU：该进程占用的CPU百分比。
+%MEM：该进程占用的内存百分比。
+VSZ：该进程使用的虚拟内存大小，单位为KB。
+RSS：该进程占用的常驻集大小，单位为KB。
+TTY：该进程所在的终端。
+STAT：进程状态。
+START：进程启动的时间。
+TIME：自进程启动以来，累计占用CPU的时间。
+COMMAND：启动该进程的命令。
+
+ps aux | grep xxx: 查看某进程xxx的信息
+kill PID: 杀死某进程，PID为进程号
 ```

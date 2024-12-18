@@ -23,7 +23,7 @@ date: 2024-12-16
 【1】安装并部署Nginx
 ```mysql
 step1: 更新nginx官方yum源
-vim /etc/yum.repos.d/nginx.repo
+vim /etc/yum.repos.d/nginx.repo # 进入vim编辑器
 	[nginx-stable]
 	name=nginx stable repo
 	baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
@@ -35,12 +35,12 @@ step2: yum安装nginx软件
 yum install -y nginx
 
 step3: 启动nginx服务,检查服务是否安装正确
-systemctl start nginx
-systemctl enable nginx
+systemctl start nginx # 启动nginx服务
+systemctl enable nginx # 设nginx服务为开机自启动
 采用ip地址访问nginx服务
 
 step4：修改nginx进程所有者为xxx
-useradd -s /sbin/nologin -M xxx
+useradd -s /sbin/nologin -M xxx # 修改进程所有者
 vim /etc/nginx/nginx.conf 
 	user  xxx;
 
@@ -59,10 +59,77 @@ systemctl start mariadb.service
 systemctl enable mariadb.service
 
 step3: 给mysql数据库服务设置密码
-mysqladmin -u root  password '123456' --- 设置密码   
+mysqladmin -u root  password '123456' # 设置密码   
 mysql -u root -p123456
 ```
 
 【3】安装Php
+```mysql
+step1: 添加并更新 epel 源
+dnf -y install epel-release
+dnf update epel-release
 
-【4】安装WordPress
+step2:删除缓存的无用软件包并更新软件源
+dnf clean all
+dnf makecache
+
+step3:启动 PHP 7.3 模块，安装所需 PHP 应用
+dnf module enable php:7.3
+dnf install php php-curl php-dom php-exif php-fileinfo php-fpm php-gd php-hash php-json php-mbstring php-mysqli php-openssl php-pcre php-xml libsodium
+
+step4:编写配置文件,修改php进程所有者为xxx,与nginx一致
+vim /etc/php-fpm.d/www.conf
+user = xxx
+group = xxx
+
+step5:启动php服务
+systemctl start php-fpm
+systemctl enable php-fpm
+```
+
+【4】Nginx+Php建立联系
+```mysql
+step1:编辑配置文件，将nginx和php联系起来
+vim /etc/nginx/conf.d/default.conf
+	server {
+	    listen       80;
+	    server_name  localhost;
+	    location / {
+	        root   /usr/share/nginx/html;
+	        index  index.html index.htm;
+	    }
+	    error_page   500 502 503 504  /50x.html;
+	    location = /50x.html {
+	        root   /usr/share/nginx/html;
+	    }
+	    location ~ \.php$ {   #把下面所有注释取消
+	        root           /usr/share/nginx/html;  #修改站点目录
+	        fastcgi_pass   127.0.0.1:9000;
+	        fastcgi_index  index.php;
+	        fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;  #修改配置
+	        include        fastcgi_params;
+	    }
+	}
+
+step2:测试访问php文件
+vim /usr/share/nginx/html/test_php.php
+	<?php
+	phpinfo();
+	?>
+
+采用ip地址+文件名 访问nginx服务
+http://xxx/test_php.php
+```
+
+
+【5】安装WordPress
+
+
+
+```python
+vim /usr/share/nginx/html/test_php.php
+``````python
+<?php
+phpinfo();
+?>
+```
