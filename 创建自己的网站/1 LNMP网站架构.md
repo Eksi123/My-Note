@@ -39,10 +39,10 @@ systemctl start nginx # 启动nginx服务
 systemctl enable nginx # 设nginx服务为开机自启动
 采用ip地址访问nginx服务
 
-step4：修改nginx进程所有者为xxx
-useradd -s /sbin/nologin -M xxx # 修改进程所有者
+step4：修改nginx进程所有者为www
+useradd -s /sbin/nologin -M www # 修改进程所有者
 vim /etc/nginx/nginx.conf 
-	user  xxx;
+	user  www;
 
 step5：重新加载nginx配置文件
 systemctl reload nginx
@@ -125,11 +125,3 @@ http://xxx/test_php.php
 【5】安装WordPress
 
 
-
-```python
-vim /usr/share/nginx/html/test_php.php
-``````python
-<?php
-phpinfo();
-?>
-```

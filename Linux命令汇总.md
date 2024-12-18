@@ -89,6 +89,10 @@ systemctl enable xxx: 设某服务为开机自启动
 systemctl disable xxx: 阻止某服务开机自启动
 systemctl reload nginx： 重新加载某服务的配置文件，而不需要停止和重启服务
 
+systemctl stop firewalld：关闭防火墙
+systemctl disable firewalld：禁止防火墙自启动
+
+
 如果是启动普通的应用，一般通过图形化界面GUI来实现，或者直接命令行输入应用名称（如 vim）
 ```
 
