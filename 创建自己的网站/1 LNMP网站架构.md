@@ -22,30 +22,35 @@ date: 2024-12-16
 
 【1】安装并部署Nginx
 ```mysql
-step1: 更新nginx官方yum源
-vim /etc/yum.repos.d/nginx.repo # 进入vim编辑器
-	[nginx-stable]
-	name=nginx stable repo
-	baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
-	gpgcheck=1
-	enabled=1
-	gpgkey=https://nginx.org/keys/nginx_signing.key
+step1: yum安装nginx软件
+dnf -y install http://nginx.org/packages/centos/8/x86_64/RPMS/nginx-1.18.0-1.el8.ngx.x86_64.rpm
+nginx -v
 
-step2: yum安装nginx软件
-yum install -y nginx
+step2：修改/etc/nginx/conf.d/nginx.conf 文件，进而与php联动
+vim /etc/nginx/conf.d/default.conf
+{修改一}
+    location / {
+        root   /usr/share/nginx/html;
+        index  index.html index.htm index.php;  # 增加index.php
+    }
 
-step3: 启动nginx服务,检查服务是否安装正确
-systemctl start nginx # 启动nginx服务
-systemctl enable nginx # 设nginx服务为开机自启动
-采用ip地址访问nginx服务
+{修改二} 取消下面这段代码的注释
+    location ~ \.php$ {  
+        root           /usr/share/nginx/html;  # 改动1
+        fastcgi_pass   unix:/run/php-fpm/www.sock; # 改动2
+        fastcgi_index  index.php;
+        fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name; #改动3
+        include        fastcgi_params;
+    }
 
-step4：修改nginx进程所有者为www
-useradd -s /sbin/nologin -M www # 修改进程所有者
+step4：修改/etc/nginx/nginx.conf文件中的user为www
 vim /etc/nginx/nginx.conf 
 	user  www;
 
-step5：重新加载nginx配置文件
-systemctl reload nginx
+step4：启动nginx服务,检查服务是否正常
+systemctl start nginx
+systemctl enable nginx
+采用http://IP地址的方式访问nginx服务，如果有Welcome to nginx!就说明成功了
 ```
 
 【2】安装并部署Mysql
@@ -77,51 +82,32 @@ step3:启动 PHP 7.3 模块，安装所需 PHP 应用
 dnf module enable php:7.3
 dnf install php php-curl php-dom php-exif php-fileinfo php-fpm php-gd php-hash php-json php-mbstring php-mysqli php-openssl php-pcre php-xml libsodium
 
-step4:编写配置文件,修改php进程所有者为xxx,与nginx一致
+step4:编写配置文件,修改php进程所有者为www
 vim /etc/php-fpm.d/www.conf
-user = xxx
-group = xxx
+user = www
+group = www
 
 step5:启动php服务
 systemctl start php-fpm
 systemctl enable php-fpm
+
+step6:验证php与nginx联动是否正常
+echo "<?php phpinfo(); ?>" >> /usr/share/nginx/html/index.php
+采用http://IP地址/index.php的方式访问，如果出现php version就说明正常
 ```
 
-【4】Nginx+Php建立联系
-```mysql
-step1:编辑配置文件，将nginx和php联系起来
-vim /etc/nginx/conf.d/default.conf
-	server {
-	    listen       80;
-	    server_name  localhost;
-	    location / {
-	        root   /usr/share/nginx/html;
-	        index  index.html index.htm;
-	    }
-	    error_page   500 502 503 504  /50x.html;
-	    location = /50x.html {
-	        root   /usr/share/nginx/html;
-	    }
-	    location ~ \.php$ {   #把下面所有注释取消
-	        root           /usr/share/nginx/html;  #修改站点目录
-	        fastcgi_pass   127.0.0.1:9000;
-	        fastcgi_index  index.php;
-	        fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;  #修改配置
-	        include        fastcgi_params;
-	    }
-	}
 
-step2:测试访问php文件
-vim /usr/share/nginx/html/test_php.php
-	<?php
-	phpinfo();
-	?>
-
-采用ip地址+文件名 访问nginx服务
-http://xxx/test_php.php
 ```
 
 
 【5】安装WordPress
 
 
+
+```python
+vim /usr/share/nginx/html/test_php.php
+``````python
+<?php
+phpinfo();
+?>
+```

@@ -18,6 +18,7 @@ vim file: 用于查看编辑文件（目前感觉使用不多），默认进入�
 	编辑模式：命令模式下+i (insert) 在光标之前插入内容；命令模式下+a (append) 在光标之后插入内容，esc退出编辑
 	退出：输入:wq+enter 保存内容，输入:q! +enter 不保存内容，输入:q +enter退出，输入:! +enter强制退出
 cat file: 仅查看文件
+ctrl + c：退出查看页面（包括文件，日志等）
 grep xxx file: 在文件中查找字符xxx
 more/less file: 多行文件分页查看
 find file:查找文件（夹）
@@ -28,6 +29,7 @@ find file:查找文件（夹）
 ```powershell
 touch file：创建文件 
 rm file：删除文件
+rm -rf file：无条件删除文件，并且不会询问，不会放入回收站！
 mkdir dir/dir1：在当前目录下创建文件夹（允许多级创建）
 rmdir dir/dir1：删除空文件夹
 
@@ -37,7 +39,7 @@ mv file  dir：移动文件至文件夹
 mv file  ./file1：将file重命名为file1
 mv dir1  dir：移动文件夹至另一文件夹
 
-find -name file/dir：搜索文件（夹）所在路径
+find / -name file/dir：搜索文件（夹）所在路径
 grep ‘匹配项’ file：搜索文件内所匹配内容
 
 tar -cvf xx.tar file/dir：把文件（夹）压缩为xx.tar
@@ -88,9 +90,11 @@ systemctl stop xxx: 关闭某服务
 systemctl enable xxx: 设某服务为开机自启动
 systemctl disable xxx: 阻止某服务开机自启动
 systemctl reload nginx： 重新加载某服务的配置文件，而不需要停止和重启服务
+systemctl list-unit-files --type=service：查看所有服务的启动状态
 
+systemctl start firewalld：开启防火墙
 systemctl stop firewalld：关闭防火墙
-systemctl disable firewalld：禁止防火墙自启动
+firewall-cmd --zone=public --add-port=80/tcp --permanent: 允许80端口的流量通过防火墙
 
 
 如果是启动普通的应用，一般通过图形化界面GUI来实现，或者直接命令行输入应用名称（如 vim）
