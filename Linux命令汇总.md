@@ -119,3 +119,14 @@ COMMAND：启动该进程的命令。
 ps aux | grep xxx: 查看某进程xxx的信息
 kill PID: 杀死某进程，PID为进程号
 ```
+
+### 用户、权限和进程所有者
+```powershell
+
+```
+
+
+### 防火墙、端口与网关
+```powershell
+
+```
