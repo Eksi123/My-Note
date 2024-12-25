@@ -120,7 +120,7 @@ ps aux | grep xxx: 查看某进程xxx的信息
 kill PID: 杀死某进程，PID为进程号
 ```
 
-### 用户、权限和进程所有者
+### 用户、文件权限和进程所有者
 ```powershell
 
 ```

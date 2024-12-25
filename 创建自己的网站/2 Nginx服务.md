@@ -43,3 +43,5 @@ nginx+php联动出问题，可能的几个原因
 （1）fastcgi_pass制定了php的访问方式，需对齐
 （2）nginx和php的user需对齐
 （3）nginx访问权限问题
+（4）/run/php-fpm/www.sock文件不存在
+（5）文件权限总是会被复原
