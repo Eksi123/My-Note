@@ -37,7 +37,8 @@ vim /etc/nginx/conf.d/default.conf
 {修改二} 取消下面这段代码的注释
     location ~ \.php$ {  
         root           /usr/share/nginx/html;  # 改动1
-        fastcgi_pass   unix:/run/php-fpm/www.sock; # 改动2
+        # fastcgi_pass   127.0.0.1:9000; # 端口监听
+        fastcgi_pass   unix:/var/run/php-fpm/www.sock; # 套接字监听 # 改动2
         fastcgi_index  index.php;
         fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name; #改动3
         include        fastcgi_params;
@@ -86,6 +87,9 @@ step4:编写配置文件,修改php进程所有者为www
 vim /etc/php-fpm.d/www.conf
 user = www
 group = www
+……
+;listen = 127.0.0.1:9000
+listen = /var/run/php-fpm/www.sock
 
 step5:启动php服务
 systemctl start php-fpm
@@ -96,10 +100,22 @@ echo "<?php phpinfo(); ?>" >> /usr/share/nginx/html/index.php
 采用http://IP地址/index.php的方式访问，如果出现php version就说明正常
 ```
 
+访问.php动态页面文件，常见问题及解决思路：
+（1）访问失败，提示无网络：可能是Nginx服务器未正常启动 / 网关被卡住
+（2）文件不存在：资源文件被删除或迁移 / 资源访问路径不对 / 资源访问权限不对
+（3）错误页面：nginx和php配置文件中用户名不统一 / fastcgi_pass和listen未对应上 / 配置文件访问权限不对
+
+访问报错时，首先应该
+（1）查看nginx和php服务器是否正常启动  systemctl status nginx / php-fpm
+（2）未启动，查看配置文件是否有误  nginx -t / php-fpm -t
+（3）已启动，查看日志提示信息 
+tail -f /var/log/nginx/error.log     /   tail -f /var/log/php-fpm/www-error.log
+
+php监听端口或套接字文件
+（1）监听端口：通过网络来实现nginx和php联动，适用于多台计算机间的服务器联动，但需要考虑网络延迟、网络安全和防火墙设置
+（2）监听套接字文件：通过Unix 域套接字来实现nginx和php联动，适用于一台计算机的服务器联动，但需要确保文件权限正确设置
 
 ```
-
-
 【5】安装WordPress
 
 

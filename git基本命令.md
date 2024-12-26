@@ -27,4 +27,4 @@ git pull
 
 git add xxx / commit -m "xx" / git push
 
-git fetch origin /  git reset --hard origin/master 
+git fetch origin /  git reset --hard origin/master   # 强制覆盖
