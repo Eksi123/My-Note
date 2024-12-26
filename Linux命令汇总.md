@@ -97,8 +97,7 @@ systemctl disable xxx: 阻止某服务开机自启动
 systemctl reload nginx： 重新加载某服务的配置文件，而不需要停止和重启服务
 systemctl list-unit-files --type=service：查看所有服务的启动状态
 
-
-如果是启动普通的应用，一般通过图形化界面GUI来实现，或者直接命令行输入应用名称（如 vim）
+如果是启动普通的应用，一般通过图形化界面GUI来实现，也可直接命令行输入应用名称或者执行文件来启动
 ```
 #### 进程管理
 ```Powershell
@@ -123,18 +122,21 @@ kill PID: 杀死某进程，PID为进程号
 
 ### 用户、资源权限和进程所有者
 - **用户**指linux系统中的账户，基于自身权限可实现登陆系统、操作应用或编辑文件等，每个用户都有唯一的用户名和用户ID（UID），可以属于一个或多个用户组（Group）
-- 资源权限指
+- **资源权限**指linux系统中文件和文件夹的编辑权限，包括读(read)、写(write)和执行(execute)权限，资源权限属于拥有者（关联的**用户**）和所属组（关联的用户组）
 - **进程所有者**指启动该进程的**用户**，进程的权限继承于所有者（用户）的权限，每个进程都有一个所有者（用户）
-#### 用户管理
+#### 用户及权限管理
 ```powershell
 su username：切换用户，如果是切换到root用户需要输入密码。Ctrl+d退出当前用户
 sudo + 执行命令 + 输入当前用户密码：临时使用root权限
 useradd username + passwd username（需重复输入密码）：在root用户或root权限下可创建新用户
-userdel -r username：在root用户或root权限下删除用户及文件目录
+userdel username：在root用户或root权限下删除用户及文件目录
 ```
 
 
 ### 防火墙、端口与网关
+- 防火墙
+- 端口
+- 网关
 ```powershell
 systemctl start firewalld：开启防火墙
 systemctl stop firewalld：关闭防火墙
