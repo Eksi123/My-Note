@@ -36,11 +36,11 @@ vim /etc/nginx/conf.d/default.conf
 
 {修改二} 取消下面这段代码的注释
     location ~ \.php$ {  
-        root           /usr/share/nginx/html;  # 改动1
+        root           /usr/share/nginx/html;  # 项目文件存储地址 # 改动1
         # fastcgi_pass   127.0.0.1:9000; # 端口监听
         fastcgi_pass   unix:/var/run/php-fpm/www.sock; # 套接字监听 # 改动2
         fastcgi_index  index.php;
-        fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name; #改动3
+        fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name; # 改动3
         include        fastcgi_params;
     }
 
@@ -113,7 +113,7 @@ tail -f /var/log/nginx/error.log     /   tail -f /var/log/php-fpm/www-error.log
 
 php监听端口或套接字文件
 （1）监听端口：通过网络来实现nginx和php联动，适用于多台计算机间的服务器联动，但需要考虑网络延迟、网络安全和防火墙设置
-（2）监听套接字文件：通过Unix 域套接字来实现nginx和php联动，适用于一台计算机的服务器联动，但需要确保文件权限正确设置
+（2）监听套接字文件：通过Unix 域套接字来实现nginx和php联动，适用于一台计算机内的服务器联动，但需要确保文件权限正确设置
 
 ```
 【5】安装WordPress

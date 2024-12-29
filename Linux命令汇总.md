@@ -176,4 +176,8 @@ sudo chown user:group xxx: 修改xxx文件的所有者:所属组为user:group
 systemctl start firewalld：开启防火墙
 systemctl stop firewalld：关闭防火墙
 firewall-cmd --zone=public --add-port=80/tcp --permanent: 允许80端口的流量通过防火墙
+
+iptables 
+firewall
+
 ```
