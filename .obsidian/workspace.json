@@ -4,19 +4,15 @@
     "type": "split",
     "children": [
       {
-        "id": "63a21d1e7542e2db",
+        "id": "ab2c00dbef9b44a8",
         "type": "tabs",
         "children": [
           {
-            "id": "6801e515d8ff99b6",
+            "id": "782f24e038a8f3ba",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Linux命令汇总.md",
-                "mode": "source",
-                "source": false
-              }
+              "type": "empty",
+              "state": {}
             }
           }
         ]
@@ -85,7 +81,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Linux命令汇总.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +97,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Linux命令汇总.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -124,9 +118,7 @@
             "type": "leaf",
             "state": {
               "type": "outline",
-              "state": {
-                "file": "Linux命令汇总.md"
-              }
+              "state": {}
             }
           }
         ]
@@ -146,11 +138,12 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "6801e515d8ff99b6",
+  "active": "782f24e038a8f3ba",
   "lastOpenFiles": [
-    "我的图库/网站搭建/防火墙区域.png",
-    "Linux命令汇总.md",
+    "随笔小记/小说构思.md",
     "创建自己的网站/2 网络那些事儿.md",
+    "Linux命令汇总.md",
+    "我的图库/网站搭建/防火墙区域.png",
     "创建自己的网站/1 LNMP网站架构.md",
     "创建自己的网站/0 服务器详情.md",
     "git基本命令.md",
@@ -173,7 +166,6 @@
     "测试相关知识/UI端测试与自动化",
     "我的图库/YQ相关/端侧自动化测试架构.png",
     "我的图库/YQ相关/接口自动化测试框架.png",
-    "随笔小记/小说构思.md",
     "测试相关知识/测试基础知识.md",
     "测试相关知识/接口测试与自动化/接口测试相关知识.docx",
     "测试相关知识/接口测试与自动化/接口基本知识.md",
