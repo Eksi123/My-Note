@@ -181,15 +181,42 @@ systemctl stop firewalld：关闭防火墙
 systemctl enable firewalld：设置防火墙为开机自启
 systemctl status firewalld: 查看防火墙状态
 
-firewall-cmd --get-zones：查看防火墙区域（应用场景）
-firewall-cmd --get-default-zone：查看默认
+firewall-cmd --get-zones：查看所有防火墙区域（每个区域可以理解为一套防火墙规则）
+firewall-cmd --get-default-zone：查看默认防火墙区域（未指定区域的网络接口采用默认防火墙区域的规则）
+firewall-cmd --set-default-zone=public：设置默认区域为public
+firewall-cmd --get-active-zones：查看所有已激活启用的防火墙区域及对应网络接口
+firewall-cmd --list-all --zone=public：查看指定区域下的防火墙规则
+	public (active) 区域的名称为public，状态为active激活
+	target: default	采用流量的默认处理方式，通常为DROP或REJECT，取决于区域配置
+	interfaces: eth0 分配给该区域的网络接口（网卡）
+	services: cockpit dhcpv6-client ssh 分配给该区域的服务，包括cockpit、ssh等
+	ports: 80 除了通过服务允许的端口外，无其他允许端口
+	protocols: 除了通过服务允许的协议外，无其他允许协议
+	……
+firewall-cmd --list-all：查看默认防火墙区域的规则
+firewall-cmd --new-zone --zone=myzone：创建新的防火墙区域
+firewall-cmd --delete-zone --zone=myzone：删除防火墙区域
 
-区域
-规则
-网卡
-服务
+ip addr：查看所有网络接口（网卡）
+	以太网接口：即有线网络接口或者说物理网络接口，如eth0、eth1、enp3s0等
+	无线网络接口：如wlan0、wlp3s0、wlp2s0
+	环回接口：用于各进程在本机上的相互通信，接口为lo
+	虚拟接口：完全由软件模拟的接口，可用于容器或虚拟机之间的通信，如vethX
+	虚拟局域网接口：在以太网基础上创建的虚拟接口，广泛应用于企业网络、校园网络等，如eth0.10
+firewall-cmd --get-zone-of-interface=xxx：查看xxx网络接口对应的防火墙区域
+firewall-cmd --add-interface=xxx --zone=public：将xxx网络接口添加到public区域下
+firewall-cmd --change-interface=xxx --zone=myzone：将xxx网络接口修改到myzone区域下
+firewall-cmd --remove-interface=xxx --zone=myzone：将xxx网络接口移出myzone区域下
 
-firewall-cmd --zone=public --add-port=80/tcp --permanent: 允许80端口的流量通过防火墙
+firewall-cmd --get-services：查看所有可用的服务
+	服务是firewalld中用于定义一组特定的网络端口和协议的集，通常对应于特定的应用程序或协议，例如http、https、ssh、ftp等。
+firewall-cmd --add-service=http --zone=public：添加http服务到public区域
+firewall-cmd --remove-service=http --zone=public：将http服务移出public区域
+firewall-cmd --add-port=80/tcp --zone=public : 允许80端口的流量通过public区域
+firewall-cmd --remove-port=80/tcp --zone=public : 将80端口移出public区域
+firewall-cmd --add-protocol=ipv6-icmp --zone=public：允许ipv6-icmp协议的流量通过 public区域
+firewall-cmd --remove-protocol=ipv6-icmp --zone=public：将ipv6-icmp协议移出public区域
 
-
+firewall-cmd --permanent xxx：以上修改防火墙配置的方法会立即生效，直到防火墙或系统重启后失效。若加上--permanent语句，则在重启防火墙配置后会永久生效
+firewall-cmd --reload：修改防火墙配置后，重新加载
 ```
