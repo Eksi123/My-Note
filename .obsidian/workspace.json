@@ -4,21 +4,31 @@
     "type": "split",
     "children": [
       {
-        "id": "ab2c00dbef9b44a8",
+        "id": "302ea66a932cb0e9",
         "type": "tabs",
         "children": [
           {
-            "id": "782f24e038a8f3ba",
+            "id": "975264c1e85ec660",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "随笔小记/小说构思.md",
+                "file": "创建自己的网站/2 网络那些事儿.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "小说构思"
+              }
+            }
+          },
+          {
+            "id": "1be58b5c7d7c67ce",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Linux命令汇总.md",
+                "mode": "source",
+                "source": false
+              }
             }
           }
         ]
@@ -41,9 +51,7 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+              }
             }
           },
           {
@@ -58,9 +66,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -68,9 +74,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -93,7 +97,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "随笔小记/小说构思.md",
+                "file": "创建自己的网站/2 网络那些事儿.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -101,9 +105,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "小说构思 的反向链接列表"
+              }
             }
           },
           {
@@ -112,12 +114,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "随笔小记/小说构思.md",
+                "file": "创建自己的网站/2 网络那些事儿.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "小说构思 的出链列表"
+              }
             }
           },
           {
@@ -128,9 +128,7 @@
               "state": {
                 "sortOrder": "frequency",
                 "useHierarchy": true
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+              }
             }
           },
           {
@@ -139,10 +137,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "随笔小记/小说构思.md"
-              },
-              "icon": "lucide-list",
-              "title": "小说构思 的大纲"
+                "file": "创建自己的网站/2 网络那些事儿.md"
+              }
             }
           }
         ]
@@ -162,20 +158,22 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "782f24e038a8f3ba",
+  "active": "975264c1e85ec660",
   "lastOpenFiles": [
-    "创建自己的网站/2 网络那些事儿.md",
-    "创建自己的网站/1 LNMP网站架构.md",
-    "随笔小记/小说构思.md",
+    "我的图库/其他/TCP计算机网络层次结构.png",
     "Linux命令汇总.md",
+    "创建自己的网站/2 网络那些事儿.md",
+    "随笔小记/主持会议.md",
+    "Markdown语法.md",
+    "Mysql基本命令.md",
+    "git基本命令.md",
+    "Obsidian使用.md",
+    "随笔小记/小说构思.md",
+    "创建自己的网站/1 LNMP网站架构.md",
     "我的图库/网站搭建/防火墙区域.png",
     "创建自己的网站/0 服务器详情.md",
-    "git基本命令.md",
-    "Markdown语法.md",
     "创建自己的网站/2 各服务器介绍.md",
-    "Obsidian使用.md",
     "创建自己的网站/2 防火墙、端口与网关.md",
-    "Mysql基本命令.md",
     "随笔小记/迭代流转状态.md",
     "随笔小记/培训课金句.md",
     "随笔小记/软件开发流程.md",
@@ -202,12 +200,10 @@
     "我的图库/YQ相关/软件测试能力建设.png",
     "我的图库/YQ相关/车辆报警信息.png",
     "我的图库/YQ相关/车辆信号获取.png",
-    "我的图库/YQ相关/车辆信号与智能推荐.png",
     "我的图库/YQ相关",
     "创建自己的网站",
     "测试相关知识/接口测试自动化/接口测试相关知识.docx",
     "随笔小记/自动化测试项目框架.md",
-    "测试相关知识/安卓设备ADB控制命令.md",
-    "测试相关知识/车机软件测试行业术语.md"
+    "测试相关知识/安卓设备ADB控制命令.md"
   ]
 }
