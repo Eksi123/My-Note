@@ -31,7 +31,8 @@
               }
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -97,7 +98,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "创建自己的网站/2 网络那些事儿.md",
+                "file": "Linux命令汇总.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -114,7 +115,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "创建自己的网站/2 网络那些事儿.md",
+                "file": "Linux命令汇总.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -137,7 +138,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "创建自己的网站/2 网络那些事儿.md"
+                "file": "Linux命令汇总.md"
               }
             }
           }
@@ -158,18 +159,21 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "f0baffead35319ca",
+  "active": "693060d82e2b37f2",
   "lastOpenFiles": [
-    "创建自己的网站/图表专用白板~4D32C.tmp",
-    "Linux命令汇总.md",
-    "创建自己的网站/2 网络那些事儿.md",
+    "创建自己的网站/图表专用白板~34A8F.tmp",
+    "创建自己的网站/图表专用白板~CF2E7.tmp",
     "创建自己的网站/~$图表专用白板.docx",
+    "创建自己的网站/图表专用白板~CD693.tmp",
+    "创建自己的网站/图表专用白板~C52AD.tmp",
+    "创建自己的网站/2 网络那些事儿.md",
+    "Linux命令汇总.md",
+    "创建自己的网站/图表专用白板~4D32C.tmp",
     "创建自己的网站/图表专用白板~83CB6.tmp",
     "创建自己的网站/图表专用白板~69D6D.tmp",
     "创建自己的网站/图表专用白板~F4DE8.tmp",
     "创建自己的网站/图表专用白板~B1F45.tmp",
     "创建自己的网站/图表专用白板.docx",
-    "创建自己的网站/新建 DOCX 文档.docx",
     "创建自己的网站/未命名.md",
     "Markdown语法.md",
     "我的图库/其他/TCP计算机网络层次结构.png",
@@ -186,15 +190,12 @@
     "随笔小记/迭代流转状态.md",
     "随笔小记/培训课金句.md",
     "随笔小记/软件开发流程.md",
-    "测试相关知识/自动化测试概览.doc",
     "测试相关知识/自动化测试框架.md",
     "测试相关知识/测试工具概览/Selenium自动化测试工具.md",
     "测试相关知识/测试工具概览/Appium自动化测试工具.md",
-    "测试相关知识/测试工具概览",
     "测试相关知识/接口测试与自动化/YQ接口自动化测试框架.md",
     "测试相关知识/YQ软件相关架构.md",
     "测试相关知识/UI端测试与自动化/YQ端侧自动化测试框架.md",
-    "测试相关知识/UI端测试与自动化",
     "我的图库/YQ相关/端侧自动化测试架构.png",
     "我的图库/YQ相关/接口自动化测试框架.png",
     "测试相关知识/测试基础知识.md",
