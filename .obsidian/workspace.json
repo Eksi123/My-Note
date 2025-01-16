@@ -43,8 +43,7 @@
               }
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -110,7 +109,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "机器学习与算法/CART决策树.md",
+                "file": "创建自己的网站/2 网络那些事儿.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -127,7 +126,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "机器学习与算法/CART决策树.md",
+                "file": "创建自己的网站/2 网络那些事儿.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -150,7 +149,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "机器学习与算法/CART决策树.md"
+                "file": "创建自己的网站/2 网络那些事儿.md"
               }
             }
           }
@@ -171,12 +170,13 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "1bf98c59e9e16f4c",
+  "active": "71b9c68a723c6497",
   "lastOpenFiles": [
+    "我的图库/网站搭建/计算机网络层次.png",
+    "机器学习与算法/CART决策树.md",
     "Linux命令汇总.md",
     "Markdown语法.md",
     "创建自己的网站/2 网络那些事儿.md",
-    "机器学习与算法/CART决策树.md",
     "机器学习与算法",
     "未命名.md",
     "测试相关知识/接口测试与自动化/接口基本知识.md",
@@ -217,7 +217,6 @@
     "我的图库/YQ相关/接口自动化测试框架.png",
     "测试相关知识/测试基础知识.md",
     "我的图库/网站搭建/LNMP工作原理.png",
-    "我的图库/网站搭建/linux文件架构.jpg",
-    "随笔小记/自动化测试项目框架.md"
+    "我的图库/网站搭建/linux文件架构.jpg"
   ]
 }
