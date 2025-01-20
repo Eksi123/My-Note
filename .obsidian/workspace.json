@@ -8,20 +8,6 @@
         "type": "tabs",
         "children": [
           {
-            "id": "71b9c68a723c6497",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "创建自己的网站/0 服务器详情.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "0 服务器详情"
-            }
-          },
-          {
             "id": "1bf98c59e9e16f4c",
             "type": "leaf",
             "state": {
@@ -30,9 +16,7 @@
                 "file": "机器学习与算法/CART决策树.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "CART决策树"
+              }
             }
           },
           {
@@ -44,9 +28,7 @@
                 "file": "Linux命令汇总.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Linux命令汇总"
+              }
             }
           }
         ]
@@ -69,9 +51,7 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+              }
             }
           },
           {
@@ -86,9 +66,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -96,9 +74,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -121,7 +97,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "随笔小记/小说构思.md",
+                "file": "机器学习与算法/CART决策树.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -129,9 +105,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "小说构思 的反向链接列表"
+              }
             }
           },
           {
@@ -140,12 +114,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "随笔小记/小说构思.md",
+                "file": "机器学习与算法/CART决策树.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "小说构思 的出链列表"
+              }
             }
           },
           {
@@ -156,9 +128,7 @@
               "state": {
                 "sortOrder": "frequency",
                 "useHierarchy": true
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+              }
             }
           },
           {
@@ -167,10 +137,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "随笔小记/小说构思.md"
-              },
-              "icon": "lucide-list",
-              "title": "小说构思 的大纲"
+                "file": "机器学习与算法/CART决策树.md"
+              }
             }
           }
         ]
@@ -190,10 +158,13 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "71b9c68a723c6497",
+  "active": "29a542a85599e7f2",
   "lastOpenFiles": [
-    "创建自己的网站/1 LNMP网站架构.md",
+    "英语学习",
+    "随笔小记/上古卷轴5控制台基本命令.md",
     "创建自己的网站/2 网络那些事儿.md",
+    "创建自己的网站/0 服务器详情.md",
+    "创建自己的网站/1 LNMP网站架构.md",
     "随笔小记/小说构思.md",
     "随笔小记/主持会议.md",
     "随笔小记/迭代流转状态.md",
@@ -224,7 +195,6 @@
     "Mysql基本命令.md",
     "Obsidian使用.md",
     "我的图库/网站搭建/防火墙区域.png",
-    "创建自己的网站/0 服务器详情.md",
     "创建自己的网站/2 各服务器介绍.md",
     "创建自己的网站/2 防火墙、端口与网关.md",
     "测试相关知识/自动化测试框架.md",
@@ -235,7 +205,6 @@
     "测试相关知识/UI端测试与自动化/YQ端侧自动化测试框架.md",
     "我的图库/YQ相关/端侧自动化测试架构.png",
     "我的图库/YQ相关/接口自动化测试框架.png",
-    "测试相关知识/测试基础知识.md",
     "我的图库/网站搭建/LNMP工作原理.png"
   ]
 }
