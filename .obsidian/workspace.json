@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "机器学习与算法/CART决策树.md",
+                "file": "创建自己的网站/1 LNMP+Wordpress网站框架.md",
                 "mode": "source",
                 "source": false
               }
@@ -31,7 +31,8 @@
               }
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -97,7 +98,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "机器学习与算法/CART决策树.md",
+                "file": "Linux命令汇总.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -114,7 +115,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "机器学习与算法/CART决策树.md",
+                "file": "Linux命令汇总.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -137,7 +138,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "机器学习与算法/CART决策树.md"
+                "file": "Linux命令汇总.md"
               }
             }
           }
@@ -158,20 +159,22 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "29a542a85599e7f2",
+  "active": "ff31929ac83e0129",
   "lastOpenFiles": [
+    "创建自己的网站/1 LNMP+Wordpress网站框架.md",
+    "Linux命令汇总.md",
+    "创建自己的网站/3 网页搭建手册.md",
+    "创建自己的网站/2 网络那些事儿.md",
+    "创建自己的网站/4 LNMJ+Springboot网页框架.md",
+    "创建自己的网站/0 个人服务器详情.md",
+    "机器学习与算法/CART决策树.md",
     "英语学习",
     "随笔小记/上古卷轴5控制台基本命令.md",
-    "创建自己的网站/2 网络那些事儿.md",
-    "创建自己的网站/0 服务器详情.md",
-    "创建自己的网站/1 LNMP网站架构.md",
     "随笔小记/小说构思.md",
     "随笔小记/主持会议.md",
     "随笔小记/迭代流转状态.md",
     "随笔小记/培训课金句.md",
     "随笔小记/软件开发流程.md",
-    "Linux命令汇总.md",
-    "机器学习与算法/CART决策树.md",
     "我的图库/网站搭建/计算机网络层次.png",
     "Markdown语法.md",
     "机器学习与算法",
@@ -188,7 +191,6 @@
     "我的图库/网站搭建/计算机网络结构层次.png",
     "创建自己的网站/图表专用白板~9AA68.tmp",
     "创建自己的网站/图表专用白板~C80E1.tmp",
-    "创建自己的网站/图表专用白板~B8693.tmp",
     "我的图库/网站搭建/计算机网络中数据流.png",
     "我的图库/网站搭建/git基本命令.md",
     "我的图库/其他/TCP计算机网络层次结构.png",
@@ -202,7 +204,6 @@
     "测试相关知识/测试工具概览/Appium自动化测试工具.md",
     "测试相关知识/接口测试与自动化/YQ接口自动化测试框架.md",
     "测试相关知识/YQ软件相关架构.md",
-    "测试相关知识/UI端测试与自动化/YQ端侧自动化测试框架.md",
     "我的图库/YQ相关/端侧自动化测试架构.png",
     "我的图库/YQ相关/接口自动化测试框架.png",
     "我的图库/网站搭建/LNMP工作原理.png"

@@ -5,8 +5,9 @@ date: 2024-12-16
 **LNMP**：即Linux、Nginx、Mysql、Php，是一组用于搭建、运行、维护动态网站或服务器的软件名称组合，LNMP网站架构是指在Linux平台下，由运行Nginx的web服务器，运行PHP的动态页面解析程序和运行MySQL的数据库组成的网站架构
 **Linux**：最受欢迎的开源操作系统，代表版本如debian、ubuntu、centos
 **Nigix**：一种高性能的 HTTP 和反向代理服务器，支持高并发连接
-**Mysql**：关系型数据库管理系统，用于存储和管理数据
+**Mysql**：关系型数据库管理系统，用于存储和管理数据，mysql和mariadb基本一致
 **Php**：服务器端脚本语言，用于生成动态内容，并与 MySQL 数据库进行交互
+**Wordpress**：一个基于PHP语言开发的博客平台，用于创建和管理个人博客，可拓展性较强
 
 ### LNMP工作原理
 ![[LNMP工作原理.png]]
@@ -20,7 +21,7 @@ date: 2024-12-16
 
 **前提条件**：有一个自己的Linux服务器，操作系统一般为centos或unbuntu，权限为root
 
-【1】安装并部署Nginx
+【1】安装并配置Nginx
 ```mysql
 step1: yum安装nginx软件
 dnf -y install http://nginx.org/packages/centos/8/x86_64/RPMS/nginx-1.18.0-1.el8.ngx.x86_64.rpm
@@ -54,8 +55,7 @@ systemctl enable nginx
 采用http://IP地址的方式访问nginx服务，如果有Welcome to nginx!就说明成功了
 ```
 
-【2】安装并部署Mysql
-mysql和mariadb基本一致
+【2】安装并配置Mysql
 ```mysql
 step1: 安装数据库软件
 yum install mariadb-server mariadb -y
@@ -69,7 +69,7 @@ mysqladmin -u root  password '123456' # 设置密码
 mysql -u root -p123456
 ```
 
-【3】安装Php
+【3】安装并配置Php
 ```mysql
 step1: 添加并更新 epel 源
 dnf -y install epel-release
@@ -115,15 +115,13 @@ php监听端口或套接字文件
 （1）监听端口：通过网络来实现nginx和php联动，适用于多台计算机间的服务器联动，但需要考虑网络延迟、网络安全和防火墙设置
 （2）监听套接字文件：通过Unix 域套接字来实现nginx和php联动，适用于一台计算机内的服务器联动，但需要确保文件权限正确设置
 
+
+【4】安装并配置Wordpress
 ```
-【5】安装WordPress
+step1: 下载并解压Wordpress至/usr/bin目录下
+cd /usr/bin
+wget https://wordpress.org/latest-zh_CN.tar.gz
+tar -xzf latest-zh_CN.tar.gz
 
 
-
-```python
-vim /usr/share/nginx/html/test_php.php
-``````python
-<?php
-phpinfo();
-?>
 ```
