@@ -25,7 +25,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Linux命令汇总.md",
+                "file": "创建自己的网站/网络那些事儿.md",
                 "mode": "source",
                 "source": false
               }
@@ -98,7 +98,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Linux命令汇总.md",
+                "file": "创建自己的网站/网络那些事儿.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -115,7 +115,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Linux命令汇总.md",
+                "file": "创建自己的网站/网络那些事儿.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -138,7 +138,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Linux命令汇总.md"
+                "file": "创建自己的网站/网络那些事儿.md"
               }
             }
           }
@@ -161,10 +161,11 @@
   },
   "active": "ff31929ac83e0129",
   "lastOpenFiles": [
-    "创建自己的网站/1 LNMP+Wordpress网站框架.md",
+    "创建自己的网站/2 设计自己的网站页面.md",
+    "创建自己的网站/网页搭建手册.md",
+    "创建自己的网站/网络那些事儿.md",
     "Linux命令汇总.md",
-    "创建自己的网站/3 网页搭建手册.md",
-    "创建自己的网站/2 网络那些事儿.md",
+    "创建自己的网站/1 LNMP+Wordpress网站框架.md",
     "创建自己的网站/4 LNMJ+Springboot网页框架.md",
     "创建自己的网站/0 个人服务器详情.md",
     "机器学习与算法/CART决策树.md",
@@ -203,7 +204,6 @@
     "测试相关知识/测试工具概览/Selenium自动化测试工具.md",
     "测试相关知识/测试工具概览/Appium自动化测试工具.md",
     "测试相关知识/接口测试与自动化/YQ接口自动化测试框架.md",
-    "测试相关知识/YQ软件相关架构.md",
     "我的图库/YQ相关/端侧自动化测试架构.png",
     "我的图库/YQ相关/接口自动化测试框架.png",
     "我的图库/网站搭建/LNMP工作原理.png"
