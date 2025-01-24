@@ -30,9 +30,33 @@
                 "source": false
               }
             }
+          },
+          {
+            "id": "21332f5732e76b98",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "创建自己的网站/0 个人服务器详情.md",
+                "mode": "source",
+                "source": false
+              }
+            }
+          },
+          {
+            "id": "f86bbc1d80333253",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "创建自己的网站/网页搭建手册.md",
+                "mode": "source",
+                "source": false
+              }
+            }
           }
         ],
-        "currentTab": 1
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -98,7 +122,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "创建自己的网站/网络那些事儿.md",
+                "file": "创建自己的网站/网页搭建手册.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -115,7 +139,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "创建自己的网站/网络那些事儿.md",
+                "file": "创建自己的网站/网页搭建手册.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -138,7 +162,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "创建自己的网站/网络那些事儿.md"
+                "file": "创建自己的网站/网页搭建手册.md"
               }
             }
           }
@@ -159,15 +183,16 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "ff31929ac83e0129",
+  "active": "f86bbc1d80333253",
   "lastOpenFiles": [
-    "创建自己的网站/2 设计自己的网站页面.md",
-    "创建自己的网站/网页搭建手册.md",
     "创建自己的网站/网络那些事儿.md",
-    "Linux命令汇总.md",
     "创建自己的网站/1 LNMP+Wordpress网站框架.md",
-    "创建自己的网站/4 LNMJ+Springboot网页框架.md",
     "创建自己的网站/0 个人服务器详情.md",
+    "创建自己的网站/2 设计自己的网站页面.md",
+    "Mysql基本命令.md",
+    "创建自己的网站/网页搭建手册.md",
+    "Linux命令汇总.md",
+    "创建自己的网站/4 LNMJ+Springboot网页框架.md",
     "机器学习与算法/CART决策树.md",
     "英语学习",
     "随笔小记/上古卷轴5控制台基本命令.md",
@@ -195,7 +220,6 @@
     "我的图库/网站搭建/计算机网络中数据流.png",
     "我的图库/网站搭建/git基本命令.md",
     "我的图库/其他/TCP计算机网络层次结构.png",
-    "Mysql基本命令.md",
     "Obsidian使用.md",
     "我的图库/网站搭建/防火墙区域.png",
     "创建自己的网站/2 各服务器介绍.md",
