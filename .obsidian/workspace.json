@@ -13,12 +13,10 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "基础英语学习/口语基础语法.md",
+                "file": "后续学习任务.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "口语基础语法"
+              }
             }
           }
         ]
@@ -41,9 +39,7 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+              }
             }
           },
           {
@@ -58,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -68,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -93,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "随笔小记/上古卷轴5控制台基本命令.md",
+                "file": "后续学习任务.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -101,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "上古卷轴5控制台基本命令 的反向链接列表"
+              }
             }
           },
           {
@@ -112,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "随笔小记/上古卷轴5控制台基本命令.md",
+                "file": "后续学习任务.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "上古卷轴5控制台基本命令 的出链列表"
+              }
             }
           },
           {
@@ -128,9 +116,7 @@
               "state": {
                 "sortOrder": "frequency",
                 "useHierarchy": true
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+              }
             }
           },
           {
@@ -139,10 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "随笔小记/上古卷轴5控制台基本命令.md"
-              },
-              "icon": "lucide-list",
-              "title": "上古卷轴5控制台基本命令 的大纲"
+                "file": "后续学习任务.md"
+              }
             }
           }
         ]
@@ -164,8 +148,9 @@
   },
   "active": "2d8964a8297b7b5a",
   "lastOpenFiles": [
-    "基础英语学习/口语常用单词.md",
     "基础英语学习/口语基础语法.md",
+    "后续学习任务.md",
+    "基础英语学习/口语常用单词.md",
     "基础英语学习/口语常用句.md",
     "git基本命令.md",
     "Linux命令汇总.md",
