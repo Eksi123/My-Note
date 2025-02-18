@@ -13,12 +13,10 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "基础英语学习/口语基础语法.md",
+                "file": "机器学习与算法/搭建自己的大模型.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "口语基础语法"
+              }
             }
           }
         ]
@@ -41,9 +39,7 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+              }
             }
           },
           {
@@ -58,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -68,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -93,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "基础英语学习/口语基础语法.md",
+                "file": "机器学习与算法/搭建自己的大模型.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -101,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "口语基础语法 的反向链接列表"
+              }
             }
           },
           {
@@ -112,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "基础英语学习/口语基础语法.md",
+                "file": "机器学习与算法/搭建自己的大模型.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "口语基础语法 的出链列表"
+              }
             }
           },
           {
@@ -128,9 +116,7 @@
               "state": {
                 "sortOrder": "frequency",
                 "useHierarchy": true
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+              }
             }
           },
           {
@@ -139,10 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "基础英语学习/口语基础语法.md"
-              },
-              "icon": "lucide-list",
-              "title": "口语基础语法 的大纲"
+                "file": "机器学习与算法/搭建自己的大模型.md"
+              }
             }
           }
         ]
@@ -164,9 +148,11 @@
   },
   "active": "2d8964a8297b7b5a",
   "lastOpenFiles": [
+    "机器学习与算法/数据结构与算法代码汇总.md",
+    "机器学习与算法/搭建自己的大模型.md",
+    "基础英语学习/口语基础语法.md",
     "git基本命令.md",
     "基础英语学习/口语常用单词.md",
-    "基础英语学习/口语基础语法.md",
     "基础英语学习/口语常用句.md",
     "后续学习任务.md",
     "创建自己的网站/网络那些事儿.md",
@@ -192,8 +178,6 @@
     "随笔小记/上古卷轴5控制台基本命令.md",
     "随笔小记/软件开发流程.md",
     "随笔小记/培训课金句.md",
-    "随笔小记/迭代流转状态.md",
-    "Markdown语法.md",
     "英语学习",
     "我的图库/网站搭建/计算机网络层次.png",
     "机器学习与算法",
