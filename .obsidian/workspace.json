@@ -13,10 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "机器学习与算法/搭建自己的大模型.md",
+                "file": "基础英语学习/口语基础语法.md",
                 "mode": "source",
                 "source": false
-              }
+              },
+              "icon": "lucide-file",
+              "title": "口语基础语法"
             }
           }
         ]
@@ -39,7 +41,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical"
-              }
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
             }
           },
           {
@@ -54,7 +58,9 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              }
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
             }
           },
           {
@@ -62,7 +68,9 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {}
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
             }
           }
         ]
@@ -85,7 +93,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "机器学习与算法/搭建自己的大模型.md",
+                "file": "基础英语学习/口语基础语法.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -93,7 +101,9 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-coming-in",
+              "title": "口语基础语法 的反向链接列表"
             }
           },
           {
@@ -102,10 +112,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "机器学习与算法/搭建自己的大模型.md",
+                "file": "基础英语学习/口语基础语法.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-going-out",
+              "title": "口语基础语法 的出链列表"
             }
           },
           {
@@ -116,7 +128,9 @@
               "state": {
                 "sortOrder": "frequency",
                 "useHierarchy": true
-              }
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
             }
           },
           {
@@ -125,8 +139,10 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "机器学习与算法/搭建自己的大模型.md"
-              }
+                "file": "基础英语学习/口语基础语法.md"
+              },
+              "icon": "lucide-list",
+              "title": "口语基础语法 的大纲"
             }
           }
         ]
@@ -148,18 +164,24 @@
   },
   "active": "2d8964a8297b7b5a",
   "lastOpenFiles": [
-    "机器学习与算法/数据结构与算法代码汇总.md",
-    "机器学习与算法/搭建自己的大模型.md",
-    "基础英语学习/口语基础语法.md",
-    "git基本命令.md",
-    "基础英语学习/口语常用单词.md",
     "基础英语学习/口语常用句.md",
+    "Linux命令汇总.md",
+    "git基本命令.md",
+    "我的图库/YQ相关/项目开发上线流程.jpg",
+    "我的图库/YQ相关/软件测试能力建设.png",
+    "我的图库/YQ相关/接口自动化测试框架.png",
+    "我的图库/YQ相关/车辆信号获取.png",
+    "我的图库/YQ相关/车辆报警信息.png",
+    "我的图库/YQ相关/测试用例设计.png",
+    "基础英语学习/口语基础语法.md",
+    "基础英语学习/口语常用单词.md",
+    "机器学习与算法/搭建自己的大模型.md",
+    "机器学习与算法/数据结构与算法代码汇总.md",
     "后续学习任务.md",
     "创建自己的网站/网络那些事儿.md",
     "未命名.md",
     "我的图库/网站搭建/三次握手与四次挥手.png",
     "我的图库/网站搭建/socket套接字.png",
-    "Linux命令汇总.md",
     "创建自己的网站/4 LNMJ+Springboot网页框架.md",
     "我的图库/网站搭建/计算机网络中的数据.png",
     "创建自己的网站/0 个人服务器详情.md",
@@ -177,22 +199,15 @@
     "随笔小记/小说构思.md",
     "随笔小记/上古卷轴5控制台基本命令.md",
     "随笔小记/软件开发流程.md",
-    "随笔小记/培训课金句.md",
     "英语学习",
     "我的图库/网站搭建/计算机网络层次.png",
     "机器学习与算法",
     "测试相关知识/接口测试与自动化/~$测试相关知识.docx",
-    "我的图库/网站搭建/IPV4地址.png",
-    "Pasted image 20250114160139.png",
     "创建自己的网站/~$图表专用白板.docx",
     "创建自己的网站/~WRL0003.tmp",
     "创建自己的网站/~WRD0002.tmp",
     "创建自己的网站/~WRL0001.tmp",
     "创建自己的网站/~WRD0000.tmp",
-    "我的图库/网站搭建/计算机网络结构层次.png",
-    "创建自己的网站/图表专用白板~9AA68.tmp",
-    "我的图库/网站搭建/计算机网络中数据流.png",
-    "我的图库/其他/TCP计算机网络层次结构.png",
-    "我的图库/网站搭建/防火墙区域.png"
+    "创建自己的网站/图表专用白板~9AA68.tmp"
   ]
 }
