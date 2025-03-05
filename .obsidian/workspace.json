@@ -16,9 +16,7 @@
                 "file": "基础英语学习/口语基础语法.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "口语基础语法"
+              }
             }
           }
         ]
@@ -41,9 +39,7 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+              }
             }
           },
           {
@@ -58,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -68,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -93,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "机器学习与算法/如何搭建自己的大模型助手.md",
+                "file": "基础英语学习/口语基础语法.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -101,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "如何搭建自己的大模型助手 的反向链接列表"
+              }
             }
           },
           {
@@ -112,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "机器学习与算法/如何搭建自己的大模型助手.md",
+                "file": "基础英语学习/口语基础语法.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "如何搭建自己的大模型助手 的出链列表"
+              }
             }
           },
           {
@@ -128,9 +116,7 @@
               "state": {
                 "sortOrder": "frequency",
                 "useHierarchy": true
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+              }
             }
           },
           {
@@ -139,10 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "机器学习与算法/如何搭建自己的大模型助手.md"
-              },
-              "icon": "lucide-list",
-              "title": "如何搭建自己的大模型助手 的大纲"
+                "file": "基础英语学习/口语基础语法.md"
+              }
             }
           }
         ]
@@ -162,23 +146,23 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "29a542a85599e7f2",
+  "active": "6ef537486702c451",
   "lastOpenFiles": [
+    "git基本命令.md",
     "我的图库/英语学习/代词下的主谓一致.png",
-    "~$图表专用白板.docx",
+    "基础英语学习/口语基础语法.md",
     "我的图库/英语学习/名词下的主谓一致.png",
     "我的图库/英语学习/主谓一致名词.png",
-    "基础英语学习/口语基础语法.md",
     "我的图库/英语学习",
     "~WRL3272.tmp",
     "~WRD3260.tmp",
+    "~$图表专用白板.docx",
     "机器学习与算法/数据结构与算法代码汇总.md",
     "机器学习与算法/如何搭建自己的大模型助手.md",
     "机器学习与算法/最近邻检索.md",
     "机器学习与算法/CART决策树.md",
     "Linux命令汇总.md",
     "我的图库/其他/cherry studio调用API.png",
-    "git基本命令.md",
     "基础英语学习/口语常用句.md",
     "我的图库/YQ相关/项目开发上线流程.jpg",
     "我的图库/YQ相关/软件测试能力建设.png",
@@ -190,7 +174,6 @@
     "后续学习任务.md",
     "创建自己的网站/网络那些事儿.md",
     "未命名.md",
-    "我的图库/网站搭建/三次握手与四次挥手.png",
     "创建自己的网站/4 LNMJ+Springboot网页框架.md",
     "创建自己的网站/0 个人服务器详情.md",
     "创建自己的网站/0 服务器详情.md",
