@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "随笔小记/工作心得随笔.md",
+                "file": "基础英语学习/口语基础语法.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "随笔小记/工作心得随笔.md",
+                "file": "基础英语学习/口语基础语法.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "随笔小记/工作心得随笔.md",
+                "file": "基础英语学习/口语基础语法.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "随笔小记/工作心得随笔.md"
+                "file": "基础英语学习/口语基础语法.md"
               }
             }
           }
@@ -148,13 +148,14 @@
   },
   "active": "6ef537486702c451",
   "lastOpenFiles": [
-    "随笔小记/培训课金句.md",
+    "~$图表专用白板.docx",
+    "基础英语学习/口语常用句.md",
     "随笔小记/工作心得随笔.md",
+    "随笔小记/培训课金句.md",
     "随笔小记/迭代流转状态.md",
     "随笔小记/程序的设计模式.md",
     "基础英语学习/口语基础语法.md",
     "我的图库/英语学习/指示代词和不定代词.png",
-    "~$图表专用白板.docx",
     "图表专用白板~66C3A.tmp",
     "git基本命令.md",
     "我的图库/英语学习/代词下的主谓一致.png",
@@ -169,7 +170,6 @@
     "机器学习与算法/CART决策树.md",
     "Linux命令汇总.md",
     "我的图库/其他/cherry studio调用API.png",
-    "基础英语学习/口语常用句.md",
     "我的图库/YQ相关/项目开发上线流程.jpg",
     "我的图库/YQ相关/软件测试能力建设.png",
     "我的图库/YQ相关/接口自动化测试框架.png",
@@ -189,7 +189,6 @@
     "创建自己的网站/2 设计自己的网站页面.md",
     "基础英语学习",
     "随笔小记/常用英语句式.md",
-    "随笔小记/常用英语单词.md",
     "英语学习",
     "机器学习与算法",
     "测试相关知识/接口测试与自动化/~$测试相关知识.docx",
