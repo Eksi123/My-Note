@@ -16,7 +16,23 @@
                 "file": "基础英语学习/口语基础语法.md",
                 "mode": "source",
                 "source": false
-              }
+              },
+              "icon": "lucide-file",
+              "title": "口语基础语法"
+            }
+          },
+          {
+            "id": "a3307c729ef1a1bf",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "git基本命令.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "git基本命令"
             }
           }
         ]
@@ -38,8 +54,11 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical"
-              }
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
             }
           },
           {
@@ -54,7 +73,9 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              }
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
             }
           },
           {
@@ -62,7 +83,9 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {}
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
             }
           }
         ]
@@ -93,7 +116,9 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-coming-in",
+              "title": "口语基础语法 的反向链接列表"
             }
           },
           {
@@ -105,7 +130,9 @@
                 "file": "基础英语学习/口语基础语法.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-going-out",
+              "title": "口语基础语法 的出链列表"
             }
           },
           {
@@ -116,7 +143,9 @@
               "state": {
                 "sortOrder": "frequency",
                 "useHierarchy": true
-              }
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
             }
           },
           {
@@ -126,7 +155,9 @@
               "type": "outline",
               "state": {
                 "file": "基础英语学习/口语基础语法.md"
-              }
+              },
+              "icon": "lucide-list",
+              "title": "口语基础语法 的大纲"
             }
           }
         ]
@@ -148,36 +179,27 @@
   },
   "active": "6ef537486702c451",
   "lastOpenFiles": [
-    "图表专用白板~B0DB4.tmp",
+    "随笔小记/小说构思.md",
+    "git基本命令.md",
+    "基础英语学习/口语基础语法.md",
+    "随笔小记/工作心得随笔.md",
     "我的图库/英语学习/英语时态时序图.png",
     "我的图库/英语学习/英语中的时态.png",
-    "git基本命令.md",
-    "Linux命令汇总.md",
-    "~$图表专用白板.docx",
-    "基础英语学习/口语基础语法.md",
-    "图表专用白板~0B5FB.tmp",
-    "图表专用白板~E4123.tmp",
-    "图表专用白板~AAA21.tmp",
-    "图表专用白板~9F7F8.tmp",
-    "图表专用白板~8D968.tmp",
-    "图表专用白板~8928C.tmp",
-    "图表专用白板~82599.tmp",
-    "图表专用白板~B7A8A9.tmp",
-    "图表专用白板~7A85B.tmp",
-    "基础英语学习/口语常用句.md",
-    "随笔小记/工作心得随笔.md",
-    "随笔小记/培训课金句.md",
-    "随笔小记/迭代流转状态.md",
-    "随笔小记/程序的设计模式.md",
     "我的图库/英语学习/指示代词和不定代词.png",
     "我的图库/英语学习/代词下的主谓一致.png",
     "我的图库/英语学习/名词下的主谓一致.png",
     "我的图库/英语学习/主谓一致名词.png",
+    "我的图库/英语学习",
+    "~WRL3272.tmp",
+    "~WRD3260.tmp",
+    "~$图表专用白板.docx",
     "机器学习与算法/数据结构与算法代码汇总.md",
     "机器学习与算法/如何搭建自己的大模型助手.md",
     "机器学习与算法/最近邻检索.md",
     "机器学习与算法/CART决策树.md",
+    "Linux命令汇总.md",
     "我的图库/其他/cherry studio调用API.png",
+    "基础英语学习/口语常用句.md",
     "我的图库/YQ相关/项目开发上线流程.jpg",
     "我的图库/YQ相关/软件测试能力建设.png",
     "我的图库/YQ相关/接口自动化测试框架.png",
@@ -193,6 +215,15 @@
     "创建自己的网站/2 网络那些事儿.md",
     "创建自己的网站/网页搭建手册.md",
     "创建自己的网站/2 设计自己的网站页面.md",
-    "随笔小记/常用英语句式.md"
+    "基础英语学习",
+    "随笔小记/常用英语句式.md",
+    "随笔小记/常用英语单词.md",
+    "随笔小记/程序的设计模式.md",
+    "随笔小记/主持会议.md",
+    "英语学习",
+    "机器学习与算法",
+    "测试相关知识/接口测试与自动化/~$测试相关知识.docx",
+    "创建自己的网站/~$图表专用白板.docx",
+    "创建自己的网站/~WRL0003.tmp"
   ]
 }
