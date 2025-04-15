@@ -4,21 +4,31 @@
     "type": "split",
     "children": [
       {
-        "id": "f230df2bb6466df1",
+        "id": "e2c0354f5a275fee",
         "type": "tabs",
         "children": [
           {
-            "id": "6ef537486702c451",
+            "id": "ec8071d045c90ffa",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "基础英语学习/口语基础语法.md",
+                "file": "创建自己的网站/网络那些事儿.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
               },
               "icon": "lucide-file",
-              "title": "口语基础语法"
+              "title": "网络那些事儿"
             }
           }
         ]
@@ -94,7 +104,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "基础英语学习/口语基础语法.md",
+                "file": "创建自己的网站/网络那些事儿.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +114,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "口语基础语法 的反向链接列表"
+              "title": "网络那些事儿 的反向链接列表"
             }
           },
           {
@@ -113,12 +123,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "基础英语学习/口语基础语法.md",
+                "file": "创建自己的网站/网络那些事儿.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "口语基础语法 的出链列表"
+              "title": "网络那些事儿 的出链列表"
             }
           },
           {
@@ -146,7 +156,8 @@
               "title": "口语基础语法 的大纲"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -163,10 +174,14 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "6ef537486702c451",
+  "active": "ec8071d045c90ffa",
   "lastOpenFiles": [
-    "git基本命令.md",
+    "我的图库/网站搭建/计算机网络结构层次.png",
+    "创建自己的网站/网络那些事儿.md",
+    "我的图库/其他/TCP计算机网络层次结构.png",
+    "随笔小记/程序的设计模式.md",
     "基础英语学习/口语基础语法.md",
+    "git基本命令.md",
     "随笔小记/小说构思.md",
     "随笔小记/工作心得随笔.md",
     "我的图库/英语学习/英语时态时序图.png",
@@ -188,10 +203,8 @@
     "基础英语学习/口语常用句.md",
     "我的图库/YQ相关/项目开发上线流程.jpg",
     "我的图库/YQ相关/软件测试能力建设.png",
-    "我的图库/YQ相关/接口自动化测试框架.png",
     "基础英语学习/口语常用单词.md",
     "后续学习任务.md",
-    "创建自己的网站/网络那些事儿.md",
     "未命名.md",
     "创建自己的网站/4 LNMJ+Springboot网页框架.md",
     "创建自己的网站/0 个人服务器详情.md",
@@ -204,8 +217,6 @@
     "基础英语学习",
     "随笔小记/常用英语句式.md",
     "随笔小记/常用英语单词.md",
-    "随笔小记/程序的设计模式.md",
-    "随笔小记/主持会议.md",
     "英语学习",
     "机器学习与算法",
     "测试相关知识/接口测试与自动化/~$测试相关知识.docx",
