@@ -53,6 +53,8 @@ adb shell date 查看当前时间
 
 adb shell getprop persist.eol.vin  获取设备Vin码
 
+adb  pull <remote> <local>  把设备内(remote地址)的文件拉取到本地计算机(local地址)，若无local地址，则文件保存地址为cmd工作目录
+
 E001工程模式老密码  
 E001@cchq0431
 
