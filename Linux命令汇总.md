@@ -116,8 +116,19 @@ START：进程启动的时间
 TIME：自进程启动以来，累计占用CPU的时间
 COMMAND：启动该进程的命令
 
-ps aux | grep xxx: 查看某进程xxx的信息
+ps -aux | grep xxx: 查看某进程xxx的信息
 kill PID: 杀死某进程，PID为进程号
+
+
+netstat -tunlp：用于查看不同套接字的网络连接状态和端口监听状态
+
+Proto：套接字所属的传输层西协议，如TCP、UDP
+Recv-Q：接收队列中的数据包数量
+Send-Q：发送队列中的数据包数量
+Local Address：本地地址和套接字端口
+Foreign Address：远程地址和套接字端口
+State：套接字网络连接状态
+PID/Program name：监听该套接字端口的服务进程ID和程序名称
 ```
 
 ## 用户、资源权限和进程所有者
