@@ -56,13 +56,13 @@ tar -xvf xx.tar -C dir：解压xx.tar至指定文件夹
 *类似压缩和解压还有zip, rar等
 ```
 
-## **应用下载与更新**
+## **应用安装与更新**
 ```powershell
 yum是linux中非常便捷好用的应用管理器，其基本命令如下：
 yum repolist：查看系统中配置的软件仓库
 yum list：查看yum中所有可安装的应用包
 yum list inistalled: 查看已经安装的所有应用
-yum -y install 应用名：下载应用并回复yes
+yum -y install 应用名：下载安装应用并回复yes
 yum -y update 应用名：更新应用并回复yes
 yum -y remove 应用名：卸载应用并回复yes
 yum clear all: 清除缓存
@@ -72,6 +72,14 @@ yum clear all: 清除缓存
 rpm -qa:查看已安装的软件（应用）
 rpm -qa xxx: 查找某软件（应用）包是否安装
 rpm -ql xxx: 查找软件（应用）xxx的文件列表
+
+如果是本地下载好的tar安装包，那么安装步骤通常为
+tar -xvf 安装包目录/xxx.tar: 解压安装包
+cd 安装包目录/xxx: 进入安装包文件下
+./configure: 配置软件
+make: 编译软件
+make install: 安装软件
+```
 ```
 ## 关机重启
 ```powershell
@@ -98,6 +106,8 @@ systemctl reload nginx： 重新加载某服务的配置文件，而不需要停
 systemctl list-unit-files --type=service：查看所有服务的启动状态
 
 如果是启动普通的应用，一般通过图形化界面GUI来实现，也可直接命令行输入应用名称或者执行文件来启动
+which mysql: 查找mysql的可执行文件
+/usr/bin/mysql: 通过可执行文件启动mysql程序
 ```
 #### 进程管理
 ```Powershell
