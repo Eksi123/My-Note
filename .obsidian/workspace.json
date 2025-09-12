@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "创建自己的网站/网络那些事儿.md",
+                "file": "基础英语学习/口语常用句.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "创建自己的网站/网络那些事儿.md",
+                "file": "基础英语学习/口语常用句.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "创建自己的网站/网络那些事儿.md",
+                "file": "基础英语学习/口语常用句.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,12 +125,12 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "创建自己的网站/网络那些事儿.md"
+                "file": "基础英语学习/口语常用句.md"
               }
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -146,17 +146,23 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "ec8071d045c90ffa",
+  "active": "c1f62c1617f6decf",
   "lastOpenFiles": [
+    "基础英语学习/口语常用单词.md",
+    "机器学习与算法/CART决策树.md",
+    "机器学习与算法/最近邻检索.md",
+    "机器学习与算法/数据结构与算法代码汇总.md",
+    "机器学习与算法/如何搭建自己的大模型助手.md",
+    "测试相关知识/安卓设备ADB控制命令.md",
+    "创建自己的网站/4 LNMJ+Springboot网页框架.md",
+    "创建自己的网站/1 LNMP+Wordpress网站框架.md",
+    "创建自己的网站/网络那些事儿.md",
     "git基本命令.md",
     "基于市长公开电话的文本去重方法研究.pdf",
     "基于主题模型的市长公开电话行业数据分析.pdf",
     "Obsidian使用.md",
-    "创建自己的网站/网络那些事儿.md",
     "我的图库/其他/TCP计算机网络层次结构.png",
-    "创建自己的网站/1 LNMP+Wordpress网站框架.md",
     "创建自己的网站/2 设计自己的网站页面.md",
-    "创建自己的网站/4 LNMJ+Springboot网页框架.md",
     "Linux命令汇总.md",
     "创建自己的网站/网络接口.md",
     "创建自己的网站/0 个人服务器详情.md",
@@ -182,12 +188,7 @@
     "~WRL3272.tmp",
     "~WRD3260.tmp",
     "~$图表专用白板.docx",
-    "机器学习与算法/数据结构与算法代码汇总.md",
-    "机器学习与算法/如何搭建自己的大模型助手.md",
-    "机器学习与算法/最近邻检索.md",
-    "机器学习与算法/CART决策树.md",
     "基础英语学习/口语常用句.md",
-    "基础英语学习/口语常用单词.md",
     "后续学习任务.md",
     "基础英语学习",
     "英语学习",
