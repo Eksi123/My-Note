@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "e2c0354f5a275fee",
+        "id": "e61974925bb32ef8",
         "type": "tabs",
         "children": [
           {
-            "id": "ec8071d045c90ffa",
+            "id": "5dea81babfb557af",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -146,10 +146,13 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "ec8071d045c90ffa",
+  "active": "5dea81babfb557af",
   "lastOpenFiles": [
-    "Linux命令汇总.md",
+    "我的图库/Git相关/密钥vs令牌.png",
+    "随笔小记/小说构思.md",
     "git基本命令.md",
+    "我的图库/Git相关",
+    "Linux命令汇总.md",
     "测试相关知识/接口测试与自动化/接口基本知识.md",
     "测试相关知识/测试工具概览/Selenium自动化测试工具.md",
     "基础英语学习/口语常用句.md",
@@ -182,17 +185,13 @@
     "缺陷状态流转.png.png",
     "任务状态流转.png.png",
     "任务状态流转.png",
-    "缺陷状态流.png",
     "基础英语学习/口语基础语法.md",
-    "随笔小记/程序的设计模式.md",
-    "随笔小记/小说构思.md",
     "我的图库/英语学习",
     "~WRL3272.tmp",
     "~WRD3260.tmp",
     "~$图表专用白板.docx",
     "基础英语学习",
     "英语学习",
-    "机器学习与算法",
-    "测试相关知识/接口测试与自动化/~$测试相关知识.docx"
+    "机器学习与算法"
   ]
 }
