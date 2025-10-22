@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "e61974925bb32ef8",
+        "id": "10b5b72e263057fc",
         "type": "tabs",
         "children": [
           {
-            "id": "5dea81babfb557af",
+            "id": "07f2499b4f7a965d",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "git基本命令.md",
+                "file": "git实战.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "git基本命令.md",
+                "file": "git实战.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "git基本命令.md",
+                "file": "git实战.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "git基本命令.md"
+                "file": "git实战.md"
               }
             }
           }
@@ -146,17 +146,20 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "5dea81babfb557af",
+  "active": "07f2499b4f7a965d",
   "lastOpenFiles": [
-    "我的图库/Git相关/密钥vs令牌.png",
-    "随笔小记/小说构思.md",
     "git基本命令.md",
-    "我的图库/Git相关",
     "Linux命令汇总.md",
+    "创建自己的网站/0 个人服务器详情.md",
+    "基础英语学习/口语常用单词.md",
+    "git实战.md",
+    "我的图库/Git相关/密钥vs令牌.png",
+    "未命名",
+    "随笔小记/小说构思.md",
+    "我的图库/Git相关",
     "测试相关知识/接口测试与自动化/接口基本知识.md",
     "测试相关知识/测试工具概览/Selenium自动化测试工具.md",
     "基础英语学习/口语常用句.md",
-    "基础英语学习/口语常用单词.md",
     "机器学习与算法/CART决策树.md",
     "机器学习与算法/最近邻检索.md",
     "机器学习与算法/数据结构与算法代码汇总.md",
@@ -171,7 +174,6 @@
     "我的图库/其他/TCP计算机网络层次结构.png",
     "创建自己的网站/2 设计自己的网站页面.md",
     "创建自己的网站/网络接口.md",
-    "创建自己的网站/0 个人服务器详情.md",
     "创建自己的网站/网页搭建手册.md",
     "随笔小记/上古卷轴5控制台基本命令.md",
     "随笔小记/培训课金句.md",
@@ -185,13 +187,11 @@
     "缺陷状态流转.png.png",
     "任务状态流转.png.png",
     "任务状态流转.png",
-    "基础英语学习/口语基础语法.md",
     "我的图库/英语学习",
     "~WRL3272.tmp",
     "~WRD3260.tmp",
     "~$图表专用白板.docx",
     "基础英语学习",
-    "英语学习",
-    "机器学习与算法"
+    "英语学习"
   ]
 }
