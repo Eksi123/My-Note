@@ -32,7 +32,7 @@ Enter passphrase (empty for no passphrase):
 
 即可设置成功
 
-采用SSH密钥认证，则clone远程项目需通过SSH协议
+采用SSH密钥认证，则clone远程项目需通过SSH协议（可在平台项目下copy克隆指令）
 git clone git@gitee.com:平台账户名/项目名.git
 ```
 
