@@ -41,7 +41,9 @@ a：私钥保存在本地计算机，公钥可以附在任何托管平台上使�
 b：默认永不过期
 c：**泄密风险较高**，由于”公钥“实际上是公开的，若泄露私钥且公钥仍附在平台上，则他人几乎拥有全部的权限修改远程项目
 
+
 ### Token令牌
+
 HTTP协议是实现仓库数据上下行的另一种方法，在克隆和操作远程托管平台的仓库时，都需要使用平台用户名+密码先登陆，但这样显然太麻烦！于是用于替代用户名+密码完成自动登陆的Access Token就诞生了
 
 相较于SSH协议采取私钥（钥匙）+公钥（锁）的认证方式，HTTP协议下采用Token认证就简单粗暴多了：直接将基于用户名+密码生成的Token码粘贴到远程仓库的url中，url保存地址为 本地项目/.git/config/url。新建Token的方式如下
@@ -61,11 +63,54 @@ git clone http://oauth2:Token@xxx
 a：新建Token时需要手动设定过期时间
 b：**泄密风险较低**，一是Token可以保存得更加隐私或者本地用完即丢，二是在新建Token时可以设定不同权限，包括只读，读+写，以及精确到具体仓库使用等等
 
+### Host和username
+
+PS：为了避免只能用一对SSH密钥去认证所有平台及仓库，git也允许配置多对密钥用于不同仓库的认证手段：
+```shell
+若~/.ssh路径下有config文件则打开，没有则手动新建一个
+
+Host home
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_home
+    IdentitiesOnly yes          # 防止 SSH 把其余钥匙也递出去
+
+Host company
+    HostName gilab.com
+    User git
+    IdentityFile ~/.ssh/id_company
+    IdentitiesOnly yes
+
+如上在config文件中定义了不同SSH密钥可用于认证不同"Host"的情况，这里的Host充当的是SSH协议下远程仓库url的一个别名，假设clone到本地的某仓库，其remote url（打开.git/config/url可看）为
+
+url = git@gitee.com:username/xxx.git
+
+假设想采用home下的ssh密钥来认证，那么只需将该url修改为
+
+url = home:username/xxx.git
+
+就实现了上述目标
+```
 
 
-### Git账号
+PS：在git中一个常见但不太重要的概念为username / useremail，这两者与远程托管平台上的账户名，邮箱名没有直接关系！但规范使用username / useremail 也是一个良好的习惯，首先来看如何修改它们：
 
+```shell
+A:修改某个仓库的name和email，则进入到该项目仓库目录下，打开git bash
 
+git config user.name 账户名
+git config user.email 邮箱名
 
+打开该项目仓库的项目的.git/config文件，可看到[user]下已定义你的账户名和邮箱，且该[user]只对该项目有效
+
+B:修改git全局的name和email，则可在任意目录下打开git bash
+
+git config --global user.name 账户名
+git config --global user.email 邮箱名
+
+打开C:/Users/用户名/.ssh/config文件，可看到[user]下定义的全局账户名和邮箱，该[user]对所有项目默认有效
+```
+
+为什么需要规范使用username / useremail呢，在团队开发中，为了更好的标识个人身份，我们非常有必要规范username的使用，同时为了确保在平台上能看到我们的贡献情况而不是出现”匿名“提交，因此useremail也需要是平台“已验证邮箱”的某一个才行
 
 ## 团队开发下的git实战
