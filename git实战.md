@@ -33,6 +33,8 @@ Enter passphrase (empty for no passphrase):
 即可设置成功
 
 采用SSH密钥认证，则clone远程项目需通过SSH协议（可在平台项目下copy克隆指令）
+git init
+git remote add origin git@gitee.com:平台账户名/项目名.git
 git clone git@gitee.com:平台账户名/项目名.git
 ```
 
@@ -56,6 +58,8 @@ http://oauth2:Token@xxx，其中http://xxx为http协议下的远程项目url
 *上述只是最偷懒的一种方式，为避免泄露Token，也可采取其他方法
 
 类似的，采用HTPP协议克隆项目指令为
+git init
+git remote add origin http://oauth2:Token@xxx
 git clone http://oauth2:Token@xxx
 ```
 
@@ -116,6 +120,8 @@ git config --global user.email 邮箱名
 ## 团队开发下的git使用
 
 个人开发和团队开发有什么区别？
+**个人开发**：通常本地和远程各只需要一个main分支即可，仓库管理具有全部权限，commit提交信息无需规范
+
 
 
 ### 分支回滚和分支合并
