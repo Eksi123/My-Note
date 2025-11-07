@@ -162,6 +162,7 @@ main		A - B - C - D
 mian-feat		   E - F  - M
 其中M为版本D和F合并后的新版本记录，main-feat当前head指向M
 
+
 （2）git rebase
 git checkout main-feat
 git rebase main
@@ -175,10 +176,21 @@ mian-feat		          E' - F'
 
 
 （3）git pull
-
+写法1
+git checkout main
+git pull               拉取远程main分支版本信息并merge到本地main分支
+git pull  --rebase     拉取远程main分支版本信息使用rebase方式合并到本地main分支
+写法2
+git checkout main
+git fetch              获取远程所有分支的版本信息
+git merge origin/main  将远程main分支版本信息merge到本地main分支
+git rebase origin/main 将远程main分支版本信息使用rebase方式合并到本地main分支
 ```
 
-
+可以看到，git pull的合并方式实质是沿用了merge或rebase的方法，下面我们列出merge和rebase的
+特点以及它们的使用场景
+（1）git merge
+特点：
 
 
 ### 分支回滚
