@@ -178,7 +178,7 @@ mian-feat		          E' - F'
 （3）git pull
 写法1
 git checkout main
-git pull               拉取远程main分支版本信息并merge到本地main分支
+git pull               拉取远程main分支版本信息并merge到本地main分支（默认）
 git pull  --rebase     拉取远程main分支版本信息使用rebase方式合并到本地main分支
 写法2
 git checkout main
@@ -188,10 +188,36 @@ git rebase origin/main 将远程main分支版本信息使用rebase方式合并�
 ```
 
 可以看到，git pull的合并方式实质是沿用了merge或rebase的方法，下面我们列出merge和rebase的
-特点以及它们的使用场景
-（1）git merge
-特点：
+特点以及它们避免使用的场景
+（1）**git merge**
+**特点**：将目标分支merge到当前分支，合并过程中会保留完整的合并历史（合并起点+分叉结构），并且最后会生成一条解决合并冲突后的新版本纪录，目标分支不变，当前分支改变。
+**避免使用场景**：如果将目标分支merge到当前分支后，会产生无意义的分叉结构导致臃肿，那么就不建议采用merge方式合并。比如将本地main分支merge到main-feat分支，因为main-feat分支可能在开发完功能后就删除，因此没必要保留完整的合并历史。
 
+
+（2）**git rebase**
+**特点**：以目标分支为基底参照，将当前分支新的版本记录放在基底后面，依次解决冲突并变更之前的版本记录，目标分支不变，当前分支改变且从合并点开始新的版本记录变成了一条直线。
+**避免使用场景**：永远不要对改变公共开发分支的基底！假如main分支为团队共同开发维护的分支，那么千万不要改变本地main分支的基底（❌git checkout main + git rebase xxx）！如果改变了也不要push到origin main！不然当其他开发人员pull merge origin/main的时候就会发现一堆冲突需要解决。
+
+
+假设本地仓库为主干main 和 分支main-feat，远程为origin/main，那么通常的代码管理方式为
+```powershell
+（1）拉取最新的远程分支
+git checkout main
+git pull --reabse # rebase能尽量保持main分支的简洁度
+
+（2）如有必要，将新功能合并到feat分支
+git checkout main-feat
+git reabse main
+
+（3）在feat分支开发完功能后，合并到main分支
+git checkout main
+git merge main-feat
+
+（4）将开发的新功能push到远程
+git checkout main
+git push
+```
+解决合并冲突的过程，建议第三方工具如pycharm，vscode等IDE或编辑器完成
 
 ### 分支回滚
 
