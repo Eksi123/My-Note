@@ -216,22 +216,63 @@ git merge main-feat
 （4）将开发的新功能push到远程
 git checkout main
 git push
+
+（5）如果想暂存当前分支main-feat的工作内容而不add+commit
+git stash
+git checkout xxx
+……
+git checkout main-feat
+git stash pop
 ```
 解决合并冲突的过程，建议第三方工具如pycharm，vscode等IDE或编辑器完成
 
 ### 分支回滚
 
-在开发过程中，若发现已commit或者push的代码存在重大问题，且修复问题的成本要高于回退代码并重写的成本时，往往就需要用到分支回滚的操作。
+在开发过程中，若发现已commit提交的代码存在重大问题，且修复问题的成本要高于回退代码重写的成本，这时往往就需要用到分支回滚的操作，即将当前分支的版本回滚到之前的旧版本。
 
-回滚分支的版本，首先需要查看当前分支有哪些历史版本
+首先需要查看当前分支有哪些历史版本，可以借助IDE或编辑器查看版本图谱，也可以使用命令查看
 
- git stash
+```powershell
+git branch     # 查看本地仓库的所有分支
+git branch -r  # 查看远程仓库所有分支
+git branch -a  # 查看本地+远程所有分支
+
+git log --oneline  # 查看当前分支版本历史
+git log --oneline --graph --decorate --all   # 查看当前仓库所有分支版本历史及合并记录
+```
+
+下面给出了常见的两种分支回滚方式，其中reset方法不适用于团队公共开发分支（因为reset会删除历史版本记录），具体实践可以灵活处理
+```powershell
+（1）git reset
+git reset --hrad HEAD~n     # 回退到前第n个版本，工作区和暂存区清除
+git reset --hard <commit>   # <commit>为版本id，原理同上
+git reset --soft HEAD~n     # 回退到前第n个版本，工作区和暂存区保留
+git reset --soft <commit>   # <commit>为版本id，原理同上
+
+# 回滚错误的恢复方法，假设回滚分支为main
+git checkout main
+git reflog   # 查看操作记录
+git checkout -b new_branch <commit> # 基于当分支的<commit>创建恢复分支new_branch
+
+
+（2）git revert
+git revert <commit>  # 新建一个撤销<commit>的新提交
+# 如 a - b - c - revert_c  假如<commit>为c
+
+# 回滚错误的恢复方法，假设回滚分支为main
+git checkout main
+git revert <revert-c>   # 撤销原有的撤销提交，即恢复原提交
+```
 
 
 ### 如何书写commit提交信息
 
 ```shell
 下面是commit书写的几种常见标识：
+
+time：commit时间
+
+mode：功能模块名称
 
 feat：增加了xx甲功能；增加了xx乙功能……
 
