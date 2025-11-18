@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "git实战.md",
+                "file": "创建自己的网站/1 LNMP网站框架.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "git实战.md",
+                "file": "创建自己的网站/1 LNMP网站框架.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "git实战.md",
+                "file": "创建自己的网站/1 LNMP网站框架.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "git实战.md"
+                "file": "创建自己的网站/1 LNMP网站框架.md"
               }
             }
           }
@@ -149,14 +149,14 @@
   },
   "active": "41748905db35d9e1",
   "lastOpenFiles": [
-    "创建自己的网站/1 LNMP网站框架.md",
     "创建自己的网站/0 个人服务器.md",
     "创建自己的网站/网络那些事儿.md",
+    "git实战.md",
+    "创建自己的网站/1 LNMP网站框架.md",
     "创建自己的网站/网页搭建手册.md",
     "创建自己的网站/2 个人网站设计.md",
     "创建自己的网站/网络接口.md",
     "创建自己的网站/4 LNMJ+Springboot网页框架.md",
-    "git实战.md",
     "git基本命令.md",
     "基础英语学习/口语基础语法.md",
     "基础英语学习/口语常用单词.md",
