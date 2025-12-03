@@ -15,6 +15,9 @@ date: 2024-12-12
 
 常用adb命令
 
+# 以下命令如发现执行成功但不生效，加上 --user 10   安装到中控屏   （--user 11 安装到副驾屏）
+
+
 adb version ：显示 adb 版本
 
 adb help：帮助信息，查看adb所支持的所有命令
@@ -85,13 +88,69 @@ chcp 65001   将命令控制台输入格式规定为utf-8
 
 
 Fastboot升级：
-1 adb shell qnx_fastboot   --黑屏
+1 adb shell qnx_fastboot   -- 进入fastboot模式
+可以用fastboot devices  查看是否真的ok了
 
-2 fastboot devices
+2 执行 ./fastboot_flash_dev.sh   或者  ./fastboot_flash.sh   （windows可用gitbash来执行.sh文件，首先需进入fastboot刷机文件夹目录下）
 
-3 Windows:Bash xxxx.sh （windows可用gitbash来执行.sh文件）
-Mac:./fastboot_flash.sh 
+3. 在git bash下用 fastboot reboot重启
 
-++++++flash_android end++++++
 
-4 fastboot reboot
+
+
+--------------投屏有问题  
+cd C:\Users\XGQ\Desktop\云开发部文件杂项\基本工具\scrcpy-win64-v2.4
+投主屏  scrcpy --video-encoder OMX.google.h264.encoder --display-id 0
+投副屏  scrcpy --video-encoder OMX.google.h264.encoder --display-id 1
+投天幕屏  scrcpy --video-encoder OMX.google.h264.encoder --display-id 2 （也可能是3）
+
+场景模式设置项投屏：adb shell am start -n ltd.qisi.scenemode/.buzi.setting.BuziSwitchActivity  --display  0
+
+
+在scrcpy.exe文件目录下，打开命令控制台，输入以上指令
+
+-------------------------语音不好使  adb shell am start -n ltd.qisi.sds/.setting.SettingActivity
+
+
+
+
+
+------------------ 推荐多模安装
+前置：另开一个cmd控制台
+adb root
+
+第一步：清除旧文件
+adb shell
+cd /data/user/10/ltd.qisi.recommend
+rm -rf *
+cd /data/user/10/ltd.qisi.multimodal
+rm -rf *
+
+ls -l 可查看是否清完数据，清除完后exit退出shell
+
+第二步：安装包   推荐包+ 多模包 + 其他对手件包（如QQ音乐）
+adb install -d -t -r --user 10 xxx
+
+第三步：强制关闭多模和推荐的服务
+adb shell am force-stop ltd.qisi.recommend
+adb shell am force-stop ltd.qisi.multimodal
+
+ adb shell am force-stop ltd.qisi.sds
+
+
+第四步：开启多模和推荐服务
+adb shell am startservice -n ltd.qisi.multimodal/.service.QisiMultiModalService
+adb shell am startservice -n ltd.qisi.recommend/ltd.qisi.recommend.service.QisiRecommendService
+
+第五步：检查服务是否开启
+adb shell ps | findstr rec
+adb shell ps | findstr multi
+
+
+------------------------------------------------------------
+模拟信号发送
+R档
+adb shell am start-service --user 0 -n ltd.faw.car/.HQCarService --es valueType "int" --es key "HQP_VehicleState_GearType" --ei count 2 --el interval 1000 --eia value 1
+
+P档：
+adb shell am start-service --user 0 -n ltd.faw.car/.HQCarService --es valueType "int" --es key "HQP_VehicleState_GearType" --ei count 2 --el interval 1000 --eia value 0
