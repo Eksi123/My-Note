@@ -29,8 +29,7 @@
               }
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -96,7 +95,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "测试相关知识/测试概览/功能测试用例设计能力勋章20251107-V14.pdf",
+                "file": "测试相关知识/测试基础知识.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -113,7 +112,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "测试相关知识/测试概览/功能测试用例设计能力勋章20251107-V14.pdf",
+                "file": "测试相关知识/测试基础知识.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -136,7 +135,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "测试相关知识/测试概览/功能测试用例设计能力勋章20251107-V14.pdf"
+                "file": "测试相关知识/测试基础知识.md"
               }
             }
           }
@@ -158,10 +157,10 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "4b69aeeef35ff319",
+  "active": "41748905db35d9e1",
   "lastOpenFiles": [
-    "测试相关知识/测试基础知识.md",
     "测试相关知识/测试概览/功能测试用例设计能力勋章20251107-V14.pdf",
+    "测试相关知识/测试基础知识.md",
     "测试相关知识/测试概览/测试简介.md",
     "测试相关知识/Pytest自动化测试框架介绍.md",
     "测试相关知识/性能测试、Monkey测试、安全性测试.md",
