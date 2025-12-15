@@ -13,19 +13,9 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "测试相关知识/测试基础知识.md",
+                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
                 "mode": "source",
                 "source": false
-              }
-            }
-          },
-          {
-            "id": "4b69aeeef35ff319",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "测试相关知识/测试概览/功能测试用例设计能力勋章20251107-V14.pdf"
               }
             }
           }
@@ -95,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "测试相关知识/测试基础知识.md",
+                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -112,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "测试相关知识/测试基础知识.md",
+                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -135,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "测试相关知识/测试基础知识.md"
+                "file": "测试相关知识/Pytest自动化测试框架介绍.md"
               }
             }
           }
@@ -160,10 +150,10 @@
   "active": "41748905db35d9e1",
   "lastOpenFiles": [
     "测试相关知识/测试概览/功能测试用例设计能力勋章20251107-V14.pdf",
-    "测试相关知识/测试基础知识.md",
-    "测试相关知识/测试概览/测试简介.md",
     "测试相关知识/Pytest自动化测试框架介绍.md",
     "测试相关知识/性能测试、Monkey测试、安全性测试.md",
+    "测试相关知识/测试基础知识.md",
+    "测试相关知识/测试概览/测试简介.md",
     "我的图库/测试/devops敏捷开发时序图.png",
     "基础英语学习/口语基础语法.md",
     "基础英语学习/口语常用句.md",
