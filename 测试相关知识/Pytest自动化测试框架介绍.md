@@ -25,7 +25,7 @@ date: 2025-12-15
     - llm_clinet.py ====>> 大模型客户端
     - http_client.py ====>> http请求客户端
     - ……
-- core ====>> 核心函数  
+- core ====>> 自动化测试核心方法
     - request.py ====>> 接口请求核心方法
     - assert.py ====>> 断言函数
     - ……
