@@ -28,11 +28,12 @@ date: 2025-12-15
 - core ====>> 核心函数  
     - request.py ====>> 接口请求核心方法
     - assert.py ====>> 断言函数
+    - ……
 - testcases ====>> 测试用例  
     - conftest.py ====>> Pytest测试框架的核心，为测试用例提供全局管理服务，包括测试前置步骤，修改测试行为，过滤测试用例  
     - test_xx.py ====>> 单测试用例文件，执行run_xx文件可自动识别并执行当前目录下全部单测用例文件
 - data ====>> 测试数据文件
-    - xx.yaml ====>> 存放接口请求所需的数据以及断言关键信息
+    - xx.yml ====>> 存放接口请求所需的数据以及断言关键信息
 - test-report ====>> 测试报告  
 - config ====>> 测试环境配置文件  
     - setting.ini ====>> 例如存放接口url，登陆信息等
@@ -44,7 +45,8 @@ date: 2025-12-15
 （1）**单个用例执行**：执行单测文件```test_xx.py```，通过```conftest.py ```调用测试用例数据和钩子函数，通过```setting.ini```调用测试环境数据，  调用```core```和```common```内的函数执行测试并断言，同时在终端打印测试结果
 （2）**全部用例执行**：执行run_testcase.py 文件，自动识别testcases下全部形如test_xx.py的单测文件，测试流程同上，最终生成测试报告保存于```test-report ```
 
-此处附上了gitee仓库中一个pytest测试框架代码：
+此处附上了github仓库中一个pytest测试框架代码：https://github.com/pytest-dev/pytest
+
 ### Pytest、Allure方法介绍
 
 
