@@ -45,8 +45,181 @@ date: 2025-12-15
 （1）**单个用例执行**：执行单测文件```test_xx.py```，通过```conftest.py ```调用测试用例数据和钩子函数，通过```setting.ini```调用测试环境数据，  调用```core```和```common```内的函数执行测试并断言，同时在终端打印测试结果
 （2）**全部用例执行**：执行run_testcase.py 文件，自动识别testcases下全部形如test_xx.py的单测文件，测试流程同上，最终生成测试报告保存于```test-report ```
 
-此处附上了github仓库中一个pytest测试框架代码：https://github.com/pytest-dev/pytest
+此处附上了github仓库中一个pytest测试框架代码以供参考：https://github.com/pytest-dev/pytest
 
 ### Pytest、Allure方法介绍
 
+Pytest库提供了一系列服务于自动化测试的手段，包括断言函数、Skip、Fixture函数、钩子函数、自动检索执行用例等等。Allure是一个用于生成并装饰测试报告的工具库，Pytest和Allure两者常常一起使用
 
+Pytest框架下有几个固定的文件：conftest文件、test_xx单测文件、pytest.in配置文件，简单介绍可见上文，此处我们通过这三个文件来介绍Pytest和Allure的基本使用方法：
+#### conftest
+
+```python
+import pytest
+
+BASE_PATH = xxx
+DATA_PATH = yyy
+
+- - -
+此处一般用于统一加载测试数据，便于后续单测文件导入
+- - -
+
+# Fixture函数
+# Fixture函数作用通常为预定义测试环境
+
+@pytest.fixture(scope="session")  
+def auth_login(base_url): 
+	""" 作用：在整个接口测试前登陆账号 """
+	username = xxx
+	password = yyy 
+	header = {  
+	    "Content-Type": "application/x-www-form-urlencoded"  
+	}  
+	payload = {  
+	    "username": username,  
+	    "password": password  
+	}  
+	loginInfo = user.login(data=payload, headers=header)  
+	step_login(username, password)  
+	yield loginInfo.json()
+
+@pytest.fixture(scope="module")  
+def db_connect():  
+    """ MySQL连接，在模块结束后自动关闭 """  
+    conn = pymysql.connect(  
+        host="localhost",  
+        user="test",  
+        password="test123",  
+        database="db_test"  
+    )  
+    cursor = conn.cursor()   
+    yield cursor  
+    cursor.close()    
+    conn.close()
+
+@pytest.fixture(scope='function')  
+def delay_between_cases():  
+    """ 每个用例测试执行后等待0.3秒再执行下一个用例 """  
+    yield  
+    time.sleep(0.3)
+
+""" 
+scope为fixture函数的作用域，包括以下四种
+function: 默认，每个用例执行一次
+class: 每个测试类执行一次
+module: 每个测试模块执行一次
+session: 测试前执行一次
+"""
+
+# 钩子函数
+# 钩子函数的作用为控制整个测试流程，包括测试前、测试中、测试结束和报告生成
+
+def pytest_runtest_setup(item):  
+    """ 每个测试执行前，自动打印以下信息 """  
+    print(f"\n▶️  准备运行: {item.name}")
+
+def pytest_collection_modifyitems(items):  
+    """ 收集完测试后，自动添加标记 """    
+    for item in items:  
+        if "api" in item.nodeid:  
+            item.add_marker(pytest.mark.api)
+
+def pytest_terminal_summary(terminalreporter):  
+    """ 测试结束后，自动统计 """  
+    passed = len(terminalreporter.stats.get('passed', []))  
+    print(f"\n📊 总计通过: {passed} 个测试")
+
+"""
+钩子函数命名必须是pytest_xx，并且基本圈定为以下几类
+会话级：
+	pytest_sessionstart(session)  整个测试开始前
+	pytest_sessionfinish(session) 整个测试结束后
+测试级：
+	pytest_runtest_setup(item) 每个测试开始前
+	pytest_runtest_call(item) 每个测试执行中
+	pytest_runtest_teardown(item) 每个测试结束后
+其他
+	pytest_collection_modifyitems(items) 收集完测试后
+	pytest_terminal_summary(terminalreporter) 测试结束后总结
+"""
+```
+#### test_xx
+
+```python
+import pytest  
+import allure   
+from testcases.conftest import DATA
+  
+@allure.severity(allure.severity_level.NORMAL)  
+@allure.epic("电商平台V2.0")  
+@allure.feature("用户模块管理")  
+@allure.story("登陆功能") 
+class Test_llm():  
+    @allure.title("用户登陆-正确账号密码") 
+    @allure.description("采用正确的账号密码登陆，账号为xxx，密码为yyy") 
+    @pytest.mark.agile  
+    @pytest.mark.parametrize("data",DATA)  
+    # @pytest.mark.skip(reason="跳过测试")
+    def test_llm(self, data):   
+        logger.info("***** 开始执行用例 *****")  
+		result = request(data)  
+        logger.info("***** 根据测试结果断言 *****")  
+        assert res_assert(result) 
+        logger.info("***** 用例测试结束*****")  
+  
+if __name__ == '__main__':  
+    pytest.main(["-q", "-s", "test_xx.py"])
+
+"""
+allure.severity规定了测试用例的优先级，包括BLOCKER, CRITICAL, NORMAL, MINOR, TRIVIAL
+
+从allure.epic到allure.title，测试所属层次逐渐降低；allure.description是对测试用例进一步描述介绍
+
+@pytest.mark.agile 指将当前用例标记为agile类型，标记可自定义
+
+@pytest.mark.parametrize("data",DATA) 为导入测试数据
+
+@pytest.mark.skip(reason="跳过测试") 为跳过当前测试
+"""
+```
+#### pytest.in
+
+下面是常用的一些pytest配置，基本上参照以下配置即可正常使用
+```python
+[pytest]  
+;测试文件路径,测试用例命名  
+testpaths = ./testcases  
+python_files = test*.py  
+  
+;测试用例类型标记  
+markers =  
+    agile : marks tests as agile  
+    smoke: marks tests as smoke    
+    test : marks tests as test  
+;日志配置  
+log_cli = False  
+  
+;测试输出标记  
+addopts =  
+    -v  
+    -s    
+    --tb=short    
+    --alluredir=test-report/allure-results --clean-alluredir   
+    --html=test-report/autotest_report.html --self-contained-html
+```
+
+除了上面三个文件外，通常还有一个位于自动化测试项目根目录下的run.py文件，这个文件用于检索执行全部测试用例，并输出测试报告，如下
+#### run
+```python
+# 执行全部测试用例并生成html测试报告  
+import pytest  
+import subprocess  
+  
+if __name__ == '__main__':   
+    logger.info('正在执行testcases目录下所有测试用例')  
+    pytest.main()  
+    logger.info('正在生成Allure-html测试报告')  
+    subprocess.run('allure generate test-report/allure-results -o test-report/allure-report --clean',  
+                   shell=True,  
+                   encoding='GBK')  
+```
