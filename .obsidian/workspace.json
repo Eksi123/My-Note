@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
+                "file": "测试相关知识/测试概览/YQ软件相关架构.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
+                "file": "测试相关知识/测试概览/YQ软件相关架构.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
+                "file": "测试相关知识/测试概览/YQ软件相关架构.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "测试相关知识/Pytest自动化测试框架介绍.md"
+                "file": "测试相关知识/测试概览/YQ软件相关架构.md"
               }
             }
           }
@@ -149,12 +149,12 @@
   },
   "active": "41748905db35d9e1",
   "lastOpenFiles": [
-    "git实战.md",
-    "测试相关知识/Pytest自动化测试框架介绍.md",
-    "测试相关知识/测试概览/自动化测试框架.md",
-    "测试相关知识/测试概览/自动化测试概览.pdf",
     "测试相关知识/性能测试介绍.md",
     "测试相关知识/测试基础知识.md",
+    "测试相关知识/Pytest自动化测试框架介绍.md",
+    "git实战.md",
+    "测试相关知识/测试概览/自动化测试框架.md",
+    "测试相关知识/测试概览/自动化测试概览.pdf",
     "测试相关知识/测试概览/功能测试用例设计能力勋章20251107-V14.pdf",
     "测试相关知识/测试概览/测试简介.md",
     "我的图库/测试/devops敏捷开发时序图.png",
