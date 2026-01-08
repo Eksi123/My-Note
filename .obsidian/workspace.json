@@ -16,9 +16,7 @@
                 "file": "测试相关知识/性能测试介绍.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "性能测试介绍"
+              }
             }
           },
           {
@@ -30,9 +28,7 @@
                 "file": "申根签证办理.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "申根签证办理"
+              }
             }
           }
         ],
@@ -55,11 +51,8 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+                "sortOrder": "alphabetical"
+              }
             }
           },
           {
@@ -74,9 +67,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -84,9 +75,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -117,9 +106,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "申根签证办理 的反向链接列表"
+              }
             }
           },
           {
@@ -131,9 +118,7 @@
                 "file": "申根签证办理.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "申根签证办理 的出链列表"
+              }
             }
           },
           {
@@ -143,12 +128,8 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+                "useHierarchy": true
+              }
             }
           },
           {
@@ -157,13 +138,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "申根签证办理.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "申根签证办理 的大纲"
+                "file": "申根签证办理.md"
+              }
             }
           }
         ],
@@ -176,7 +152,6 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:创建新数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -185,10 +160,10 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "29a542a85599e7f2",
+  "active": "26177f15fddd5091",
   "lastOpenFiles": [
-    "我的图库/其他/签证材料.png",
     "测试相关知识/性能测试介绍.md",
+    "我的图库/其他/签证材料.png",
     "申根签证办理.md",
     "测试相关知识/Pytest自动化测试框架介绍.md",
     "我的图库/网站搭建/线程进程和同步异步.png",
