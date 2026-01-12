@@ -13,12 +13,10 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "后续任务.md",
+                "file": "测试相关知识/性能测试介绍.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "后续任务"
+              }
             }
           }
         ]
@@ -40,11 +38,8 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+                "sortOrder": "alphabetical"
+              }
             }
           },
           {
@@ -59,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -69,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -94,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "后续任务.md",
+                "file": "测试相关知识/性能测试介绍.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "后续任务 的反向链接列表"
+              }
             }
           },
           {
@@ -113,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "后续任务.md",
+                "file": "测试相关知识/性能测试介绍.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "后续任务 的出链列表"
+              }
             }
           },
           {
@@ -128,12 +115,8 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+                "useHierarchy": true
+              }
             }
           },
           {
@@ -142,13 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "后续任务.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "后续任务 的大纲"
+                "file": "测试相关知识/性能测试介绍.md"
+              }
             }
           }
         ],
@@ -161,7 +139,6 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:创建新数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -170,8 +147,11 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "29a542a85599e7f2",
+  "active": "26177f15fddd5091",
   "lastOpenFiles": [
+    "git基本命令.md",
+    "后续任务.md",
+    "git实战.md",
     "测试相关知识/Pytest自动化测试框架介绍.md",
     "测试相关知识/测试基础知识.md",
     "测试相关知识/性能测试介绍.md",
@@ -179,10 +159,7 @@
     "测试相关知识/AI + 测试.md",
     "基础英语学习/旅游常用英语句子及单词.md",
     "基础英语学习/口语常用句.md",
-    "git实战.md",
-    "git基本命令.md",
     "申根签证办理.md",
-    "后续任务.md",
     "关于写代码这一块",
     "未命名.base",
     "未命名.md",
