@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "测试相关知识/对测试行业的一点思考.md",
+                "file": "测试相关知识/AI + 测试.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "测试相关知识/对测试行业的一点思考.md",
+                "file": "测试相关知识/AI + 测试.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "测试相关知识/对测试行业的一点思考.md",
+                "file": "测试相关知识/AI + 测试.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "测试相关知识/对测试行业的一点思考.md"
+                "file": "测试相关知识/AI + 测试.md"
               }
             }
           }
@@ -151,8 +151,8 @@
   "lastOpenFiles": [
     "测试相关知识/性能测试介绍.md",
     "测试相关知识/AI + 测试.md",
-    "测试相关知识/Pytest自动化测试框架介绍.md",
     "测试相关知识/对测试行业的一点思考.md",
+    "测试相关知识/Pytest自动化测试框架介绍.md",
     "后续任务.md",
     "测试相关知识/测试基础知识.md",
     "测试相关知识/UI测试_Monkey测试_性能测试_安全性测试/未命名 1.md",
