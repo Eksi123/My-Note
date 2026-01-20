@@ -13,12 +13,10 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "测试相关知识/AI + 测试.md",
+                "file": "测试相关知识/对测试行业的一点思考.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "AI + 测试"
+              }
             }
           }
         ]
@@ -40,11 +38,8 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+                "sortOrder": "alphabetical"
+              }
             }
           },
           {
@@ -59,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -69,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -94,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "创建自己的网站/网络那些事儿.md",
+                "file": "测试相关知识/对测试行业的一点思考.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "网络那些事儿 的反向链接列表"
+              }
             }
           },
           {
@@ -113,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "创建自己的网站/网络那些事儿.md",
+                "file": "测试相关知识/对测试行业的一点思考.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "网络那些事儿 的出链列表"
+              }
             }
           },
           {
@@ -128,12 +115,8 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+                "useHierarchy": true
+              }
             }
           },
           {
@@ -142,13 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "创建自己的网站/网络那些事儿.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "网络那些事儿 的大纲"
+                "file": "测试相关知识/对测试行业的一点思考.md"
+              }
             }
           }
         ],
@@ -161,7 +139,6 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -172,11 +149,14 @@
   },
   "active": "26177f15fddd5091",
   "lastOpenFiles": [
-    "测试相关知识/对测试行业的一点思考.md",
-    "测试相关知识/测试基础知识.md",
+    "测试相关知识/AI + 测试.md",
     "测试相关知识/性能测试介绍.md",
     "测试相关知识/Pytest自动化测试框架介绍.md",
-    "测试相关知识/AI + 测试.md",
+    "测试相关知识/对测试行业的一点思考.md",
+    "测试相关知识/测试基础知识.md",
+    "测试相关知识/安全测试简介.md",
+    "关于编程这一块/关于编程的基础科普.md",
+    "关于编程这一块/如何把代码写好.md",
     "后续任务.md",
     "机器学习_数据_算法/数据结构与算法代码汇总.md",
     "机器学习_数据_算法/论文赏析/以前算法考试总结.pdf",
@@ -185,8 +165,6 @@
     "关于编程这一块/~$程语言基础 .docx",
     "创建自己的网站/2 前后端架构设计（简单版本）.md",
     "创建自己的网站/1 LNMP网站框架.md",
-    "关于编程这一块/如何写出优雅高效的代码.md",
-    "关于编程这一块/关于程序的基础知识科普.md",
     "创建自己的网站/微服务架构+Docker.md",
     "创建自己的网站/网络那些事儿.md",
     "git基本命令.md",
@@ -198,7 +176,6 @@
     "AI应用",
     "我的图库/其他/互联网薪资.png",
     "测试相关知识/UI测试_Monkey测试_性能测试_安全性测试/未命名 1.md",
-    "测试相关知识/UI测试_Monkey测试_性能测试_安全性测试/未命名.md",
     "测试相关知识/UI测试_Monkey测试_性能测试_安全性测试/YQ端侧自动化测试框架.md",
     "基础英语学习/旅游常用英语句子及单词.md",
     "关于编程这一块",
