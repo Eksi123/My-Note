@@ -177,7 +177,7 @@ allure.severity规定了测试用例的优先级，包括BLOCKER, CRITICAL, NORM
 
 @pytest.mark.agile 指将当前用例标记为agile类型，标记可自定义
 
-@pytest.mark.parametrize("data",DATA) 为导入测试数据
+@pytest.mark.parametrize("data",DATA) 为导入测试数据，其中"data",DATA分别为变量名和数据
 
 @pytest.mark.skip(reason="跳过测试") 为跳过当前测试
 """
