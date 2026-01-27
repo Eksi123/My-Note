@@ -242,3 +242,11 @@ firewall-cmd --remove-protocol=ipv6-icmp --zone=public：将ipv6-icmp协议移�
 firewall-cmd --permanent xxx：以上修改防火墙配置的方法会立即生效，直到防火墙或系统重启后失效。若加上--permanent语句，则在重启防火墙配置后会永久生效
 firewall-cmd --reload：修改防火墙配置后，重新加载
 ```
+
+
+## 其他常用指令
+
+```powershell
+cat /etc/os-release: 查看操作系统版本信息
+
+```
