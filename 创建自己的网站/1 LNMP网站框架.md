@@ -44,114 +44,109 @@ PS：可以看到，同步和异步属于任务调度的不同方式，而进程
 
 **服务器性能指标**：评价一个WEB服务器可从业务指标和硬件指标两方面着手，业务指标如 并发连接数、文件吞吐量、响应时间等；硬件指标如CPU占用、内存占用、磁盘I/O速度等。此外在压力测试下考验服务器的稳定性也十分重要
 
-
-
-
 ### LNMP部署方法
 
-**前提条件**：有一个自己的Linux服务器，操作系统一般为centos或unbuntu，权限为root
+**前提条件**：有一个自己的Linux服务器，操作系统为centos或ubuntu（此处用的是ubuntu 22.04），权限一般为root
 
-【1】安装并配置Nginx
-```mysql
-step1: yum安装nginx软件
-dnf -y install http://nginx.org/packages/centos/8/x86_64/RPMS/nginx-1.18.0-1.el8.ngx.x86_64.rpm
-nginx -v
+【1】安装Nginx
+```shell
+apt update  # apt是ubuntu中的包管理器，这句命令用于更新linux本地的软件下载列表
+sudo apt update  # 如果当前用户不是root，那么可以加上 sudo 临时获得root权限
 
-step2：修改/etc/nginx/conf.d/nginx.conf 文件，进而与php联动
-vim /etc/nginx/conf.d/default.conf
-{修改一}
-    location / {
-        root   /usr/share/nginx/html;
-        index  index.html index.htm index.php;  # 增加index.php
-    }
+apt install nginx  # 安装nginx反向代理服务器
 
-{修改二} 取消下面这段代码的注释
-    location ~ \.php$ {  
-        root           /usr/share/nginx/html;  # 项目文件存储地址 # 改动1
-        # fastcgi_pass   127.0.0.1:9000; # 端口监听
-        fastcgi_pass   unix:/var/run/php-fpm/www.sock; # 套接字监听 # 改动2
-        fastcgi_index  index.php;
-        fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name; # 改动3
-        include        fastcgi_params;
-    }
+# apt remove nginx  # 卸载nginx软件，保留配置信息
 
-step4：修改/etc/nginx/nginx.conf文件中的user为www
-vim /etc/nginx/nginx.conf 
-	user  www;
+nginx --version  # 查看nginx版本信息
 
-step4：启动nginx服务,检查服务是否正常
-systemctl start nginx
-systemctl enable nginx
-采用http://IP地址的方式访问nginx服务，如果有Welcome to nginx!就说明成功了
+ps -aux | grep nginx  # 查看nginx相关进程信息
+
+which nginx  # 查看nginx可执行文件地址
+
+# /usr/sbin/nginx  # 通过可执行文件启动nginx服务
+systemctl start nginx  # 启动nginx服务
+systemctl stop nginx  # 暂停nginx服务
+systemctl restart nginx  # 重启动nginx服务
+systemctl enable nginx  # 设nginx为开机自启动
+systemctl status nginx  # 查看nginx服务状态
+
+采用http://主机IP地址的方式访问nginx服务，如果看到Welcome to nginx!页面就说明成功了
 ```
 
-【2】安装并配置Mysql
-```mysql
-step1: 安装数据库软件
-yum install mariadb-server mariadb -y
 
-step2: 启动数据库服务
-systemctl start mariadb.service 
-systemctl enable mariadb.service
+【2】安装Mysql
+```shell
+apt install mysql-server  # 安装mysql数据库 服务器端
 
-step3: 给mysql数据库服务设置密码
-mysqladmin -u root  password '123456' # 设置密码   
-mysql -u root -p123456
+mysql --version  # 查看mysql版本信息
+
+# 进入mysql服务器并修改root用户登录密码
+mysql
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password by '123456';
+FLUSH PRIVILEGES;
+exit
+
+# 后续登录需输入密码
+mysql -p
+ENTER:123456
+
+systemctl status mysql  # 查看msql服务状态
 ```
 
-【3】安装并配置Php
-```mysql
-step1: 添加并更新 epel 源
-dnf -y install epel-release
-dnf update epel-release
+【3】安装php
+```shell
+apt install php-fpm  # 安装php后端服务器
 
-step2:删除缓存的无用软件包并更新软件源
-dnf clean all
-dnf makecache
+php --version  # 查看php服务器版本信息x.y.z，如8.1.2
 
-step3:启动 PHP 7.3 模块，安装所需 PHP 应用
-dnf module enable php:7.3
-dnf install php php-curl php-dom php-exif php-fileinfo php-fpm php-gd php-hash php-json php-mbstring php-mysqli php-openssl php-pcre php-xml libsodium
-
-step4:编写配置文件,修改php进程所有者为www
-vim /etc/php-fpm.d/www.conf
-user = www
-group = www
-……
-;listen = 127.0.0.1:9000
-listen = /var/run/php-fpm/www.sock
-
-step5:启动php服务
-systemctl start php-fpm
-systemctl enable php-fpm
-
-step6:验证php与nginx联动是否正常
-echo "<?php phpinfo(); ?>" >> /usr/share/nginx/html/index.php
-采用http://IP地址/index.php的方式访问，如果出现php version就说明正常
+systemctl status phpx.y-fpm  # 查看php后端服务状态
 ```
 
-访问.php动态页面文件，常见问题及解决思路：
-（1）访问失败，提示无网络：可能是Nginx服务器未正常启动 / 网关被卡住
-（2）文件不存在：资源文件被删除或迁移 / 资源访问路径不对 / 资源访问权限不对
-（3）错误页面：nginx和php配置文件中用户名不统一 / fastcgi_pass和listen未对应上 / 配置文件访问权限不对
 
-访问报错时，首先应该
-（1）查看nginx和php服务器是否正常启动  systemctl status nginx / php-fpm
-（2）未启动，查看配置文件是否有误  nginx -t / php-fpm -t
-（3）已启动，查看日志提示信息 
-tail -f /var/log/nginx/error.log     /   tail -f /var/log/php-fpm/www-error.log
+【4】修改nginx和php配置信息
+```shell
+vim /etc/nginx/sites-available/default  # 修改nginx中默认网站default的配置信息
+{
+修改一：新增index.php，进而nginx能读取index.php文件
+	root /var/www/html;
 
-php监听端口或套接字文件
-（1）监听端口：通过网络来实现nginx和php联动，适用于多台计算机间的服务器联动，但需要考虑网络延迟、网络安全和防火墙设置
-（2）监听套接字文件：通过Unix 域套接字来实现nginx和php联动，适用于一台计算机内的服务器联动，但需要确保文件权限正确设置
+	# Add index.php to the list if you are using PHP
+	index index.php index.html index.htm index.nginx-debian.html;
 
+修改二：取消注释，修改php版本为当前版本（如php8.1）
+	location ~ \.php$ {
+			include snippets/fastcgi-php.conf;
+	#
+	#       # With php-fpm (or other unix sockets):
+			fastcgi_pass unix:/run/php/php8.1-fpm.sock;
+	#       # With php-cgi (or other tcp sockets):
+	#       fastcgi_pass 127.0.0.1:9000;
+	}
+}
 
-【4】安装并配置Wordpress
+cat /etc/php/8.1/fpm/pool.d/www.conf  # 查看php-fpm的配置信息是否ok
+{
+	listen = /run/php/php8.1-fpm.sock  # 版本为php8.1一致则ok
+	
+	# 确保下面这些用户名和组名均为www.data则ok，即php-fpm的pool用户与nginx的worker process用户进程名一致
+	user = www-data
+	group = www-data
+	
+	listen.owner = www-data
+	listen.group = www-data
+}
+
+# 最后查看nginx和php-fpm联动是否ok
+echo "<?php phpinfo(); ?>" >>/var/www/html/index.php  # 在网站文件目录下新建.php文件
+采用http://主机IP地址/index.php访问网站首页，若正常显示则说明成功
 ```
-step1: 下载并解压Wordpress至/usr/bin目录下
-cd /usr/bin
-wget https://wordpress.org/latest-zh_CN.tar.gz
-tar -xzf latest-zh_CN.tar.gz
+
+访问x.php文件显示错误，常见问题及解决思路：
+（1）访问失败，提示无网络：可能是Nginx服务器未正常启动
+（2）文件不存在：x.php文件被删除  或  x.php文件不在/var/www/html/下 
+（3）错误页面：nginx和php配置文件中用户名不统一（一般都是www.data）
+	nginx配置文件中fastcgi_pass和php配置文件中listen要一致
+	php-fpm的pool用户与nginx的worker process用户进程名要一致，同时x.php权限足够
 
 
-```
+【5】安装并配置Wordpress
