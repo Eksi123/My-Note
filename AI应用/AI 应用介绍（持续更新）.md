@@ -1,3 +1,3 @@
-
-Vibe Coding -> Claude Code -> Agent -> Agent skill -> MCP
-Prompt -> RAG
+---
+date: 2026-02-02
+---
