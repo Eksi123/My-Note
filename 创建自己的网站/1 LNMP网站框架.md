@@ -48,7 +48,7 @@ PS：可以看到，同步和异步属于任务调度的不同方式，而进程
 
 **前提条件**：有一个自己的Linux服务器，操作系统为centos或ubuntu（此处用的是ubuntu 22.04），权限一般为root
 
-【1】安装Nginx
+**【1】安装Nginx**
 ```shell
 apt update  # apt是ubuntu中的包管理器，这句命令用于更新linux本地的软件下载列表
 sudo apt update  # 如果当前用户不是root，那么可以加上 sudo 临时获得root权限
@@ -74,13 +74,13 @@ systemctl status nginx  # 查看nginx服务状态
 ```
 
 
-【2】安装Mysql
+**【2】安装Mysql**
 ```shell
 apt install mysql-server  # 安装mysql数据库 服务器端
 
 mysql --version  # 查看mysql版本信息
 
-# 进入mysql服务器并修改root用户登录密码
+# 进入mysql服务器并修改root用户登录密码，密码为123456仅作为示例
 mysql
 ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password by '123456';
 FLUSH PRIVILEGES;
@@ -93,17 +93,21 @@ ENTER:123456
 systemctl status mysql  # 查看msql服务状态
 ```
 
-【3】安装php
+**【3】安装php**
 ```shell
 apt install php-fpm  # 安装php后端服务器
 
 php --version  # 查看php服务器版本信息x.y.z，如8.1.2
 
+apt install php8.1-mysql  # 安装php-mysql扩展
+
 systemctl status phpx.y-fpm  # 查看php后端服务状态
+
+php -m | grep mysql  # 查看交互模块是否显示
 ```
 
 
-【4】修改nginx和php配置信息
+**【4】修改nginx和php配置信息**
 ```shell
 vim /etc/nginx/sites-available/default  # 修改nginx中默认网站default的配置信息
 {
@@ -138,7 +142,7 @@ cat /etc/php/8.1/fpm/pool.d/www.conf  # 查看php-fpm的配置信息是否ok
 
 # 最后查看nginx和php-fpm联动是否ok
 echo "<?php phpinfo(); ?>" >>/var/www/html/index.php  # 在网站文件目录下新建.php文件
-采用http://主机IP地址/index.php访问网站首页，若正常显示则说明成功
+采用http://主机IP地址 访问网站首页，若正常显示则说明成功
 ```
 
 访问x.php文件显示错误，常见问题及解决思路：
@@ -149,4 +153,69 @@ echo "<?php phpinfo(); ?>" >>/var/www/html/index.php  # 在网站文件目录下
 	php-fpm的pool用户与nginx的worker process用户进程名要一致，同时x.php权限足够
 
 
-【5】安装并配置Wordpress
+**【5】安装并配置Wordpress**
+现在LNMP框架已经搭建完了，接下来的内容就是将个人网站部（比如个人博客）部署到这个框架上，结合我们前面的知识，试想一下需要干那些工作：
+（1）下载博客网站的文件，且其中必须有一个网站主页文件，如index.php, index.html
+（2）将博客网站里的的文件移动到/var/www/html/下，或者自己创建一个目录var/www/blog保存博客文件
+（3）Mysql创建一个博客网站专用的database数据库（如blog），同时最好新建一个专门的用户来访问这个数据库（用root访问权限太高）
+（4）修改各种配置：nginx最好不要用默认的default，新建一个blog用于存放配置信息，修改里面的/var/www/html/ -> var/www/blog；然后是blog文件下配置php访问Mysql数据库的各种信息，包括登陆用户，密码等
+
+```shell
+Step1: mysql新建数据库，新建用户并赋权
+CREATE DATABASE wordpress;  # 新建数据库wordpress
+
+CREATE USER 'wordpress_user'@'localhost' IDENTIFIED BY '123456';  # 新建用户wordpress_user
+
+GRANT ALL PRIVILEGES ON wordpress.* TO 'wordpress_user'@'localhost';  # 赋予wordpress_user用户在wordpress数据库的全部权限
+
+FLUSH PRIVILEGES;  # 刷新数据库
+
+Step2: 下载wordpress博客网站文件，解压到/var/www目录下
+cd /tmp  # 进入到临时目录下
+wget https://wordpress.org/latest.tar.gz  # 下载wordpress压缩包
+tar -zxvf latest.tar.gz  # 解压压缩包得到wordpress文件夹
+# cd wordpress  # 查看wordpress目录下文件
+# ls
+mv wordpress /var/www/wordpress  # 把wordpress文件夹中内容移到/var/www/wordpress下
+chown www-data:www-data /var/www/wordpress  # 设置文件夹所有者和组为www-data
+chown 755 /var/www/wordpress  # 设置文件夹的访问权限为全部权限
+
+Step3-1: 修改nginx配置信息
+cd /etc/nginx/sites-available
+cp default wordpress.conf  # 把default的配置信息拷贝到wordpress.conf文件中
+vim wordpress.conf  # 修改网站主页文件的访问路径
+{
+	root /var/www/wordpress;
+}
+ln -s /etc/nginx/sites-available/wordpress.conf /etc/nginx/sites-enabled/  # 链接到/etc/nginx/sites-enabled/下
+
+rm /etc/nginx/sites-enabled/default  # 删除原配置信息的链接
+
+Step3-2: 修改wordpress配置信息
+cd /var/www/wordpress  
+cp wp-config-sample.php wp-config.php  # 复制并创建配置文件wp-config.php
+vim wp-config.php  # 修改wordpress连接数据库的配置信息
+{
+	define('DB_NAME', 'wordpress');
+	define('DB_USER', 'wordpress_user');
+	define('DB_PASSWORD', '123456');
+	define('DB_HOST', 'localhost');
+	define('DB_CHARSET', 'utf8mb4');
+	define('DB_COLLATE', 'utf8mb4_unicode_ci');
+}
+```
+
+
+**【6】用户注册并登陆博客**
+现在用http://主机IP地址访问就可以看到wordpress博客页面了，需要完成注册登陆过程，然后就可以进入博客了
+
+**登陆界面**
+![[登陆界面.png]]
+
+**博客后台**
+![[博客后台.png]]
+
+**博客前台**
+![[博客前台.png]]
+
+需知当前网站只是挂在自己的服务器下，其他用户还没法通过网络访问这个网站，因此后续还需要购买一个域名（如http://www.xgq_blog.com），并配置域名解析，最后网站还需要做备案审查。
