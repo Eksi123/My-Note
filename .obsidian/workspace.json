@@ -13,12 +13,10 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/AI 应用介绍（持续更新）.md",
+                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "AI 应用介绍（持续更新）"
+              }
             }
           }
         ]
@@ -40,11 +38,8 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+                "sortOrder": "alphabetical"
+              }
             }
           },
           {
@@ -59,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -69,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -94,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/AI 应用介绍（持续更新）.md",
+                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "AI 应用介绍（持续更新） 的反向链接列表"
+              }
             }
           },
           {
@@ -113,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/AI 应用介绍（持续更新）.md",
+                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "AI 应用介绍（持续更新） 的出链列表"
+              }
             }
           },
           {
@@ -128,12 +115,8 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+                "useHierarchy": true
+              }
             }
           },
           {
@@ -142,13 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/AI 应用介绍（持续更新）.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "AI 应用介绍（持续更新） 的大纲"
+                "file": "测试相关知识/Pytest自动化测试框架介绍.md"
+              }
             }
           }
         ],
@@ -161,7 +139,6 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -172,6 +149,10 @@
   },
   "active": "423ee2d2f971327c",
   "lastOpenFiles": [
+    "AI应用/AI 技术与应用介绍（持续更新）.md",
+    "LLM-service 自动化项目介绍.md",
+    "Pasted image 20260203135615.png",
+    "未命名.md",
     "关于编程这一块/关于编程的基础科普.md",
     "随笔小记/上古卷轴5控制台基本命令.md",
     "机器学习_数据_算法/如何搭建自己的大模型助手.md",
@@ -184,7 +165,6 @@
     "我的图库/网站搭建/博客前台.png",
     "我的图库/网站搭建/博客后台.png",
     "测试相关知识/性能测试介绍.md",
-    "AI应用/AI 应用介绍（持续更新）.md",
     "AI应用/大模型发展与前沿技术.md",
     "机器学习_数据_算法/数据结构与算法代码汇总.md",
     "其他文件/~$图表专用白板.docx",
@@ -207,16 +187,12 @@
     "申根签证办理.md",
     "AI应用",
     "我的图库/其他/互联网薪资.png",
-    "测试相关知识/UI测试_Monkey测试_性能测试_安全性测试/未命名 1.md",
-    "测试相关知识/UI测试_Monkey测试_性能测试_安全性测试/YQ端侧自动化测试框架.md",
-    "基础英语学习/旅游常用英语句子及单词.md",
     "关于编程这一块",
     "未命名.base",
     "机器学习与算法/论文赏析/算法题.pdf",
     "机器学习_数据_算法/论文赏析/Breaking the Sorting Barrier for Dssp.pdf",
     "我的图库/其他/签证材料.png",
     "我的图库/网站搭建/线程进程和同步异步.png",
-    "我的图库/测试/devops敏捷开发时序图.png",
-    "我的图库/YQ相关/场景控车时序图.png"
+    "我的图库/测试/devops敏捷开发时序图.png"
   ]
 }
