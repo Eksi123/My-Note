@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
+                "file": "关于编程这一块/关于编程的基础科普.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
+                "file": "关于编程这一块/关于编程的基础科普.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "测试相关知识/Pytest自动化测试框架介绍.md",
+                "file": "关于编程这一块/关于编程的基础科普.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "测试相关知识/Pytest自动化测试框架介绍.md"
+                "file": "关于编程这一块/关于编程的基础科普.md"
               }
             }
           }
@@ -149,6 +149,7 @@
   },
   "active": "423ee2d2f971327c",
   "lastOpenFiles": [
+    "测试相关知识/Pytest自动化测试框架介绍.md",
     "AI应用/AI 技术与应用介绍（持续更新）.md",
     "LLM-service 自动化项目介绍.md",
     "Pasted image 20260203135615.png",
@@ -171,7 +172,6 @@
     "创建自己的网站/微服务架构+Docker.md",
     "创建自己的网站/2 前后端架构设计.md",
     "创建自己的网站/网络那些事儿.md",
-    "测试相关知识/Pytest自动化测试框架介绍.md",
     "测试相关知识/对测试岗位的一点思考.md",
     "测试相关知识/测试基础知识.md",
     "我的图库/程序加载前.jpg",
