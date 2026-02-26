@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "创建自己的网站/容器化技术.md",
+                "file": "AI应用/AI技术介绍.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "创建自己的网站/容器化技术.md",
+                "file": "AI应用/AI技术介绍.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "创建自己的网站/容器化技术.md",
+                "file": "AI应用/AI技术介绍.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "创建自己的网站/容器化技术.md"
+                "file": "AI应用/AI技术介绍.md"
               }
             }
           }
@@ -147,15 +147,16 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "29a542a85599e7f2",
+  "active": "423ee2d2f971327c",
   "lastOpenFiles": [
+    "AI应用/如何搭建自己的大模型助手.md",
+    "创建自己的网站/容器化技术.md",
+    "创建自己的网站/网络那些事儿.md",
     "我的图库/网站搭建/容器化技术.png",
     "创建自己的网站/2 后台网站构建.md",
-    "创建自己的网站/容器化技术.md",
     "创建自己的网站/微服务架构+Docker.md",
     "创建自己的网站/1 LNMP网站框架.md",
     "AI应用/AI技术介绍.md",
-    "AI应用/如何搭建自己的大模型助手.md",
     "AI应用/手搓一个Agent工具.md",
     "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
     "AI应用/AI 模型与应用发展（持续更新）.md",
@@ -188,7 +189,6 @@
     "LLM-service 自动化项目介绍.md",
     "Pasted image 20260203135615.png",
     "Pasted image 20260202120853.png",
-    "我的图库/网站搭建/登陆界面.png",
     "其他文件/~$图表专用白板.docx",
     "我的图库/编程学习",
     "我的图库/新建文件夹",
