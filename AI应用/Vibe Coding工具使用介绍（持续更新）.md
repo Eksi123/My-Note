@@ -43,3 +43,8 @@ Github Copliot基本使用只需要考虑1-7即可，其中1为在代码编辑�
 参考链接：[Claude Code 从 0 到 1 全攻略：MCP / SubAgent / Agent Skill / Hook / 图片 / 上下文处理/ 后台任务_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV14rzQB9EJj/?spm_id_from=333.1387.favlist.content.click&vd_source=a28498a2ed8daf78a882503663602007)
 
 参考链接：[Claude Code 完整使用指南一、常用命令 斜杠命令 命令 说明 /help 查看帮助 /config 配置设置（ - 掘金](https://juejin.cn/post/7594398051721396262)
+
+
+### openclaw
+
+在云服务器部署openclaw
