@@ -1,3 +1,6 @@
+---
+date: 2026-02-27
+---
 
 AI infra + 微调/RAG + AI agent
 
