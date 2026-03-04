@@ -7,7 +7,7 @@ Vibe Coding，即氛围编程或直觉编程，是AI在编程领域的一个突�
 
 ### GitHub Copilot
 
-截止到目前，GitHub Copilot 有免费版、10美刀和39美刀三种收费模式，其中免费版只能每个月有限次地调用有限个数的大模型，有没有什么办法让我们免费地无限次地使用Copliot功能呢？如果你所在的公司正好统一配备了大模型key的话，那么最简单的方法就是将GitHub Copilot的大模型替换成公司的大模型，虽然效果不一定见的更好，但至少可以一直用不花钱，Copilot安装及使用方法可参考下面的链接教程
+Github Copliot只是众多vibe coding工具或插件中的一个，类似的还有cursor、codex、trae等等，选择github copliot的原因主要是它和vscode结合的很好。截止到目前，GitHub Copilot 有免费版、10美刀和39美刀三种收费模式，其中免费版只能每个月有限次地调用有限个数的大模型，有没有什么办法让我们免费地无限次地使用Copliot功能呢？如果你所在的公司正好统一配备了大模型key的话，那么最简单的方法就是将GitHub Copilot的大模型替换成公司的大模型，虽然效果不一定见的更好，但至少可以一直用不花钱，Copilot安装及使用方法可参考下面的链接教程
 
 参考链接：[(3 封私信 / 17 条消息) VSCode Copilot 也能支持其他OpenAI兼容接口啦，可以使用其他模型（DeepSeek、Kimi、Qwen）和第三方转发API - 知乎](https://zhuanlan.zhihu.com/p/1951238505524093197)
 
@@ -45,6 +45,45 @@ Github Copliot基本使用只需要考虑1-7即可，其中1为在代码编辑�
 参考链接：[Claude Code 完整使用指南一、常用命令 斜杠命令 命令 说明 /help 查看帮助 /config 配置设置（ - 掘金](https://juejin.cn/post/7594398051721396262)
 
 
-### openclaw
+### OpenClaw
 
-在云服务器部署openclaw
+最近在工位是不是经常听到”龙虾“这个词？嗯~是开饭了吗？nonono，龙虾指代的是最近另一款出名的AI工具 —— openclaw（之前也叫 clawdbot、Mlotbot），它的定位虽然不是vibe coding工具，而是全天候个人办公助手，但鉴于太太太出名了，我们同样还是简单介绍介绍吧，首先openclaw在github上有自己的开源项目，其活跃度是非常高的，再者openclaw有中文社区[OpenClaw 中文社区 - 开源免费 AI 助手 | WhatsApp/Telegram/微信自动化](https://clawd.org.cn/)，一些安装使用上的问题，以及openclaw的使用小妙招也可以参考这里。下文简单介绍在 linux云服务器上安装openclaw中文版的方法
+
+一键安装链接（国内镜像）：
+```
+curl -fsSL https://clawd.org.cn/install.sh | bash -s -- --registry https://registry.npmmirror.com
+```
+
+安装过程中的一些引导操作可参考下面的视频
+
+参考链接：[openclaw中文版安装教程_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV18bAazeEqy/?spm_id_from=333.337.search-card.all.click&vd_source=a28498a2ed8daf78a882503663602007)
+
+参考链接：[【保姆级】OpenClaw 全网最细教学：安装→Skills实战→多Agent协作，1 小时全精通！_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV1TpAZzeEiZ/?spm_id_from=333.337.search-card.all.click&vd_source=a28498a2ed8daf78a882503663602007)
+
+![[openclaw dashboard.png]]
+
+openclaw自带web服务器，安装的openclaw可以通过openclaw-cn dashboard命令或者http://localhost:18789/?token=xxx(自己设置的密码)直接在浏览器内打开UI页面；如果想远程访问该云服务器来使用openclaw，一种简单的操作是本地计算机先通过SSH隧道访问云服务器，再通过浏览器访问，如下
+```
+step1：建立SSH隧道
+ssh -N -L 18789:127.0.0.1:18789 root@云服务器公网IP
+root@云服务器公网IP's password: # 输入root用户密码
+
+step2：本地计算机访问openclaw
+浏览器输入 http://localhost:18789/?token=xxx
+```
+另一种更安全的操作是将openclaw的请求由云服务器上的nginx代理转发，那么在本地计算机浏览器应输入http://服务器公网IP地址，后续输入token即可访问openclaw
+
+参考链接：[OpenClaw 局域网访问配置指南 - 进化概率论](https://www.normdist.com/2026/02/25/OpenClaw-LAN-Access-Guide/)
+
+如果只打算在终端命令行与openclaw沟通，下面也提供了一些简单的指令：
+- openclaw-cn onboard : 交互式配置引导，一般用于首次更改配置
+- openclaw-cn configure :  交互式配置引导，已有配置下修改
+- openclaw-cn status --all : openclaw服务状态
+- openclaw-cn tui :  在终端打开openclaw对话框  —> /exit：退出当前会话
+- openclaw-cn dashboard : 在web页面打开openclaw平台（也可通过ip+端口访问）
+- openclaw-cn uninstall --all --yes : 完全卸载openclaw
+- openclaw-cn gateway : 启动openclaw服务
+- openclaw-cn gateway stop : 暂停openclaw服务
+- vim ~/.openclaw/openclaw.json : 修改配置文件
+
+
