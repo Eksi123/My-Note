@@ -48,7 +48,7 @@ mv file  dir：移动文件至文件夹
 mv file  ./file1：将file重命名为file1
 mv dir1  dir：移动文件夹至另一文件夹
 
-find / -name file/dir：搜索文件（夹）所在路径
+find ./ -name file/dir：搜索文件（夹）所在路径
 grep ‘匹配项’ file：搜索文件内所匹配内容
 
 tar -cvf xx.tar file/dir：把文件（夹）压缩为xx.tar

@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "生活随笔小记/打工人应具备哪些思维？.md",
+                "file": "程序员随笔/vscode调用包检索问题.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "生活随笔小记/打工人应具备哪些思维？.md",
+                "file": "程序员随笔/vscode调用包检索问题.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "生活随笔小记/打工人应具备哪些思维？.md",
+                "file": "程序员随笔/vscode调用包检索问题.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "生活随笔小记/打工人应具备哪些思维？.md"
+                "file": "程序员随笔/vscode调用包检索问题.md"
               }
             }
           }
@@ -149,10 +149,13 @@
   },
   "active": "2d5300e7bf130605",
   "lastOpenFiles": [
-    "AI应用/AI技术简介.md",
+    "程序员随笔/计算机常见概念介绍（持续更新）.md",
+    "程序员随笔/vscode调用包检索问题.md",
     "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
+    "AI应用/AI技术简介.md",
+    "Linux命令汇总.md",
+    "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
     "我的图库/AI/openclaw dashboard.png",
-    "生活随笔小记/打工人应具备哪些思维？.md",
     "生活随笔小记/工作心得随笔.md",
     "创建自己的网站/1 LNMP网站框架.md",
     "Mysql基本命令.md",
@@ -178,13 +181,11 @@
     "AI应用/手搓一个Agent工具.md",
     "测试相关知识/性能测试介绍.md",
     "测试相关知识/Pytest自动化测试框架介绍.md",
-    "程序员随笔/计算机常见概念介绍（持续更新）.md",
     "程序员随笔",
     "未命名 1.md",
     "未命名.md",
     "我的图库/其他/powershell终端.png",
     "Pasted image 20260220123520.png",
-    "生活随笔小记/迭代流转状态.md",
     "我的图库/AI",
     "关于编程这一块/~$程语言基础 .docx",
     "其他文件/~$图表专用白板.docx",

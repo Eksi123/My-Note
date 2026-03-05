@@ -82,8 +82,10 @@ step2：本地计算机访问openclaw
 - openclaw-cn tui :  在终端打开openclaw对话框  —> /exit：退出当前会话
 - openclaw-cn dashboard : 在web页面打开openclaw平台（也可通过ip+端口访问）
 - openclaw-cn uninstall --all --yes : 完全卸载openclaw
-- openclaw-cn gateway : 启动openclaw服务
+- openclaw-cn gateway start : 启动openclaw服务
 - openclaw-cn gateway stop : 暂停openclaw服务
+- openclaw-cn gateway restart : 重启openclaw服务
 - vim ~/.openclaw/openclaw.json : 修改配置文件
+- clawhub install "xxx" : 安装xxx skill
 
 
