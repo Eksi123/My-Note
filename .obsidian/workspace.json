@@ -13,12 +13,10 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
+                "file": "生活随笔小记/打工人应具备哪些思维？.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Vibe Coding工具使用介绍（持续更新）"
+              }
             }
           }
         ]
@@ -40,11 +38,8 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+                "sortOrder": "alphabetical"
+              }
             }
           },
           {
@@ -59,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -69,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -94,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/AI技术简介.md",
+                "file": "生活随笔小记/打工人应具备哪些思维？.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "AI技术简介 的反向链接列表"
+              }
             }
           },
           {
@@ -113,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/AI技术简介.md",
+                "file": "生活随笔小记/打工人应具备哪些思维？.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "AI技术简介 的出链列表"
+              }
             }
           },
           {
@@ -128,12 +115,8 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+                "useHierarchy": true
+              }
             }
           },
           {
@@ -142,13 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/AI技术简介.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "AI技术简介 的大纲"
+                "file": "生活随笔小记/打工人应具备哪些思维？.md"
+              }
             }
           }
         ],
@@ -161,7 +139,6 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -170,16 +147,16 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "29a542a85599e7f2",
+  "active": "2d5300e7bf130605",
   "lastOpenFiles": [
+    "AI应用/AI技术简介.md",
+    "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
     "我的图库/AI/openclaw dashboard.png",
     "生活随笔小记/打工人应具备哪些思维？.md",
     "生活随笔小记/工作心得随笔.md",
-    "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
     "创建自己的网站/1 LNMP网站框架.md",
     "Mysql基本命令.md",
     "创建自己的网站/2 后台网站构建.md",
-    "AI应用/AI技术简介.md",
     "AI应用/AI 模型与应用发展（持续更新）.md",
     "AI应用/如何搭建自己的大模型助手.md",
     "AI应用/制作一个小说问答智能体.md",
@@ -207,7 +184,6 @@
     "未命名.md",
     "我的图库/其他/powershell终端.png",
     "Pasted image 20260220123520.png",
-    "我的图库/其他/环境变量配置.png",
     "生活随笔小记/迭代流转状态.md",
     "我的图库/AI",
     "关于编程这一块/~$程语言基础 .docx",
