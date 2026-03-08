@@ -71,7 +71,7 @@ root@云服务器公网IP's password: # 输入root用户密码
 step2：本地计算机访问openclaw
 浏览器输入 http://localhost:18789/?token=xxx
 ```
-另一种更安全的操作是将openclaw的请求由云服务器上的nginx代理转发，那么在本地计算机浏览器应输入http://服务器公网IP地址，后续输入token即可访问openclaw
+另一种比较安全的操作是将openclaw的请求由云服务器上的nginx代理转发，那么在本地计算机浏览器应输入http://服务器公网IP地址，后续输入token即可访问openclaw
 
 参考链接：[OpenClaw 局域网访问配置指南 - 进化概率论](https://www.normdist.com/2026/02/25/OpenClaw-LAN-Access-Guide/)
 

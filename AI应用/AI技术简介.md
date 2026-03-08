@@ -57,6 +57,7 @@ embedding
 微调
 对齐
 部署
+量化
 
 
 ### Agent — 人工智能的最终形态？
@@ -64,6 +65,29 @@ embedding
 Agent MCP Skills
 
 
+Agent = 团队
+LLM是大脑，memory是记忆，prompt是原则 => 决策中心
+rag是外部知识，skill是工具，mcp是沟通渠道 => 执行中心
+workflow提供工作流，工作模式
+
+
+（2）不要一次性塞入大量的上下文给LLM，需要看什么就读取什么
+（3）一些重要机制：比如判断每一步操作是否正确，避免无意义的重试，出现错误尽量回滚复原，任务终止报警
+（4）agent需要在LLM的理解创新和propmt的严格准则找到平衡
+（5）企业级agent还需要考虑实际问题，比如稳定性问题，权限问题，响应时间过长问题，错误监督问题等等
+（6）尝试多个agent协同
+
+参考链接：https://www.zhihu.com/question/13476251758/answer/2010423359989629382
+参考链接：https://www.zhihu.com/question/1913932324036379153/answer/2009583413003298419
+参考链接：https://www.zhihu.com/question/12886054016/answer/1948090706246763020
+参考链接：https://www.zhihu.com/collection/995289560?page=2
+参考链接：https://www.zhihu.com/question/1913932324036379153/answer/1914821266575172448
+
+ AI agent目前可落地的几个场景
+
+（1）不涉及危险行为和高权限的：智能客服、提效小工具、数据分析
+（2）成熟的原生的能力：AI聊天机器人，游戏中的NPC AI对话
+（3）高度规范化的活：devops、爬虫写稿发布……
 
 
 何为AI？AI如何产生->模式学习->通用学习
