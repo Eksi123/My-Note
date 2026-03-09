@@ -16,7 +16,9 @@
                 "file": "AI应用/AI技术简介.md",
                 "mode": "source",
                 "source": false
-              }
+              },
+              "icon": "lucide-file",
+              "title": "AI技术简介"
             }
           }
         ]
@@ -38,8 +40,11 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical"
-              }
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
             }
           },
           {
@@ -54,7 +59,9 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              }
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
             }
           },
           {
@@ -62,7 +69,9 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {}
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
             }
           }
         ]
@@ -93,7 +102,9 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-coming-in",
+              "title": "AI技术简介 的反向链接列表"
             }
           },
           {
@@ -105,7 +116,9 @@
                 "file": "AI应用/AI技术简介.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-going-out",
+              "title": "AI技术简介 的出链列表"
             }
           },
           {
@@ -115,8 +128,12 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true
-              }
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
             }
           },
           {
@@ -125,8 +142,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/AI技术简介.md"
-              }
+                "file": "AI应用/AI技术简介.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "AI技术简介 的大纲"
             }
           }
         ],
@@ -139,6 +161,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -149,8 +172,11 @@
   },
   "active": "2d5300e7bf130605",
   "lastOpenFiles": [
+    "AI应用/如何搭建自己的大模型助手.md",
     "AI应用/AI 模型与应用发展（持续更新）.md",
+    "AI应用/制作一个小说问答智能体.md",
     "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
+    "AI应用/AI技术简介.md",
     "Linux命令汇总.md",
     "创建自己的网站/2 现代网站架构设计.md",
     "创建自己的网站/1 LNMP网站框架.md",
@@ -158,15 +184,12 @@
     "创建自己的网站/容器化技术.md",
     "测试相关知识/安全测试简介.md",
     "创建自己的网站/0 个人服务器.md",
-    "AI应用/AI技术简介.md",
     "程序员随笔/vscode调用包检索问题.md",
     "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
     "程序员随笔/计算机常见概念介绍（持续更新）.md",
     "我的图库/AI/openclaw dashboard.png",
     "生活随笔小记/工作心得随笔.md",
     "Mysql基本命令.md",
-    "AI应用/如何搭建自己的大模型助手.md",
-    "AI应用/制作一个小说问答智能体.md",
     "AI应用/AI技术介绍.md",
     "测试相关知识/AI + 测试.md",
     "后续任务.md",
