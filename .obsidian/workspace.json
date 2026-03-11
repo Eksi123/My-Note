@@ -1,24 +1,24 @@
 {
   "main": {
-    "id": "197ae718a80f2da0",
+    "id": "d6590c36565dbbd3",
     "type": "split",
     "children": [
       {
-        "id": "f691551e84881746",
+        "id": "6e3abf4f698c85a0",
         "type": "tabs",
         "children": [
           {
-            "id": "2d5300e7bf130605",
+            "id": "baae8f33a122be9a",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "程序员随笔/车载垂直领域大模型助手搭建.md",
+                "file": "程序员随笔/车载垂域大模型微调.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "车载垂直领域大模型助手搭建"
+              "title": "车载垂域大模型微调"
             }
           }
         ]
@@ -27,15 +27,15 @@
     "direction": "vertical"
   },
   "left": {
-    "id": "974976e99b7ac367",
+    "id": "be758f3d79e5b659",
     "type": "split",
     "children": [
       {
-        "id": "e48482d4658168d0",
+        "id": "4f836c6b9924ac3d",
         "type": "tabs",
         "children": [
           {
-            "id": "29a542a85599e7f2",
+            "id": "066981d4bd7db136",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
@@ -48,7 +48,7 @@
             }
           },
           {
-            "id": "105fa2e0556b3bf9",
+            "id": "889a4f469376af19",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -65,7 +65,7 @@
             }
           },
           {
-            "id": "8224ca17bef685cd",
+            "id": "b70cad399c4e7ec6",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
@@ -81,20 +81,20 @@
     "width": 300
   },
   "right": {
-    "id": "f0c2c7c5a6c10f4c",
+    "id": "de32378412291987",
     "type": "split",
     "children": [
       {
-        "id": "e5540cbe5d05b1ab",
+        "id": "048204dcbbf8d1e3",
         "type": "tabs",
         "children": [
           {
-            "id": "81d8f3422df45de1",
+            "id": "ba2fb62c314fad42",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/AI技术发展.md",
+                "file": "程序员随笔/车载垂域大模型微调.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,25 +104,25 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "AI技术发展 的反向链接列表"
+              "title": "车载垂域大模型微调 的反向链接列表"
             }
           },
           {
-            "id": "65cfb09c6855058a",
+            "id": "b5a577fa56f84a1d",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/AI技术发展.md",
+                "file": "程序员随笔/车载垂域大模型微调.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "AI技术发展 的出链列表"
+              "title": "车载垂域大模型微调 的出链列表"
             }
           },
           {
-            "id": "33fc15b82b335d51",
+            "id": "63691f0030cc9340",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -137,22 +137,21 @@
             }
           },
           {
-            "id": "c1f62c1617f6decf",
+            "id": "64f7f691dece5f1e",
             "type": "leaf",
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/AI技术发展.md",
+                "file": "程序员随笔/车载垂域大模型微调.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "AI技术发展 的大纲"
+              "title": "车载垂域大模型微调 的大纲"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -161,62 +160,20 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
       "daily-notes:打开/创建今天的日记": false,
       "templates:插入模板": false,
-      "command-palette:打开命令面板": false
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
     }
   },
-  "active": "2d5300e7bf130605",
+  "active": "baae8f33a122be9a",
   "lastOpenFiles": [
-    "生活随笔小记/软件开发流程.md",
-    "程序员随笔/车载垂直领域大模型助手搭建.md",
-    "生活随笔小记/培训课金句.md",
-    "生活随笔小记/工作心得随笔.md",
-    "生活随笔小记/迭代流转状态.md",
-    "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
-    "程序员随笔/vscode调用包检索问题.md",
-    "程序员随笔/计算机常见概念介绍（持续更新）.md",
-    "关于编程这一块/计算机视角下的“通信”.md",
-    "AI应用/AI技术发展.md",
-    "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
-    "AI应用/AI 模型与应用发展简介（持续更新）.md",
+    "程序员随笔/车载垂域大模型数据生成与清洗.md",
+    "程序员随笔/车载垂域大模型微调.md",
     "AI应用/Agent实战.md",
-    "AI应用/大模型微调+RAG实战.md",
-    "AI应用/如何搭建自己的大模型助手.md",
-    "Linux命令汇总.md",
-    "创建自己的网站/2 现代网站架构设计.md",
-    "创建自己的网站/1 LNMP网站框架.md",
-    "创建自己的网站/网络那些事儿.md",
-    "创建自己的网站/容器化技术.md",
-    "测试相关知识/安全测试简介.md",
-    "创建自己的网站/0 个人服务器.md",
-    "我的图库/AI/openclaw dashboard.png",
-    "Mysql基本命令.md",
-    "AI应用/AI技术介绍.md",
-    "测试相关知识/AI + 测试.md",
-    "后续任务.md",
-    "我的图库/网站搭建/容器化技术.png",
-    "我的图库/AI/github copliot工作区.png",
-    "Pasted image 20260222215222.png",
-    "我的图库/AI/claude终端.png",
-    "我的图库/AI/ollama截图.png",
-    "我的图库/AI/github copliot工作区.png",
-    "我的图库/AI/Deepseek网页版.png",
-    "程序员随笔",
-    "我的图库/其他/powershell终端.png",
-    "Pasted image 20260220123520.png",
-    "我的图库/AI",
-    "关于编程这一块/~$程语言基础 .docx",
-    "其他文件/~$图表专用白板.docx",
-    "我的图库/编程学习",
-    "我的图库/新建文件夹",
-    "机器学习_数据_算法/论文赏析/以前算法考试总结.pdf",
-    "AI应用",
-    "关于编程这一块",
-    "未命名.base"
+    "AI应用/大模型微调+RAG实战.md"
   ]
 }
