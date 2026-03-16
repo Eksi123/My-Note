@@ -13,12 +13,10 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md",
+                "file": "测试相关知识/性能测试介绍.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "AI技术发展（持续更新）"
+              }
             }
           }
         ]
@@ -40,11 +38,8 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+                "sortOrder": "alphabetical"
+              }
             }
           },
           {
@@ -59,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -69,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -94,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md",
+                "file": "测试相关知识/性能测试介绍.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "AI技术发展（持续更新） 的反向链接列表"
+              }
             }
           },
           {
@@ -113,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md",
+                "file": "测试相关知识/性能测试介绍.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "AI技术发展（持续更新） 的出链列表"
+              }
             }
           },
           {
@@ -128,12 +115,8 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+                "useHierarchy": true
+              }
             }
           },
           {
@@ -142,13 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "AI技术发展（持续更新） 的大纲"
+                "file": "测试相关知识/性能测试介绍.md"
+              }
             }
           }
         ]
@@ -160,7 +138,6 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -171,14 +148,25 @@
   },
   "active": "baae8f33a122be9a",
   "lastOpenFiles": [
+    "测试相关知识/Pytest自动化测试框架介绍.md",
+    "测试相关知识/性能测试介绍.md",
+    "git实战.md",
+    "git基本命令.md",
+    "Obsidian使用.md",
+    "Mysql基本命令.md",
+    "Markdown语法.md",
+    "创建自己的网站/容器化技术.md",
+    "创建自己的网站/2 现代网站架构设计.md",
+    "AI应用/大模型微调+RAG实战.md",
+    "AI应用/如何搭建自己的大模型助手.md",
+    "AI应用/Agent实战.md",
     "AI应用/AI 模型与应用发展简介（持续更新）.md",
+    "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
     "AI应用/AI技术发展（持续更新）.md",
     "程序员随笔/vscode调用包检索问题.md",
     "程序员随笔/计算机常见概念介绍（持续更新）.md",
     "程序员随笔/车载垂域大模型微调.md",
     "程序员随笔/车载垂域大模型数据生成与清洗.md",
-    "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
-    "AI应用/Agent实战.md",
-    "AI应用/大模型微调+RAG实战.md"
+    "生活随笔小记/打工人应具备哪些思维？（持续更新）.md"
   ]
 }
