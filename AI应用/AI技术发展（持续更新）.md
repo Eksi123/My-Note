@@ -62,9 +62,9 @@ AI Artificial Intelligence，是全社会全人类经久不衰的话题，让计
 
 - **从RNN到Self-Attention**：相较于CNN在CV视觉领域的大杀四方，RNN在NLP任务上的表现就不那么好了，为了定义输入文本中词序这一重要信息，RNN必须依序逐词/token输入网络，同时通过隐藏层来保存并向下一个词传递当前词的信息，最终利用最后一个词隐藏层的输出来计算预测损失，多么合理但不优雅的过程！与此同时，这种抛弃并行输入计算来换取词序信息的做法就一定值得吗？并非如此，不然也就不会有后续诸如双向RNN、LSTM门控单元、甚至TextCNN这种缝缝补补的做法了，在Transformer出现之前，并行高速计算和长文本信息记忆似乎就是不可能共存的一件事，但是在实际的研究中，已经出现过如RNN+Attention这种组合，Transformer的Self-Attention又有什么不同呢？计算过程上并没有什么不同，本质都是计算向量点积值并作Softmax归一化处理，最终得到一个权重关系，但最大的区别就是视角不一样了！之前的Attention主要是用在不同的对象间，例如计算一段文本对其他文本的注意力大小；但Self-Attention是用在某对象内部的不同元素，比如一段文本内某一个词对其他词的注意力大小。有什么不同？最大的不同是后者天然带有一种系统关联性！RNN苦苦追寻的词序依赖关系本质上也是一种下文对上文的注意力。Self-Attention让一段文本中的每一个词都可以关注到其他词，进一步利用关注度较高词的信息，这不得不说是一个神来之笔！另外，Self-Attention注意力权重的计算显然是可以并行的，你算你的我算我的，互不干扰。
 
-- **Tramsformer技术简介**：越简单越直观的设计往往可能是越可靠的，Transformer无疑是大道至简的代表作！
+- **Tramsformer技术简介**：越简单越直观的设计往往是越可靠的，Transformer无疑是大道至简的代表作！Multi-head-attention是Transformer中最最核心的模块，完整的Multi-head-attention模块包含Multi-Head 和Self-Attention两个操作：在上文中已经介绍了自注意力的计算方式和重要性，真实的操作包括让文本中每个词向量经过WQ、WK、WV三个方阵线性变换得到Q、K、V三个新词向量，明面上它们都表示该词向量但含义和作用稍有不同，Q=Query代表注意力的发起方；K=Key代表注意力的接受方；V=Value代表经过去噪后词向量的真实值。文本中的每个词向量经变换都得到QKV三个新向量，那么Q和K之间便可以两两计算注意力权重了，用某个词对文本中所有词（包括自身）的注意力权重和它们的V做线性组合得到重构后新词向量，与原词向量不同在于它关注到了上下文信息！什么是Multi-Head多头操作呢，其实就是将词向量经线性变换得到维度更低的词向量，比如512维压缩成64维，经过8次这样操作就得到8个低维词向量了（8个头），类似于卷积操作每个低维词向量用于关注原词向量不同方面的特征。就这样每个词向量的每个头经过类似的QKV操作得到8个含注意力的头，最后再做一次线性变换将之融合。除Multi-head-attention外，重要的操作还有（1）每个词向量在输入Transformer时会融合位置编码向量（2）词向量们经Multi-head-attention后会做残差连接（拼接原词向量）和归一化处理（Layer Norm）（3）Masked-multi-head attention掩码多头自注意力，与Multi-head-attention不同即在于一个文本中的词向量只能注意词序靠前的词向量，避免了偷看下文（4）Cross-attention交叉注意力，即用编码器输出的词向量作为K和V，解码器经Masked-multi-head attention后得到的词向量作为Q，融合两者的效果
 
-- Encoder-Decoder框架：BERT vs GPT
+- **Encoder-Decoder框架**：如下图所示，完整的Transformer包含了Encoder（编码器）和Decoder（解码器）两个模块，编码器和解码器在很多生成模型中都能见到，前者用于提取或理解输入信息，后者用于还原输入信息或者生成其他输出内容。Encoder和Decoder两个模块都可以实现并行计算，Encoder输入文本各个词的词向量，在Attention、残差连接、Layer Norm、Feed-Froward各个子模块并行计算后输出各个词的新向量；Decoder分为两个阶段来看，训练阶段采用Teacher Forcing策略来并行执行Masked-multi-head attention，后续经过Cross-attention、Linear全连接、Softmax归一化等等计算预测下一个词的损失函数；推理阶段采用KV-cache来加快自回归预测词的过程，预测到eos即结束。
 
 ![[Transformer框架图.png]]
 
@@ -80,7 +80,7 @@ AI Artificial Intelligence，是全社会全人类经久不衰的话题，让计
 
 ### 欢迎来到大模型时代
 
-何为大模型？为何实现质的突破
+何为大模型？为何实现质的突破，通用人工智能，提示学习，Prompt工程，多模态，AIGC
 
 微调
 对齐
