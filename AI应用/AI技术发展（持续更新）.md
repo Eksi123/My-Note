@@ -80,7 +80,9 @@ AI Artificial Intelligence，是全社会全人类经久不衰的话题，让计
 
 ### 欢迎来到大模型时代
 
-何为大模型？为何实现质的突破，通用人工智能，提示学习，Prompt工程，多模态，AIGC
+何为大模型？为何实现质的突破，通用人工智能，提示学习，Prompt工程，多模态，
+
+MOE、Long-context、
 
 微调
 对齐
