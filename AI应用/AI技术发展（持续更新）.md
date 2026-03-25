@@ -94,13 +94,15 @@ AI Artificial Intelligence，是全社会全人类经久不衰的话题，让计
 
 - **FlashAttention和PagedAttention**：相较于FFN层的完全并行计算，Attention层的计算更像是一种”伪并行“，尽管Q、K之间求向量点积可以分发给多个计算单元处理，但后续基于QK^T求注意力权重就必须要求所有点积同时参与计算，这就意味着必须要将QK^T和权重方阵P的计算结果存储并拿出，这一过程同时经历了内存和IO速度的消耗。FlashAttention的改进简单来讲就是跳过QK^T和P的存取过程，QK^T这一计算直接由不同计算单元分块完成，算完后不存直接算P，P算完后直接和V求线性组合。有人会说分块后的QK^T算出来的P不是局部注意力吗？确实如此，但FlashAttention也提出了一种注意力权重P增量计算的方法，即多个局部注意力通过增量迭代计算可以形成全局注意力！这一措施即保证了Attention层计算效果依旧，又加快了计算过程并节省了显存空间。PagedAttention考虑的是如何降低甚至避免显存碎片（预先分配的内存>实际使用的内存），其原理借鉴的是操作系统中虚拟内存分页技术，简单来讲就是某一段数据在虚拟内存的地址是连续的，而虚拟内存可以帮忙将这段数据中的小数据分别映射到不连续的物理内存地址上，这样就能避免存储空间浪费了。FlashAttention和PagedAttention是典型的从工程角度来优化模型的方法，对于显存的利用几乎提升到了极致
 
-- Linear Attention和Mamba：
+- **Linear Attention**：Attention层计算的另一个问题是Softmax(QK^T)·V的时间复杂度和空间度较高，其中时间复杂度近似为O(N^2d+Nd)，空间复杂度近似为O(N^2+Nd)，N为序列中token个数，d为词向量维度。在输入输出序列不是很长的时候（比如<10k）这一问题不算突出，然而若N>>d（比如N为100k）的时候就很严重了，复杂度中N^2意味着大量的计算。Linear Attention的解决思路是构造线性核函数替换Softmax，即K(QK^T) = ϕ(Q)·ϕ(K^T)，那么Softmax(QK^T)·V就等于ϕ(Q)·ϕ(K^T)·V = ϕ(Q)·(ϕ(K^T)·V)，先计算(ϕ(K^T)·V)再计算ϕ(Q)·ϕ(K^T)·V的时间复杂度和空间复杂度近似为O(Nd^2+Nd)和O(d^2+Nd)，这样即使面对长文本输入输出，整体的计算量依旧是可观的。另一方面大模型在推理阶段需要保存几乎全部输入输出上下文token的K、V向量（KV cache），使用Linear Attention意味着不再需要单独保存大小为(Nxd)的两个矩阵，而是只需要保存(ϕ(K^T)·V)这个(dxd)的方阵即可，在长文本输入输出时能大大节省显存！当然有利有弊，Linear Attention的计算方式并不能完全替代标准的Attention，原因即在于计算精度上还存在差距，因此一种更实用的方式是在中短文本用标准Attention计算，长文本用Linear Attention计算
 
-- 数据并行 / 张量并行 / 流水线并行：不太懂
+- **数据并行 / 张量并行 / 流水线并行**：在大数据大算力大模型的今天，使用单机单卡甚至单机多卡往往面临不够用的问题，即数据存不下（
 
-- 蒸馏和量化
+- **蒸馏和量化**：
 
-其他改进，如RoPE代替SPE、RMSNorm代替标准Layer Norm、PreNorm代替PostNorm、SwiGLU替换ReLU、BPE分词
+- **多模态训练语料对齐**：
+
+其他改进，如RoPE代替SPE、RMSNorm代替标准Layer Norm、PreNorm代替PostNorm、SwiGLU替换ReLU、BPE分词、Mamba
 
 
 **（2）大模型微调**
