@@ -107,9 +107,9 @@ AI Artificial Intelligence，是全社会全人类经久不衰的话题，让计
 
 **（2）大模型微调**
 
-- FT和SFT：大模型微调框架或平台 Transformer / LLaMA-Factory / Unsloth
+- FT和SFT：大模型微调框架或平台 Transformer / Peft / LLaMA-Factory / Unsloth
 
-- LoRA
+- LoRA   QLoRA
 
 - RLHF偏好对齐训练：PPO和DPO
 
@@ -119,9 +119,9 @@ AI Artificial Intelligence，是全社会全人类经久不衰的话题，让计
 
 
 **补充**：大模型微调的工程问题：
-（1）显存是否能装得下：参数精度
-（2）推理速度
-（3）上下文长度
+（1）显存考虑：训练，推理
+（2）推理速度：上下文长度非重点
+（3）模型评估：A/B测试、EvalScope
 
 ### Agent — AI智能的最终形态？
 
