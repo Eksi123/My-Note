@@ -13,12 +13,10 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "生活随笔小记/计算机性能参数.md",
+                "file": "AI应用/AI技术发展（持续更新）.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "计算机性能参数"
+              }
             }
           }
         ]
@@ -40,11 +38,8 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+                "sortOrder": "alphabetical"
+              }
             }
           },
           {
@@ -59,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -69,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -94,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "生活随笔小记/计算机性能参数.md",
+                "file": "AI应用/AI技术发展（持续更新）.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "计算机性能参数 的反向链接列表"
+              }
             }
           },
           {
@@ -113,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "生活随笔小记/计算机性能参数.md",
+                "file": "AI应用/AI技术发展（持续更新）.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "计算机性能参数 的出链列表"
+              }
             }
           },
           {
@@ -128,12 +115,8 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+                "useHierarchy": true
+              }
             }
           },
           {
@@ -142,13 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "生活随笔小记/计算机性能参数.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "计算机性能参数 的大纲"
+                "file": "AI应用/AI技术发展（持续更新）.md"
+              }
             }
           }
         ]
@@ -160,7 +138,6 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -169,19 +146,24 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "066981d4bd7db136",
+  "active": "4d4d986ea3c229a6",
   "lastOpenFiles": [
+    "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
+    "AI应用/AI 模型与应用发展简介（持续更新）.md",
+    "AI应用/Agent实战.md",
+    "AI应用/大模型微调+RAG实战.md",
+    "AI应用/如何搭建自己的大模型助手.md",
+    "创建自己的网站/网络那些事儿.md",
+    "创建自己的网站/容器化技术.md",
+    "关于编程这一块/计算机视角下的“通信”.md",
+    "AI应用/AI技术发展（持续更新）.md",
+    "生活随笔小记/计算机性能参数.md",
     "我的图库/我的计算机/显卡与显存.png",
     "我的图库/我的计算机",
     "我的图库/我的计算机/CPU.png",
-    "AI应用/如何搭建自己的大模型助手.md",
-    "生活随笔小记/计算机性能参数.md",
-    "AI应用/AI技术发展（持续更新）.md",
     "关于编程这一块/关于编程的基础科普.md",
-    "AI应用/AI 模型与应用发展简介（持续更新）.md",
     "测试相关知识/安全测试与大模型测试.md",
     "我的图库/AI/AI infra.png",
-    "AI应用/Agent实战.md",
     "851ae210eca5a6d1f735165d709e51d7 1.png",
     "我的图库/AI/Transformer框架图.png",
     "测试相关知识/性能测试介绍.md",
@@ -191,10 +173,7 @@
     "Obsidian使用.md",
     "Mysql基本命令.md",
     "Markdown语法.md",
-    "创建自己的网站/容器化技术.md",
     "创建自己的网站/2 现代网站架构设计.md",
-    "AI应用/大模型微调+RAG实战.md",
-    "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
     "程序员随笔/vscode调用包检索问题.md",
     "程序员随笔/计算机常见概念介绍（持续更新）.md",
     "程序员随笔/车载垂域大模型微调.md",

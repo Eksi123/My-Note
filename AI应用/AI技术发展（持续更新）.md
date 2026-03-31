@@ -107,7 +107,13 @@ AI Artificial Intelligence，是全社会全人类经久不衰的话题，让计
 
 **（2）大模型微调**
 
-- FT和SFT：大模型微调框架或平台 Transformer / Peft / LLaMA-Factory / Unsloth
+- FFT和PEFT：作为大模型下游任务适配的必要手段，微调（主要指监督微调SFT）的目标是在保留原有基座模型强大语义理解能力的基础上，使得微调后的大模型能够按照一定的规则或指令去理解并输出内容，同时兼顾对于专业领域知识的基本掌握。为什么要说基本掌握呢？因为不能保证大模型记住并且准确输出每一处细节，这就需要用到后面的RAG技术了。微调整体分为两种，全量参数微调（Full Fine-Tuning）和参数高效微调（Parameter-Efficient Fine-Tuning），前者是通过更新
+
+
+
+
+Prefix-Tuning、Prompt-Tuning、Adapter、LoRA
+大模型微调框架或平台 Transformer / Peft / LLaMA-Factory / Unsloth
 
 - LoRA   QLoRA
 
@@ -120,8 +126,9 @@ AI Artificial Intelligence，是全社会全人类经久不衰的话题，让计
 
 **补充**：大模型微调的工程问题：
 （1）显存考虑：训练，推理
-（2）推理速度：上下文长度非重点
+（2）微调数据集：
 （3）模型评估：A/B测试、EvalScope
+（4）推理速度优化：上下文长度非重点
 
 ### Agent — AI智能的最终形态？
 
