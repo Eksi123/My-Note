@@ -121,7 +121,7 @@ Prefix-Tuning、Prompt-Tuning、Adapter、LoRA
 
 - RAG
 
--  CoT思维链
+-  CoT思维链：Zero-Shot CoT / Few-Shot CoT
 
 
 **补充**：大模型微调的工程问题：
