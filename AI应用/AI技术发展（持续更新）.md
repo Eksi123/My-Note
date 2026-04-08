@@ -74,7 +74,7 @@ AI Artificial Intelligence，是全社会全人类经久不衰的话题，让计
 **（3）训练框架选哪个**？11
 **（4）怎么做并行训练**？多主机，多卡
 **（5）训练日志和check point**。可视化训练过程，关键日志信息记录，check point继续训练
-**（6）“炼丹”的基本修养**。网络层数，优化器+学习率，损失函数设计，batch_size，epoch轮数等
+**（6）“炼丹”的基本修养**。网络层数，优化器+学习率，损失函数设计，batch_size，epoch轮数等，数据与模型规模，过拟合
 **（7）怎么做模型评估**？benchmark基准测试，模型稳定性
 **（8）模型部署与调用**。加快推理，量化小模型，云端部署
 
@@ -107,15 +107,11 @@ AI Artificial Intelligence，是全社会全人类经久不衰的话题，让计
 
 **（2）大模型微调**
 
-- FFT和PEFT：作为大模型下游任务适配的必要手段，微调（主要指监督微调SFT）的目标是在保留原有基座模型强大语义理解能力的基础上，使得微调后的大模型能够按照一定的规则或指令去理解并输出内容，同时兼顾对于专业领域知识的基本掌握。为什么要说基本掌握呢？因为不能保证大模型记住并且准确输出每一处细节，这就需要用到后面的RAG技术了。微调整体分为两种，全量参数微调（Full Fine-Tuning）和参数高效微调（Parameter-Efficient Fine-Tuning），前者是通过更新
+- FFT和PEFT：作为大模型下游任务适配的必要手段，微调（主要指监督微调SFT）的目标是在保留原有基座模型强大语义理解能力的基础上，使得微调后的大模型能够按照一定的规则或指令去理解并输出内容，同时兼顾对于专业领域知识的基本掌握。为什么要说基本掌握呢？因为不能保证大模型记住并且准确输出每一处细节（这就需要用到后面的RAG技术）。微调整体分为两种，全量参数微调（Full Fine-Tuning）和参数高效微调（Parameter-Efficient Fine-Tuning），前者是更新模型内全部参数，旨在从根本上修改模型以适配新的知识领域和对话风格；后者则选择冻结绝大部分模型参数，只训练更新少量预置或新增的参数（通常只占原参数0.1%~1%）。在绝大部分应用场景下我们只需考虑PEFT即可，只要基座模型足够优秀，那么完全可以只更新极少量参数来显著拓展模型的应用能力，在减少训练推理部署资源的前提下，同时保留原模型的推理水平。另一方面，若是选择 基座模型+基座参数+新增参数 = 微调模型的方式（比如LoRA），那么意味着可以把原模型当作通用基座，新增参数作为插件来使用以适配不同的任务模式。大模型微调方法也经历了一个长期的发展过程，其中诞生了Adapter Tuning（在Self-Attention和FFN之间插入Adapter层）、Prompt Tuning（训练一段用于放在输入之前的token向量，即软提示文本）和Prefix Tuning（针对每一个Encoder层的K、Q输入都训练并拼接一段软提示文本）等方法，但最后是以LoRA为代表的微调方法占据了主流
 
+- LoRA / QLoRA：
 
-
-
-Prefix-Tuning、Prompt-Tuning、Adapter、LoRA
 大模型微调框架或平台 Transformer / Peft / LLaMA-Factory / Unsloth
-
-- LoRA   QLoRA
 
 - RLHF偏好对齐训练：PPO和DPO
 
@@ -132,7 +128,7 @@ Prefix-Tuning、Prompt-Tuning、Adapter、LoRA
 
 ### Agent — AI智能的最终形态？
 
-大模型躯干：Agent MCP Skills RAG
+大模型躯干：Agent MCP Skills RAG Harness
 
  MCP  -> skill
 
@@ -142,6 +138,7 @@ Agent = 团队
 LLM是大脑，memory是记忆，prompt是原则 => 决策中心
 rag是外部知识，skill是工具，mcp是沟通渠道 => 执行中心
 workflow提供工作流，工作模式
+Harness 流水线越苏约束
 
 
 （2）不要一次性塞入大量的上下文给LLM，需要看什么就读取什么
