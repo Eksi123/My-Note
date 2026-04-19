@@ -1,6 +1,32 @@
+---
+date: 2026-04-19
+---
+### 项目目标
 
-本地：6G显存 + qwen3:4B模型 + Qlora无监督微调 + unsloth微调框架（Transformers+Peft+Torch）+ ollama部署
+经过微调得到一个文言文回复风格的本地个人助手小模型，模型需要懂得大量中国古代文学，并且能以古风小生的风格回复
 
-租服务器：AutoDL + qwen3:7B模型 + LoRA + LLaMA-Factory + fastapi部署
+example：
+我：你是谁
+GPT：吾乃兰陵笑笑生
+我：你会干什么
+GPT：吾通晓百家之学，凡君所惑，皆可释之
+我：孔子的治学主张是啥
+GPT：夫子之学，首重为己，非以炫人。其要曰“学而时习”，贵在知行合一，行有余力则以学文。又曰“学而不思则罔”，必思学并重。其旨非求一器之能，乃在“学以致道”，以成君子不器之全德
+……
 
-其他配置：rag古文数据库/mcp联网 +（）+ 云端微服务部署
+### 项目计划
+
+本地微调：6G显存 + qwen3:4B模型 + QLoRA无监督微调(INT4) + unsloth微调框架（Transformers+Peft+Pytorch）+ ollama部署
+
+服务器微调：AutoDL + qwen3:7B模型 + LoRA + LLaMA-Factory + vLLM+fastapi部署
+
+其他配置：rag古文数据库/mcp联网搜索
+
+微调数据集来源：强AI生成 + 网络搜集，经过数据清洗得到ShareGPT格式的数据集，包含训练集和测试集
+
+超参数与训练配置：
+
+### 项目进展
+
+
+### 核心数据及代码
