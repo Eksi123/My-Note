@@ -136,7 +136,7 @@ LLM_call + Tool_call + 上下文工程
 
 微调不适合Agent，上下文工程才是正道，上下文充当迷你的操作系统，并且能实现tool的渐进式披露。操作系统包括任务调度，文件系统，
 
-Agent Loop
+Agent Loop：Agent框架设计的核心就是在Agent Loop这个While循环中设计如何管理上下文
 
 （2）Claude Code的产品理念
 
