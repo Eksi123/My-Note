@@ -126,12 +126,28 @@ AI Artificial Intelligence，是全社会全人类经久不衰的话题，让计
 
 Agent的出现是一个必然的结果，可以说还在人类遥望通用型AI生成式大模型的时候，就已经想到AI+Agent这个概念了，在拥有了大模型这颗大脑后，我们便会想着给它装上感官和手脚四肢等关键部分，将大模型从单纯的你问我答拓展到和人类 感知-决策-执行+自主学习 相同的能力和水平，尽管目前Agent主要是应用在计算机服务器内部，且大模型这颗“大脑”高度依赖网络，但可以预计的将来，高性能大模型的本地化部署以及车间机械臂，具身机器人，汽车无人机，家用电器等领域Agent代理都不再是梦想。另一方面，Agent这个概念并不是AI热潮下的原创，早在强化学习中就引用了Agent这一词，两者虽然形貌差距很大但都涉及到 环境感知-理解推理-执行反馈 这一思路，因而另一种说法是Agent利用大模型拓展了已有的传统的固定的工作流模式，大模型帮助Agent实现了更加灵活多样的工作编排
 
-Google给Agent的官方定义为：AI 智能体是使用 AI 来实现目标并代表用户完成任务的软件系统。其表现出了推理、规划和记忆能力，并且具有一定的自主性，能够自主学习、适应和做出决定。截止到今天（2026/4/20），基于Agent这一设计理念已催生出诸如Claude Code、Openclaw、Cursor等现象级产品，绝大多数Agent应用的整体架构都是类似的，可以简单分为 LLM + Planing工作流编排 + Multi Agent多智能体 + Memory工作记忆 + Skills/MCP工具 五大块，下文将从Agent架构设计和产品设计两部分进行介绍
+Google给Agent的官方定义为：AI 智能体是使用 AI 来实现目标并代表用户完成任务的软件系统。其表现出了推理、规划和记忆能力，并且具有一定的自主性，能够自主学习、适应和做出决定。截止到今天（2026/4/20），基于Agent这一设计理念已催生出诸如Claude Code、Openclaw、Cursor等现象级产品，绝大多数Agent应用的整体架构都是类似的，可以简单分为 LLM + Planing工作流编排  + Memory工作记忆 + Multi Agent多智能体 + Skills/MCP工具 五大块，下文将从Agent架构设计和产品设计两部分进行介绍
 ![[Agent简图仅供参考.png]]
 
-（1）Agent架构介绍
+**（1）Agent架构介绍**
 
-React模式、Plan-and-Execute 模式、Reflection 模式
+- **LLM中枢**：无论是LLM催生了Agent，还是Agent让LLM更上一层楼，LLM都是Agent中最核心的部分。Agent的工作模式要求LLM除了有博学的知识外，还需兼具成熟的任务规划编排能力，时至当下绝大多数主流大模型都满足要求。在AI Agent发展早期，研究员尝试通过微调大模型让它当下的项目更加适配（比如微调一个法律大模型用于法律相关Agent），但事实证明更有效的方式是用Token换智能：即通过全局prompt、项目prompt来约束大模型，同时用Memory的存取机制来间接实现大模型的不断更新和成长！用外部的上下文来替代模型内部的改变，虽然需要使用更多的token，但带来的优势是非常巨大的，一方面调用大模型变得更加灵活高效（解耦性），任一主流的通用大模型可直接用来充当Agent的中枢部分；另一方面Agent内的大模型能自主实现更新进化以适应项目需求
+
+- **Planing任务编排**： 
+
+Workflows固定的工作流，Agent-Loop运行机制，React模式、Plan-and-Execute 模式、Reflection 模式是任务执行模式
+
+- Memory记忆：短期记忆，长期记忆，记忆压缩，RAG
+
+- Multi Agent多智能体：类似子线程主线程对比，子Agent特点
+
+- CLI/Skills/MCP工具：执行的渠道，简单如CLI自己写脚本自己执行，Skills类似外挂工具箱，MCP目前主要是充当和外部数据库的接口，MCP落寞的原因是渐进式披露（MCP一次性加载太多）
+
+
+Agent就是一个项目团队
+
+
+
 
 LLM_call + Tool_call + 上下文工程
 
@@ -173,6 +189,10 @@ Agent五大模块：LLM+Planing工作流编排+Multi Agent多智能体+Memory记
 参考链接：https://www.zhihu.com/question/12886054016/answer/1948090706246763020
 参考链接：https://www.zhihu.com/collection/995289560?page=2
 参考链接：https://www.zhihu.com/question/1913932324036379153/answer/1914821266575172448
+
+参考链接：[(14 封私信 / 80 条消息) 一文读懂：Agent智能体的设计方法 - 知乎](https://zhuanlan.zhihu.com/p/1929919470589161854)
+参考链接：[(14 封私信 / 80 条消息) 详尽从零开始设计实现一个AI Agent框架 - 知乎](https://zhuanlan.zhihu.com/p/2027029874909397801)
+
 
  AI agent目前可落地的几个场景
 

@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md",
+                "file": "关于编程这一块/容器化技术.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md",
+                "file": "关于编程这一块/容器化技术.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md",
+                "file": "关于编程这一块/容器化技术.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md"
+                "file": "关于编程这一块/容器化技术.md"
               }
             }
           }
@@ -146,16 +146,21 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "066981d4bd7db136",
+  "active": "4d4d986ea3c229a6",
   "lastOpenFiles": [
+    "AI应用/AI技术发展（持续更新）.md",
+    "关于编程这一块/容器化技术.md",
+    "关于编程这一块/计算机视角下的“通信”.md",
+    "我的图库/网站搭建/容器化技术.png",
+    "我的图库/YQ相关/旗妙场景触发执行模拟信号链路图.png",
+    "我的图库/YQ相关/场景助手链路图.png",
+    "我的图库/YQ相关/旗妙场景链路图.png",
     "我的图库/AI/Agent简图仅供参考.png",
     "机器学习_数据_算法/leetcode-hot-100-解题集.md",
     "机器学习_数据_算法/算法荟萃.md",
     "机器学习_数据_算法/leetcode-sql-hot-解题集.md",
-    "AI应用/AI技术发展（持续更新）.md",
     "程序员随笔/车载垂域大模型微调.md",
     "AI应用/大模型微调+RAG+MCP实战.md",
-    "关于编程这一块/计算机视角下的“通信”.md",
     "AI应用/AI 模型与应用发展简介（持续更新）.md",
     "机器学习_数据_算法/数据结构与算法代码汇总.md",
     "后续任务.md",
@@ -171,7 +176,6 @@
     "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
     "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
     "创建自己的网站/网络那些事儿.md",
-    "创建自己的网站/容器化技术.md",
     "生活随笔小记/计算机性能参数.md",
     "我的图库/我的计算机/显卡与显存.png",
     "我的图库/我的计算机",
