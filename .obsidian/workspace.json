@@ -43,8 +43,7 @@
               }
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -110,7 +109,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "关于编程这一块/容器化技术.md",
+                "file": "关于编程这一块/计算机视角下的“通信”.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -127,7 +126,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "关于编程这一块/容器化技术.md",
+                "file": "关于编程这一块/计算机视角下的“通信”.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -150,7 +149,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "关于编程这一块/容器化技术.md"
+                "file": "关于编程这一块/计算机视角下的“通信”.md"
               }
             }
           }
@@ -171,11 +170,12 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "1852ed95cdb52e80",
+  "active": "acb712c32a2495d4",
   "lastOpenFiles": [
-    "AI应用/AI技术发展（持续更新）.md",
-    "关于编程这一块/计算机视角下的“通信”.md",
     "关于编程这一块/容器化技术.md",
+    "关于编程这一块/计算机视角下的“通信”.md",
+    "AI应用/AI技术发展（持续更新）.md",
+    "关于编程这一块/关于编程的基础科普.md",
     "AI应用/AI 模型与应用发展简介（持续更新）.md",
     "AI应用/大模型微调+RAG+MCP实战.md",
     "AI应用/如何搭建自己的大模型助手.md",
@@ -203,7 +203,6 @@
     "程序员随笔/计算机常见概念介绍（持续更新）.md",
     "程序员随笔/vscode调用包检索问题.md",
     "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
-    "生活随笔小记/计算机性能参数.md",
     "我的图库/我的计算机/显卡与显存.png",
     "我的图库/我的计算机",
     "我的图库/我的计算机/CPU.png",
