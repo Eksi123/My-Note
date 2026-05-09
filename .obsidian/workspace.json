@@ -43,7 +43,8 @@
               }
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -109,7 +110,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "关于编程这一块/计算机视角下的“通信”.md",
+                "file": "AI应用/AI技术发展（持续更新）.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -126,7 +127,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "关于编程这一块/计算机视角下的“通信”.md",
+                "file": "AI应用/AI技术发展（持续更新）.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -149,7 +150,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "关于编程这一块/计算机视角下的“通信”.md"
+                "file": "AI应用/AI技术发展（持续更新）.md"
               }
             }
           }
@@ -170,11 +171,11 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "acb712c32a2495d4",
+  "active": "240b30b52446e8f7",
   "lastOpenFiles": [
     "关于编程这一块/容器化技术.md",
-    "关于编程这一块/计算机视角下的“通信”.md",
     "AI应用/AI技术发展（持续更新）.md",
+    "关于编程这一块/计算机视角下的“通信”.md",
     "关于编程这一块/关于编程的基础科普.md",
     "AI应用/AI 模型与应用发展简介（持续更新）.md",
     "AI应用/大模型微调+RAG+MCP实战.md",
