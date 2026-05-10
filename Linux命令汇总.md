@@ -59,7 +59,7 @@ tar -xvf xx.tar -C dir：解压xx.tar至指定文件夹
 
 ## **应用安装与更新**
 ```powershell
-yum是linux-centos中非常便捷好用的应用管理器，其基本命令如下：
+yum是linux-centos7版本中非常便捷好用的应用管理器，其基本命令如下：
 yum repolist：查看系统中配置的软件仓库
 yum list：查看yum中所有可安装的应用包
 yum list installed: 查看已经安装的所有应用
@@ -72,7 +72,7 @@ rpm -qa:查看已安装的软件（应用）
 rpm -qa | grep xxx: 查找某软件（应用）包是否安装
 rpm -ql xxx: 查找软件（应用）xxx的文件列表
 
-与yum用法类似的是Linux-centos中的dnf应用管理器, Linux-Ubuntu中的apt应用管理器
+与yum用法类似的是Linux-centos9及以上版本中的dnf应用管理器, Linux-Ubuntu中的apt应用管理器
 
 如果是本地下载好的tar安装包，那么安装步骤通常为
 tar -xvf 安装包目录/xxx.tar: 解压安装包
@@ -81,7 +81,7 @@ cd 安装包目录/xxx: 进入安装包文件下
 make: 编译软件
 make install: 安装软件
 ```
-```
+
 ## 关机重启
 ```powershell
 shutdown -h：关机命令 
