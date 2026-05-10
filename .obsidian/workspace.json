@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "程序员随笔/各类镜像源（持续更新）.md",
+                "file": "AI应用/AI技术发展（持续更新）.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "各类镜像源（持续更新）"
+              "title": "AI技术发展（持续更新）"
             }
           }
         ]
@@ -171,6 +171,7 @@
   },
   "active": "1f6abca053bbe0f3",
   "lastOpenFiles": [
+    "程序员随笔/各类镜像源（持续更新）.md",
     "程序员随笔/计算机性能参数.md",
     "程序员随笔/计算机常见概念介绍（持续更新）.md",
     "git实战.md",
@@ -184,7 +185,6 @@
     "AI应用/如何搭建自己的大模型助手.md",
     "AI应用/大模型微调+RAG+MCP实战.md",
     "程序员随笔/vscode调用包检索问题.md",
-    "程序员随笔/各类镜像源（持续更新）.md",
     "Linux命令汇总.md",
     "我的图库/其他/vscode-setting.jpg",
     "创建自己的网站/0 个人服务器.md",
