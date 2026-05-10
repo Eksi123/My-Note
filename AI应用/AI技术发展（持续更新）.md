@@ -147,41 +147,8 @@ Google给Agent的官方定义为：AI 智能体是使用 AI 来实现目标并�
 （**2）Agent产品设计理念**
 通过上面的介绍或许你对AI Agent的底层设计有了一定了解，也能够基于Python或TypeScript等做出一些简单的demo，但要想真正将其拓展为一个Agent App则还有很多需要考虑的地方，下文将参考Claude Code、OpenClaw等Vibe Coding工具来进一步介绍产品级Agent的设计理念，用当下主流的话来说即是学习Agent的Harness Engineering
 
-- 生命线 — 安全与准确：
-- “多快好省”
-- 人机交互的拓展：
+- 生命线 — 安全与准确：hooks钩子函数的全局管控检查、human in loop人为介入、checkpoint机制断点重启、logging日志追踪、容错回滚
+- “多快好省”：缓存命中机制、上下文压缩机制、pageindex而非传统RAG
+- 人机交互：GUI和TUI、多channel远程沟通渠道、
 
-AI Agent当下的发展方向
-
-
-
-
-
-tip：上下文压缩、人为介入风险操作、兜底回复、容错回滚、消耗更少token（cache命中）、
-
-Openclaw =Agent +Websocket服务器
-
-claude code中的技术：采用关键词检索而非RAG，skill的组织方式，
-
-Harness
-
-UI界面
-
-缓存命中
-
-（2）不要一次性塞入大量的上下文给LLM，需要看什么就读取什么
-（3）一些重要机制：比如判断每一步操作是否正确，避免无意义的重试，出现错误尽量回滚复原，任务终止报警
-（4）agent需要在LLM的理解创新和propmt的严格准则找到平衡
-（5）企业级agent还需要考虑实际问题，比如稳定性问题，权限问题，响应时间过长问题，错误监督问题等等
-（6）产品定位一定要明确，不要一开始就想着做通用Agent
-
-
-
-
- AI agent目前可落地的几个场景
-
-（1）不涉及危险行为和高权限的：智能客服、提效小工具、数据分析
-（2）成熟的原生的能力：AI聊天机器人，游戏中的NPC AI对话
-（3）高度规范化的活：devops、爬虫写稿发布……
-
-Agent生产级开发的几个要求：更低的token消耗，更高的响应效率和执行水平，稳定性安全性，
+AI Agent当下的发展方向：先工作流后Agent、先专业Agent后通用Agent、先简单后复杂
