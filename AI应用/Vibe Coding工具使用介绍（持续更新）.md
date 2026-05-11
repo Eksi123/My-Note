@@ -89,3 +89,6 @@ step2：本地计算机访问openclaw
 - clawhub install "xxx" : 安装xxx skill
 
 
+关于Vibe Coding工具使用经验，可参考链接：[(23 封私信 / 83 条消息) 如何看待现阶段坚持不用 AI 的 「古法编程」？ - 知乎](https://www.zhihu.com/question/1924453356719543095/answer/1945274892372115675)
+![[vibecoding擅长.png]]
+![[vibecoding不擅长.png]]
