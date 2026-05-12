@@ -8,24 +8,12 @@
         "type": "tabs",
         "children": [
           {
-            "id": "cf2491f75107a05b",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
             "id": "dee4d4a55b67aebd",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
+                "file": "AI应用/AI技术发展.md",
                 "mode": "source",
                 "source": false
               }
@@ -97,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md",
+                "file": "AI应用/AI技术发展.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -114,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md",
+                "file": "AI应用/AI技术发展.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -137,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/AI技术发展（持续更新）.md"
+                "file": "AI应用/AI技术发展.md"
               }
             }
           }
@@ -158,11 +146,12 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "066981d4bd7db136",
+  "active": "dee4d4a55b67aebd",
   "lastOpenFiles": [
-    "我的图库/AI/Agent Harness.png",
     "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
-    "AI应用/AI技术发展（持续更新）.md",
+    "我的图库/AI/claude终端.png",
+    "AI应用/AI技术发展.md",
+    "我的图库/AI/Agent Harness.png",
     "我的图库/AI/vibecoding不擅长.png",
     "我的图库/AI/vibecoding擅长.png",
     "后续任务.md",
@@ -201,8 +190,6 @@
     "我的图库/YQ相关/旗妙场景链路图.png",
     "我的图库/AI/Agent简图仅供参考.png",
     "机器学习_数据_算法/leetcode-hot-100-解题集.md",
-    "我的图库/我的计算机/显卡与显存.png",
-    "我的图库/我的计算机",
-    "我的图库/我的计算机/CPU.png"
+    "我的图库/我的计算机"
   ]
 }
