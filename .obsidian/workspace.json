@@ -4,21 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "f0decaa2e761239b",
+        "id": "185701f71fd5292f",
         "type": "tabs",
         "children": [
           {
-            "id": "5d79710ee66c5f21",
+            "id": "d35b16bc69fd8f25",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "生活随笔小记/我的诗集.md",
+                "file": "关于编程这一块/容器化技术.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "我的诗集"
+              }
             }
           }
         ]
@@ -40,11 +38,8 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+                "sortOrder": "alphabetical"
+              }
             }
           },
           {
@@ -59,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -69,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -94,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "关于编程这一块/计算机视角下的“通信”.md",
+                "file": "关于编程这一块/容器化技术.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "计算机视角下的“通信” 的反向链接列表"
+              }
             }
           },
           {
@@ -113,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "关于编程这一块/计算机视角下的“通信”.md",
+                "file": "关于编程这一块/容器化技术.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "计算机视角下的“通信” 的出链列表"
+              }
             }
           },
           {
@@ -128,12 +115,8 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+                "useHierarchy": true
+              }
             }
           },
           {
@@ -142,13 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "关于编程这一块/计算机视角下的“通信”.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "计算机视角下的“通信” 的大纲"
+                "file": "关于编程这一块/容器化技术.md"
+              }
             }
           }
         ]
@@ -160,7 +138,6 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -169,8 +146,13 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "5d79710ee66c5f21",
+  "active": "d35b16bc69fd8f25",
   "lastOpenFiles": [
+    "生活随笔小记/我的诗文集.md",
+    "我的图库/诗文集/20190504.jpeg",
+    "关于编程这一块/容器化技术.md",
+    "创建自己的网站和应用/网络那些事儿.md",
+    "生活随笔小记/我的诗集.md",
     "我的图库/诗文集/20211002.jpg",
     "我的图库/诗文集/20220222.jpg",
     "我的图库/诗文集/20220109.jpg",
@@ -180,12 +162,7 @@
     "我的图库/诗文集/20181004.jpg",
     "我的图库/诗文集/20180807.jpg",
     "我的图库/诗文集/20180803.jpg",
-    "我的图库/诗文集/20180604.jpg",
-    "我的图库/诗文集/20171231.jpg",
-    "生活随笔小记/我的诗集.md",
     "创建自己的网站和应用/计算机视角下的“通信”.md",
-    "创建自己的网站和应用/网络那些事儿.md",
-    "关于编程这一块/容器化技术.md",
     "创建自己的网站和应用/GUI工具设计.md",
     "我的图库/诗文集",
     "我的图库/新建文件夹",
@@ -208,7 +185,6 @@
     "Linux命令汇总.md",
     "创建自己的网站和应用/0 个人服务器.md",
     "Mysql基本命令.md",
-    "Markdown语法.md",
     "text_data/validate_dataset.py",
     "text_data/real_novel_qa_sharegpt_classical.json",
     "text_data/generate_real_novel_dataset.py",
