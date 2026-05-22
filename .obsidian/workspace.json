@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "关于编程这一块/容器化技术.md",
+                "file": "生活随笔小记/旅行攻略/济州岛三日游.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "关于编程这一块/容器化技术.md",
+                "file": "生活随笔小记/旅行攻略/济州岛三日游.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "关于编程这一块/容器化技术.md",
+                "file": "生活随笔小记/旅行攻略/济州岛三日游.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "关于编程这一块/容器化技术.md"
+                "file": "生活随笔小记/旅行攻略/济州岛三日游.md"
               }
             }
           }
@@ -148,10 +148,22 @@
   },
   "active": "d35b16bc69fd8f25",
   "lastOpenFiles": [
+    "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
+    "生活随笔小记/旅行攻略/济州岛三日游.md",
+    "生活随笔小记/迭代流转状态.md",
     "生活随笔小记/我的诗文集.md",
-    "我的图库/诗文集/20190504.jpeg",
-    "关于编程这一块/容器化技术.md",
+    "生活随笔小记/旅行攻略",
+    "git实战.md",
+    "创建自己的网站和应用/GUI工具设计.md",
     "创建自己的网站和应用/网络那些事儿.md",
+    "创建自己的网站和应用/0 个人服务器.md",
+    "创建自己的网站和应用/计算机视角下的“通信”.md",
+    "创建自己的网站和应用/1 LNMP网站框架.md",
+    "创建自己的网站和应用/2 现代网站架构设计.md",
+    "关于编程这一块/关于编程的基础科普.md",
+    "关于编程这一块/容器化技术.md",
+    "关于编程这一块/如何把代码写好？.md",
+    "我的图库/诗文集/20190504.jpeg",
     "生活随笔小记/我的诗集.md",
     "我的图库/诗文集/20211002.jpg",
     "我的图库/诗文集/20220222.jpg",
@@ -162,12 +174,9 @@
     "我的图库/诗文集/20181004.jpg",
     "我的图库/诗文集/20180807.jpg",
     "我的图库/诗文集/20180803.jpg",
-    "创建自己的网站和应用/计算机视角下的“通信”.md",
-    "创建自己的网站和应用/GUI工具设计.md",
     "我的图库/诗文集",
     "我的图库/新建文件夹",
     "程序员随笔/各类镜像源（持续更新）.md",
-    "关于编程这一块/关于编程的基础科普.md",
     "关于编程这一块/计算机视角下的“通信”.md",
     "AI应用/AI技术发展概览.md",
     "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
@@ -176,22 +185,14 @@
     "程序员随笔/计算机性能参数.md",
     "程序员随笔/vscode调用包检索问题.md",
     "程序员随笔/计算机常见概念介绍（持续更新）.md",
-    "git实战.md",
     "git基本命令.md",
-    "关于编程这一块/如何把代码写好？.md",
     "AI应用/Agent实战.md",
-    "AI应用/如何搭建自己的大模型助手.md",
-    "AI应用/大模型微调+RAG+MCP实战.md",
-    "Linux命令汇总.md",
-    "创建自己的网站和应用/0 个人服务器.md",
-    "Mysql基本命令.md",
     "text_data/validate_dataset.py",
     "text_data/real_novel_qa_sharegpt_classical.json",
     "text_data/generate_real_novel_dataset.py",
     "text_data/real_novel_qa_sharegpt.json",
     "text_data/convert_to_classical_style.py",
     "text_data/clean_gpt_answers.py",
-    "text_data",
-    "我的图库/我的计算机"
+    "text_data"
   ]
 }
