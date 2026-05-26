@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "7b3c5256e2c713d4",
+        "id": "ed0387d0badd554d",
         "type": "tabs",
         "children": [
           {
-            "id": "cf8eb4ca81604b9c",
+            "id": "df8807db6c2b16ef",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/大模型微调+RAG+MCP实战.md",
+                "file": "AI应用/AI技术发展概览.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/大模型微调+RAG+MCP实战.md",
+                "file": "AI应用/AI技术发展概览.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/大模型微调+RAG+MCP实战.md",
+                "file": "AI应用/AI技术发展概览.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/大模型微调+RAG+MCP实战.md"
+                "file": "AI应用/AI技术发展概览.md"
               }
             }
           }
@@ -146,11 +146,16 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "cf8eb4ca81604b9c",
+  "active": "df8807db6c2b16ef",
   "lastOpenFiles": [
+    "AI应用/AI 模型与应用发展简介（持续更新）.md",
+    "生活随笔小记/旅行攻略/海拉尔-满洲里.md",
+    "生活随笔小记/旅行攻略/济州岛三日游.md",
+    "生活随笔小记/旅行攻略/青甘之旅（2025年8月）.md",
+    "AI应用/如何搭建自己的大模型助手.md",
+    "AI应用/大模型微调+RAG+MCP实战.md",
     "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
     "我的图库/其他/入职前考虑.png",
-    "AI应用/大模型微调+RAG+MCP实战.md",
     "我的图库/AI/企业级LLM微调2.png",
     "我的图库/AI/企业级LLM微调1.png",
     "Obsidian使用.md",
@@ -158,8 +163,6 @@
     "我的图库/AI/企业级LLM微调5.png",
     "我的图库/AI/企业级LLM微调4.png",
     "我的图库/AI/企业级LLM微调3.png",
-    "生活随笔小记/旅行攻略/济州岛三日游.md",
-    "生活随笔小记/旅行攻略/青甘之旅（2025年8月）.md",
     "生活随笔小记/迭代流转状态.md",
     "生活随笔小记/我的诗文集.md",
     "生活随笔小记/旅行攻略",
@@ -184,8 +187,6 @@
     "AI应用/AI技术发展概览.md",
     "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
     "后续任务.md",
-    "AI应用/AI 模型与应用发展简介（持续更新）.md",
-    "程序员随笔/计算机性能参数.md",
     "text_data/validate_dataset.py",
     "text_data/real_novel_qa_sharegpt_classical.json",
     "text_data/generate_real_novel_dataset.py",
