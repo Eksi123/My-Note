@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/AI技术发展概览.md",
+                "file": "AI应用/关于大模型的思考.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/AI技术发展概览.md",
+                "file": "AI应用/关于大模型的思考.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/AI技术发展概览.md",
+                "file": "AI应用/关于大模型的思考.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/AI技术发展概览.md"
+                "file": "AI应用/关于大模型的思考.md"
               }
             }
           }
@@ -148,12 +148,14 @@
   },
   "active": "df8807db6c2b16ef",
   "lastOpenFiles": [
-    "AI应用/AI 模型与应用发展简介（持续更新）.md",
-    "生活随笔小记/旅行攻略/海拉尔-满洲里.md",
     "生活随笔小记/旅行攻略/济州岛三日游.md",
-    "生活随笔小记/旅行攻略/青甘之旅（2025年8月）.md",
-    "AI应用/如何搭建自己的大模型助手.md",
+    "AI应用/关于大模型的思考.md",
     "AI应用/大模型微调+RAG+MCP实战.md",
+    "AI应用/如何搭建自己的大模型助手.md",
+    "AI应用/AI 模型与应用发展简介（持续更新）.md",
+    "AI应用/AI技术发展概览.md",
+    "生活随笔小记/旅行攻略/海拉尔-满洲里.md",
+    "生活随笔小记/旅行攻略/青甘之旅（2025年8月）.md",
     "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
     "我的图库/其他/入职前考虑.png",
     "我的图库/AI/企业级LLM微调2.png",
@@ -184,9 +186,7 @@
     "我的图库/新建文件夹",
     "程序员随笔/各类镜像源（持续更新）.md",
     "关于编程这一块/计算机视角下的“通信”.md",
-    "AI应用/AI技术发展概览.md",
     "AI应用/Vibe Coding工具使用介绍（持续更新）.md",
-    "后续任务.md",
     "text_data/validate_dataset.py",
     "text_data/real_novel_qa_sharegpt_classical.json",
     "text_data/generate_real_novel_dataset.py",
