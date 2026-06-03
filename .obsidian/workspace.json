@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/AI技术发展概览.md",
+                "file": "AI应用/大模型微调+RAG+MCP实战.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/AI技术发展概览.md",
+                "file": "AI应用/大模型微调+RAG+MCP实战.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/AI技术发展概览.md",
+                "file": "AI应用/大模型微调+RAG+MCP实战.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/AI技术发展概览.md"
+                "file": "AI应用/大模型微调+RAG+MCP实战.md"
               }
             }
           }
@@ -146,8 +146,10 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "df8807db6c2b16ef",
+  "active": "066981d4bd7db136",
   "lastOpenFiles": [
+    "我的图库/AI/大模型精度对比.png",
+    "AI应用/AI技术发展概览.md",
     "AI应用/Agent实战.md",
     "AI应用/大模型微调+RAG+MCP实战.md",
     "AI应用/关于大模型的思考.md",
@@ -159,7 +161,6 @@
     "程序员随笔/计算机性能参数.md",
     "程序员随笔/vscode调用包检索问题.md",
     "生活随笔小记/旅行攻略/济州岛三日游.md",
-    "AI应用/AI技术发展概览.md",
     "生活随笔小记/旅行攻略/海拉尔-满洲里.md",
     "生活随笔小记/旅行攻略/青甘之旅（2025年8月）.md",
     "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
@@ -181,7 +182,6 @@
     "创建自己的网站和应用/计算机视角下的“通信”.md",
     "创建自己的网站和应用/1 LNMP网站框架.md",
     "创建自己的网站和应用/2 现代网站架构设计.md",
-    "关于编程这一块/关于编程的基础科普.md",
     "我的图库/诗文集/20190504.jpeg",
     "我的图库/诗文集/20211002.jpg",
     "我的图库/诗文集/20220222.jpg",
