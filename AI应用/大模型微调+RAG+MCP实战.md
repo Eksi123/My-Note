@@ -23,9 +23,9 @@ GPT：夫子之学，首重为己，非以炫人。其要曰“学而时习”�
 
 ### 大模型微调计划
 
-本地微调：6G显存（垃圾3060） + qwen3:4B模型 + QLoRA无监督微调(INT4) + unsloth微调框架（Transformers+Peft+Pytorch）+ vLLM+fastapi部署
+本地微调：6G显存（垃圾3060） + qwen3.5:0.8B模型 + QLoRA无监督微调(INT4) + unsloth微调框架（Transformers+Peft+Pytorch）+ vLLM+fastapi部署
 
-服务器微调：AutoDL + qwen3:7B模型 + LoRA + LLaMA-Factory + vLLM+fastapi部署
+服务器微调：AutoDL + qwen3.5:7B模型 + LoRA + LLaMA-Factory + vLLM+fastapi部署
 
 其他配置：rag古文数据库/mcp联网搜索
 
@@ -41,6 +41,8 @@ GPT：夫子之学，首重为己，非以炫人。其要曰“学而时习”�
 
 
 ### 企业级大模型微调流程
+
+![[大模型精度对比.png]]
 
 ![[企业级LLM微调1.png]]
 
