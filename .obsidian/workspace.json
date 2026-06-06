@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/关于大模型的思考.md",
+                "file": "AI应用/大模型微调+RAG+MCP实战.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "关于大模型的思考"
+              "title": "大模型微调+RAG+MCP实战"
             }
           }
         ]
@@ -78,7 +78,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 438.5
   },
   "right": {
     "id": "de32378412291987",
@@ -171,12 +171,14 @@
   },
   "active": "df8807db6c2b16ef",
   "lastOpenFiles": [
-    "生活随笔小记/旅行攻略/海拉尔-额尔古纳市.md",
-    "我的图库/AI/大模型精度对比.png",
-    "AI应用/大模型微调+RAG+MCP实战.md",
-    "创建自己的网站和应用/0 个人服务器.md",
-    "AI应用/关于大模型的思考.md",
     "AI应用/AI技术发展概览.md",
+    "AI应用/大模型微调+RAG+MCP实战.md",
+    "我的图库/AI/qwen3_7B模型BF16精度下显存对比.jpg",
+    "我的图库/AI/qwen3_7B模型BF16精度下显存对比.png",
+    "生活随笔小记/旅行攻略/海拉尔-额尔古纳市.md",
+    "AI应用/关于大模型的思考.md",
+    "我的图库/AI/大模型精度对比.png",
+    "创建自己的网站和应用/0 个人服务器.md",
     "AI应用/Agent实战.md",
     "AI应用/Vibe Coding工具使用介绍.md",
     "AI应用/如何搭建自己的大模型助手.md",
@@ -205,9 +207,6 @@
     "创建自己的网站和应用/网络那些事儿.md",
     "创建自己的网站和应用/计算机视角下的“通信”.md",
     "创建自己的网站和应用/1 LNMP网站框架.md",
-    "创建自己的网站和应用/2 现代网站架构设计.md",
-    "我的图库/诗文集/20190504.jpeg",
-    "我的图库/诗文集/20211002.jpg",
     "我的图库/诗文集",
     "我的图库/新建文件夹",
     "text_data/validate_dataset.py",
