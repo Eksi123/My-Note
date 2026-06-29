@@ -4,21 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "1342b2ffb2801250",
+        "id": "64a7e7095b3da211",
         "type": "tabs",
         "children": [
           {
-            "id": "0d8cc63492b9ec7f",
+            "id": "2fc09e10834eec41",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "程序员随笔/Qwen Code卸载重装.md",
+                "file": "AI应用/用Agent工具写小说复盘.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Qwen Code卸载重装"
+              }
             }
           }
         ]
@@ -40,11 +38,8 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+                "sortOrder": "alphabetical"
+              }
             }
           },
           {
@@ -59,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -69,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -94,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/Agent实战.md",
+                "file": "AI应用/用Agent工具写小说复盘.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "Agent实战 的反向链接列表"
+              }
             }
           },
           {
@@ -113,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/Agent实战.md",
+                "file": "AI应用/用Agent工具写小说复盘.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "Agent实战 的出链列表"
+              }
             }
           },
           {
@@ -128,12 +115,8 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+                "useHierarchy": true
+              }
             }
           },
           {
@@ -142,13 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/Agent实战.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "Agent实战 的大纲"
+                "file": "AI应用/用Agent工具写小说复盘.md"
+              }
             }
           }
         ]
@@ -160,7 +138,6 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -169,11 +146,13 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "0d8cc63492b9ec7f",
+  "active": "2fc09e10834eec41",
   "lastOpenFiles": [
-    "YQ业务相关知识/大模型key.md",
-    "程序员随笔/Qwen Code卸载重装.md",
+    "AI应用/Skill 使用与创建.md",
+    "AI应用/用Agent工具写小说经历.md",
     "AI应用/Agent实战.md",
+    "程序员随笔/Qwen Code卸载重装.md",
+    "YQ业务相关知识/大模型key.md",
     "AI应用/大模型微调实战.md",
     "AI应用/Agent实战-基于QwenCode.md",
     "AI应用/Vibe Coding工具使用介绍.md",
@@ -199,8 +178,6 @@
     "我的图库/AI/qwen3_7B模型BF16精度下显存对比.png",
     "我的图库/AI/大模型精度对比.png",
     "创建自己的网站和应用/0 个人服务器.md",
-    "程序员随笔/编程中的几种常见文件格式.md",
-    "AI应用/AI 模型与应用发展简介（持续更新）.md",
     "我的图库/其他/入职前考虑.png",
     "我的图库/AI/企业级LLM微调2.png",
     "我的图库/AI/企业级LLM微调1.png",
