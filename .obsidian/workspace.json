@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/用Agent工具写小说复盘.md",
+                "file": "AI应用/Skill  和 Sub-Agent 使用与创建.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/用Agent工具写小说复盘.md",
+                "file": "AI应用/Skill  和 Sub-Agent 使用与创建.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/用Agent工具写小说复盘.md",
+                "file": "AI应用/Skill  和 Sub-Agent 使用与创建.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/用Agent工具写小说复盘.md"
+                "file": "AI应用/Skill  和 Sub-Agent 使用与创建.md"
               }
             }
           }
@@ -148,7 +148,8 @@
   },
   "active": "2fc09e10834eec41",
   "lastOpenFiles": [
-    "AI应用/Skill 使用与创建.md",
+    "AI应用/用Agent工具写小说复盘.md",
+    "AI应用/Skill  和 Sub-Agent 使用与创建.md",
     "AI应用/用Agent工具写小说经历.md",
     "AI应用/Agent实战.md",
     "程序员随笔/Qwen Code卸载重装.md",
@@ -177,7 +178,6 @@
     "我的图库/AI/qwen3_7B模型BF16精度下显存对比.jpg",
     "我的图库/AI/qwen3_7B模型BF16精度下显存对比.png",
     "我的图库/AI/大模型精度对比.png",
-    "创建自己的网站和应用/0 个人服务器.md",
     "我的图库/其他/入职前考虑.png",
     "我的图库/AI/企业级LLM微调2.png",
     "我的图库/AI/企业级LLM微调1.png",
