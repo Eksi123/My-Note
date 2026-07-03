@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/Skill  和 Sub-Agent 使用与创建.md",
+                "file": "AI应用/用AI Agent写小说复盘.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/Skill  和 Sub-Agent 使用与创建.md",
+                "file": "AI应用/用AI Agent写小说复盘.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/Skill  和 Sub-Agent 使用与创建.md",
+                "file": "AI应用/用AI Agent写小说复盘.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/Skill  和 Sub-Agent 使用与创建.md"
+                "file": "AI应用/用AI Agent写小说复盘.md"
               }
             }
           }
@@ -148,8 +148,9 @@
   },
   "active": "2fc09e10834eec41",
   "lastOpenFiles": [
-    "AI应用/用Agent工具写小说复盘.md",
+    "AI应用/AI技术发展概览.md",
     "AI应用/Skill  和 Sub-Agent 使用与创建.md",
+    "AI应用/用AI Agent写小说复盘.md",
     "AI应用/用Agent工具写小说经历.md",
     "AI应用/Agent实战.md",
     "程序员随笔/Qwen Code卸载重装.md",
@@ -157,7 +158,6 @@
     "AI应用/大模型微调实战.md",
     "AI应用/Agent实战-基于QwenCode.md",
     "AI应用/Vibe Coding工具使用介绍.md",
-    "AI应用/AI技术发展概览.md",
     "AI应用/如何搭建自己的大模型助手.md",
     "AI应用/关于大模型的思考.md",
     "生活随笔小记/旅行攻略/海拉尔-额尔古纳-满洲里市.md",
