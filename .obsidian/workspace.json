@@ -13,10 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/大模型微调实战.md",
+                "file": "AI应用/如何搭建自己的大模型助手.md",
                 "mode": "source",
                 "source": false
-              }
+              },
+              "icon": "lucide-file",
+              "title": "如何搭建自己的大模型助手"
             }
           }
         ]
@@ -38,8 +40,11 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical"
-              }
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
             }
           },
           {
@@ -54,7 +59,9 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              }
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
             }
           },
           {
@@ -62,7 +69,9 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {}
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
             }
           }
         ]
@@ -85,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/大模型微调实战.md",
+                "file": "AI应用/如何搭建自己的大模型助手.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -93,7 +102,9 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-coming-in",
+              "title": "如何搭建自己的大模型助手 的反向链接列表"
             }
           },
           {
@@ -102,10 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/大模型微调实战.md",
+                "file": "AI应用/如何搭建自己的大模型助手.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-going-out",
+              "title": "如何搭建自己的大模型助手 的出链列表"
             }
           },
           {
@@ -115,8 +128,12 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true
-              }
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
             }
           },
           {
@@ -125,8 +142,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/大模型微调实战.md"
-              }
+                "file": "AI应用/如何搭建自己的大模型助手.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "如何搭建自己的大模型助手 的大纲"
             }
           }
         ]
@@ -138,6 +160,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -148,19 +171,20 @@
   },
   "active": "2fc09e10834eec41",
   "lastOpenFiles": [
-    "Markdown语法.md",
-    "AI应用/大模型微调实战.md",
-    "AI应用/Agent实战.md",
-    "AI应用/用AI Agent写小说复盘.md",
+    "git实战.md",
     "AI应用/如何搭建自己的大模型助手.md",
-    "AI应用/关于大模型的思考.md",
+    "AI应用/大模型微调实战.md",
+    "AI应用/用AI Agent写小说复盘.md",
     "AI应用/AI技术发展概览.md",
+    "AI应用/Vibe Coding工具使用介绍.md",
     "AI应用/Skill  和 Sub-Agent 使用与创建.md",
+    "AI应用/Agent实战-基于QwenCode.md",
+    "AI应用/Agent实战.md",
+    "Markdown语法.md",
+    "AI应用/关于大模型的思考.md",
     "AI应用/用Agent工具写小说经历.md",
     "程序员随笔/Qwen Code卸载重装.md",
     "YQ业务相关知识/大模型key.md",
-    "AI应用/Agent实战-基于QwenCode.md",
-    "AI应用/Vibe Coding工具使用介绍.md",
     "生活随笔小记/旅行攻略/海拉尔-额尔古纳-满洲里市.md",
     "生活随笔小记/旅行攻略/青甘之旅（2025年8月）.md",
     "生活随笔小记/旅行攻略/济州岛三日游（2026年6月）.md",
@@ -174,7 +198,6 @@
     "YQ业务相关知识/测试汇总/Pytest自动化测试框架介绍.md",
     "YQ业务相关知识/测试汇总",
     "程序员随笔/车载垂域大模型数据生成与清洗.md",
-    "程序员随笔/vscode调用包检索问题.md",
     "我的图库/AI/qwen3_7B模型BF16精度下显存对比.jpg",
     "我的图库/AI/qwen3_7B模型BF16精度下显存对比.png",
     "我的图库/AI/大模型精度对比.png",
