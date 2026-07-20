@@ -54,7 +54,10 @@ grep ‘匹配项’ file：搜索文件内所匹配内容
 tar -cvf xx.tar file/dir：把文件（夹）压缩为xx.tar
 tar -xvf xx.tar：解压xx.tar
 tar -xvf xx.tar -C dir：解压xx.tar至指定文件夹
-*类似压缩和解压还有zip, rar等
+
+zip -r xx.zip file/dir：把文件（夹）压缩为xx.zip
+unzip xx.zip: 解压xx.zip
+unzip xx.zip -d dir: 解压xx.zip至指定文件夹
 ```
 
 ## **应用安装与更新**
@@ -72,7 +75,7 @@ rpm -qa:查看已安装的软件（应用）
 rpm -qa | grep xxx: 查找某软件（应用）包是否安装
 rpm -ql xxx: 查找软件（应用）xxx的文件列表
 
-与yum用法类似的是Linux-centos9及以上版本中的dnf应用管理器, Linux-Ubuntu中的apt应用管理器
+与yum用法类似的是Linux-centos9及以上版本中的dnf应用管理器, Linux-Ubuntu中的apt应用管理。centos中安装包以.rpm结尾，Ubuntu以.deb结尾
 
 如果是本地下载好的tar安装包，那么安装步骤通常为
 tar -xvf 安装包目录/xxx.tar: 解压安装包

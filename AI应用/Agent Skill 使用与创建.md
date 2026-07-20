@@ -24,7 +24,7 @@ AI Agent简单理解就是LLM_call + Tool_call，即大模型负责理解、思�
 对于绝大多数用户来说，自主决定Agent能干什么或者拓展Agent的工具能力是非常有吸引力的，而实现这一目标最简单的方式就是了解使用skill
 
 #### Skill是什么
-顾名思义，Skill就是辅助Agent完成其他特殊操作的拓展技能，但
+现在主流的通用Agent基本都内置了除skill外的其他常用工具，如Qwen Code、Claude Code、CodeX等等，因此可以认为Skill是“辅助”Agent完成其他特殊操作的拓展技能，需要特别强调的是
 
 
 

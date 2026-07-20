@@ -5,7 +5,7 @@ date: 2024-12-17
 
 SQL(Structured Query Language)是针对关系型数据库的操作语言，适用于Mysql、sql server等数据库，并且SQL在不同数据库上执行命令基本相同。SQL语句大致可分为四类：DDL(Data Definition Language)数据定义语言，用来定义数据库对象：库、表、列等；DML(Data Manipulation Language)数据操作语言，用来定义数据库记录（数据）；DCL(Data Control Language)数据控制语言，用来定义访问权限和安全级别；DQL(Data Query Language)数据查询语言，用来查询记录（数据）。
 
-### DCL命令
+### DCL命令[[Markdown语法]]
 ```mysql
 1.1 登录mysql客户端，连接本地服务器
 Cmd命令框：mysql -hlocalhost -uroot –p187733  （其中h为 服务器所在计算机IP地址 ，服务器在本机上则用localhost。u为user，root为用户名。P为password， 187733为密码）
@@ -51,7 +51,7 @@ index：可以创建和删除索引
 all或all privileges：代表指定权限等级的所有权限
 赋予用户权限：grant privilige_name on *.* to 'username'@'IP name';  权限赋予依次要求权限名，作用域和用户
 回收用户权限：revoke privilige_name on *.* from 'username'@'IP name';
-注：作用域*.*默认为全域，也可指定为某数据库 database_name.* ，或某数据库下某表database-name.table_name*
+注：作用域*.*默认为全域，也可指定为某数据库 datadatabase_name.* ，或某数据库下某表database-name.table_name*
 注：通常来讲，为避免误操作，应尽量减少使用本机上的root用户，最好的办法是新建一个恰当权限的用户
 注：MYSQL中是单句执行并操作的，无法像其他程序语言一样保存临时变量。
 
@@ -62,16 +62,16 @@ all或all privileges：代表指定权限等级的所有权限
 ```mysql
 2.1 数据库，表的简单查询
 展示所有数据库：show databases；
-切换某数据库：use base_name;     注：select database(); 可用于查看当前所在数据库
+切换某数据库：use database_name;     注：select database(); 可用于查看当前所在数据库
 展示该库下所有表：show tables;
 展示该库下某表的字段信息：describe table_name;
 展示该库下某表某字段记录值：select variable_name from table_name;     注：若variable-name = * 则为展示全部字段的值
 
 2.2 数据库、表的创建
-创建数据库：create database base_name character set utf8;   注：考虑到兼容性，通常编码设为UTF8
-删除数据库：drop database base_name;
+创建数据库：create database database_name character set utf8;   注：考虑到兼容性，通常编码设为UTF8
+删除数据库：drop database database_name;
 
-创建表：use base_name;  
+创建表：use database_name;  
 create table table_name(variable1  type1,   variable2  type2,   variable3  type3 ……);
 注：variable表示字段名，type表示字段类型，常用字段类型有INT、FLOAT、DOUBLE、CHAR(X)、VARCHAR、DATETIME等
 注：若要求表含有自增长的一个主键（一般为id号），则可添加字段id Int Unsigned Primary Key Auto_Increment。
@@ -147,6 +147,40 @@ select table_a.variable1, table_b.variable2 from table_a right join table_b
 全连接：包含两表中所有的记录，没有相互匹配的记录显示为NULL
 select table_a.variable1, table_b.variable2 from table_a full join table_b
 	on table_a.variable==table_b.variable; 
+```
+
+### 数据库/表导出与导入
+```mysql
+mysql数据库导入导出有两种常见用途，一是为了备份数据或者迁移数据，二是为了导出数据集用于后续的数据分析，不同的用途决定了mysql中数据库/表导出形式不同，前者实际是导出.sql脚本，而后者则需要导出如csv，json等结构化的数据集
+
+1.导入导出sql脚本：无需进入mysql终端，执行下面的命令后需输入用户密码
+若是导出数据库则sql脚本中包含创建数据库的指令，若是导出数据表则sql脚本中
+导出数据库：mysqldump -u username -p database_name > output.sql
+导出数据库（含建库指令）：mysqldump -u username -p --database database_name > output.sql
+导出数据表：mysqldump -u username -p database_name table1 table2 > output.sql
+导入至指定数据库：mysql -u username -p database_name < input.sql
+导入到新建数据库（脚本需含建库指令）：mysql -u username -p < input.sql
+
+2.导入导出csv等数据集：通常采用GUI工具或结合python等脚本语言使用
+from sqlalchemy import create_engine
+import pandas as pd
+
+# 1.创建数据库连接
+engine = create_engine('mysql+pymysql://username:password@IP:port/base_name')
+
+# 2.读取 MySQL 数据并导出为 CSV 数据集
+sql = "SELECT * FROM table_name" 
+df = pd.read_sql(sql, con=engine)
+df.to_csv('output.csv', index=False, encoding='utf-8-sig')
+
+# 3.读取 CSV 数据集并导入MySql数据库
+df = pd.read_csv('data.csv')
+df.to_sql( name='table_name', 
+		  con=engine, 
+		  index=False,
+		  if_exists='append',
+		  method="multi"
+	)
 ```
 
 ### Mysqladmin
