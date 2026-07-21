@@ -130,6 +130,7 @@ Google给Agent的官方定义为：AI 智能体是使用 AI 来实现目标并�
 
 参考链接：[(14 封私信 / 80 条消息) 一文读懂：Agent智能体的设计方法 - 知乎](https://zhuanlan.zhihu.com/p/1929919470589161854)
 参考链接：[(14 封私信 / 80 条消息) 详尽从零开始设计实现一个AI Agent框架 - 知乎](https://zhuanlan.zhihu.com/p/2027029874909397801)
+参考链接：[QwenCode智能体系统文件介绍 - 知乎](https://zhuanlan.zhihu.com/p/2062950134799980436)
 ![[Agent简图仅供参考.png]]
 
 **（1）Agent架构介绍**
