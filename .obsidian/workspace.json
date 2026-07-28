@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "git实战.md",
+                "file": "AI应用/Agent-Writer 实战.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "git实战.md",
+                "file": "AI应用/Agent-Writer 实战.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "git实战.md",
+                "file": "AI应用/Agent-Writer 实战.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "git实战.md"
+                "file": "AI应用/Agent-Writer 实战.md"
               }
             }
           }
@@ -148,7 +148,9 @@
   },
   "active": "acf93b11999df852",
   "lastOpenFiles": [
-    "AI应用/Agent实战.md",
+    "AI应用/Agent Skill 使用与创建.md",
+    "AI应用/Agent-Writer 实战.md",
+    "git实战.md",
     "AI应用/AI技术发展概览.md",
     "创建自己的网站和应用/计算机视角下的“通信”.md",
     "创建自己的网站和应用/2 现代网站架构设计.md",
@@ -158,7 +160,6 @@
     "AI应用/Vibe Coding工具使用介绍.md",
     "AI应用/Skill-creator技能手册介绍.md",
     "AI应用/QwenCode智能体系统文件介绍.md",
-    "AI应用/Agent Skill 使用与创建.md",
     "AI应用/用AI Agent写小说复盘.md",
     "AI应用/如何搭建自己的大模型助手.md",
     "AI应用/关于大模型的思考.md",
@@ -170,7 +171,6 @@
     "AI应用/Skill-creator 技能手册介绍.md",
     "Mysql基本命令.md",
     "Linux命令汇总.md",
-    "git实战.md",
     "git基本命令.md",
     "AI应用/QwenCode系统文件介绍.md",
     "AI应用/qwencode系统文件介绍.md",
