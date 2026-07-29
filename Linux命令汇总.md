@@ -247,9 +247,21 @@ firewall-cmd --reload：修改防火墙配置后，重新加载
 ```
 
 
-## 其他常用指令
+## Tmux终端复用
+在Linux中，当用户打开一个终端窗口并在该窗口内执行指令时，我们称这种临时的人机交互为一次“会话”（session），会话的特点是窗口与其中启动的进程是紧密连接的。打开终端窗口，会话开始；关闭窗口，会话结束，且会话内部的进程也会随之终止。典型代表如通过SSH隧道远程连接服务器后调起的终端窗口，一旦窗口关闭则再也无法找回执行的命令和输出结果，如果是正在运行某些程序或脚本，窗口关闭后也会强行终止
+
+解决该问题最常用的办法就是通过tmux将终端窗口与会话分离，窗口虽然关闭，但会话及会话内进程并不停止，常用指令如下
 
 ```powershell
-cat /etc/os-release: 查看操作系统版本信息
+sudo yum install tmux : centos安装tmux
+sudo apt-get install tmux : ubuntu安装tmux
 
+tmux new -s session_name : 创建新的会话
+tmux ls : 查看所有的tmux会话
+tmux kill-session -t session_name : 杀死某会话
+tmux switch -t session_name : 切换到某会话
+
+以下是会话接入与分离的必须操作
+tmux attach -t session_name : 重新接入某会话(必须！)
+tmux detach : 分离窗口与当前会话(必须！！！)
 ```
