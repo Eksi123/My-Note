@@ -264,4 +264,5 @@ tmux switch -t session_name : 切换到某会话
 以下是会话接入与分离的必须操作
 tmux attach -t session_name : 重新接入某会话(必须！)
 tmux detach : 分离窗口与当前会话(必须！！！)
+Ctrl + b，松开后按d : 分离窗口会话的快捷方式，适合窗口被进程占用的情况，此时无法用Ctrl + C终止进程
 ```

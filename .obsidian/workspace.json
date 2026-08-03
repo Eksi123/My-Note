@@ -16,7 +16,9 @@
                 "file": "AI应用/AI技术发展概览.md",
                 "mode": "source",
                 "source": false
-              }
+              },
+              "icon": "lucide-file",
+              "title": "AI技术发展概览"
             }
           },
           {
@@ -28,11 +30,27 @@
                 "file": "AI应用/Agent-Writer 实战.md",
                 "mode": "source",
                 "source": false
-              }
+              },
+              "icon": "lucide-file",
+              "title": "Agent-Writer 实战"
+            }
+          },
+          {
+            "id": "806952c33b53cf8a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Linux命令汇总.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Linux命令汇总"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -51,8 +69,11 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical"
-              }
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
             }
           },
           {
@@ -67,7 +88,9 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              }
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
             }
           },
           {
@@ -75,7 +98,9 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {}
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
             }
           }
         ]
@@ -98,7 +123,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/Agent-Writer 实战.md",
+                "file": "Linux命令汇总.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -106,7 +131,9 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-coming-in",
+              "title": "Linux命令汇总 的反向链接列表"
             }
           },
           {
@@ -115,10 +142,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/Agent-Writer 实战.md",
+                "file": "Linux命令汇总.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-going-out",
+              "title": "Linux命令汇总 的出链列表"
             }
           },
           {
@@ -128,8 +157,12 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true
-              }
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
             }
           },
           {
@@ -138,8 +171,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/Agent-Writer 实战.md"
-              }
+                "file": "Linux命令汇总.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Linux命令汇总 的大纲"
             }
           }
         ]
@@ -151,6 +189,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -159,8 +198,9 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "acf93b11999df852",
+  "active": "806952c33b53cf8a",
   "lastOpenFiles": [
+    "AI应用/Agent-Writer 实战.md",
     "AI应用/OpenHarness-项目介绍.md",
     "AI应用/OpenHarness-项目结构分析.md",
     "git实战.md",
@@ -168,7 +208,6 @@
     "Markdown语法.md",
     "Obsidian使用.md",
     "Mysql基本命令.md",
-    "AI应用/Agent-Writer 实战.md",
     "AI应用/AI技术发展概览.md",
     "AI应用/Agent Skill 使用与创建.md",
     "创建自己的网站和应用/计算机视角下的“通信”.md",
