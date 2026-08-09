@@ -13,44 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/AI技术发展概览.md",
+                "file": "生活随笔小记/我的诗文集.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "AI技术发展概览"
-            }
-          },
-          {
-            "id": "acf93b11999df852",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "AI应用/Agent-Writer 实战.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Agent-Writer 实战"
-            }
-          },
-          {
-            "id": "806952c33b53cf8a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Linux命令汇总.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Linux命令汇总"
+              "title": "我的诗文集"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -198,18 +169,20 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "806952c33b53cf8a",
+  "active": "066981d4bd7db136",
   "lastOpenFiles": [
+    "我的图库/诗文集/20260807.jpg",
+    "AI应用/大模型微调实战.md",
+    "AI应用/Agent Skill 使用与创建.md",
     "AI应用/Agent-Writer 实战.md",
+    "AI应用/AI技术发展概览.md",
+    "Linux命令汇总.md",
     "AI应用/OpenHarness-项目介绍.md",
     "AI应用/OpenHarness-项目结构分析.md",
     "git实战.md",
-    "Linux命令汇总.md",
     "Markdown语法.md",
     "Obsidian使用.md",
     "Mysql基本命令.md",
-    "AI应用/AI技术发展概览.md",
-    "AI应用/Agent Skill 使用与创建.md",
     "创建自己的网站和应用/计算机视角下的“通信”.md",
     "创建自己的网站和应用/2 现代网站架构设计.md",
     "创建自己的网站和应用/网络那些事儿.md",
@@ -221,14 +194,12 @@
     "AI应用/用AI Agent写小说复盘.md",
     "AI应用/如何搭建自己的大模型助手.md",
     "AI应用/关于大模型的思考.md",
-    "AI应用/大模型微调实战.md",
     "我的图库/AI/skillsmp.png",
     "我的图库/AI/skill-creator.png",
     "我的图库/AI/SKILL_md.png",
     "AI应用/skill-creator技能手册介绍.md",
     "AI应用/Skill-creator 技能手册介绍.md",
     "git基本命令.md",
-    "AI应用/QwenCode系统文件介绍.md",
     "我的图库/AI/qwen3.5_0.8B模型BF16精度下显存对比.png",
     "YQ业务相关知识/测试汇总",
     "我的图库/AI/qwen3_7B模型BF16精度下显存对比.jpg",
