@@ -5,16 +5,16 @@ date: 2026-07-27
 
 参考链接：[AI技术发展概览 - 知乎](https://zhuanlan.zhihu.com/p/2016187327089751316)
 
-关于AI Agent的基本概念可参考上述链接，现在让我们脚踏实地，一起来学习如何实现Agent的基本结构和运行逻辑，最终目标是搭建一个可用于撰写中短篇小说的Writer Agent
+关于AI Agent的基本概念可参考上述链接，现在让我们脚踏实地，一起来学习如何实现Agent的基本结构和运行逻辑，最终目标是搭建一个可用于撰写中短篇小说的Writer AI Agent
 
 #### 如何实现Agent-Loop?
-
+Agent-Loop是整个Agent运行的核心框架，无论是LLM思考决策还是工具调用执行都依附于Agent-Loop这一底层框架机制上，目前Agent-Loop的实现普遍参考并结合了ReAct、Reflection、Plan等模式，总体上可概括为 LLM思考 -> LLM决策与工具调用 -> 工具执行与反馈，且在执行完多个Loop后引入 LLM反思 这一步骤。实践证明，即使是在HotpotQA（多跳问答）和 FEVER（事实验证）这些较为简单的任务上，Agent-Loop也比纯CoT或者Act表现要好，这些表明了Agent较高的实用价值。下文给出了一个AI Agent的实现Demo，包含工具注册，Agent-Loop等基本要素
 
 
 ```python
 '''
 AI Agent Demo实现，重点介绍Agent-Loop，工具注册和调用等实现原理
-Agent-Loop:思考 -> 行动 ->反馈
+Agent-Loop:思考 -> 行动 -> 观察
 Tool_call:tool定义 -> tool注册 -> tool调用 -> tool执行
 '''
 
@@ -140,7 +140,7 @@ def agent_loop(user_input: str, max_iterations: int = 5):
     tools = get_tools_schema()
     
     for _ in range(max_iterations):
-        # 1. LLM思考决策
+        # 1. LLM思考决策（包含了状态评估）
         response = llm.chat(messages, tools=tools)
         
         # 2. 判断是否需要调用工具
@@ -172,7 +172,7 @@ def agent_loop(user_input: str, max_iterations: int = 5):
     return "抱歉，处理过程超出循环次数，请重新尝试。"
 
 
-# Agent_Loop 启动  
+# Agent 启动  
 if __name__ == "__main__":
     print("\n" + "=" * 50)
     print("AI Agent Demo演示")
