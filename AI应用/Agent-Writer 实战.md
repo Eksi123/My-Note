@@ -201,9 +201,15 @@ if __name__ == "__main__":
             print(f"\n发生错误: {e}\n")
 ```
 
-#### 基于LangChain搭建Agent雏形
+#### 基于LangChain和LangGraph搭建Agent框架
+
+参考项目：[Eksi123/AI-Agent-Writer-Dev](https://gitee.com/Eksi/ai-agent-writer-dev)
+
+LangChain和LangGraph是构建LLM和Agent应用的重要的开源框架，相较于上面通过自定义函数来实现Agent的过程，LangChain直接封装了LLM调用、工具注册、agent-Loop和execute_tool等复杂的流程，提供给了用户简化的开发方式，除此之外，LangChain还提供了Agent接入文档向量库、数据库、MCP服务器等外部数据的手段，关于LangChain的简单用法可参考上述项目中的 /demo/demo-langchain.py；LangGraph是整个LangChain生态中实现并扩展Agent-Loop最重要的工具！LangChain通常只用于构建LLM和工具之间循环交互这一简单逻辑，如果要在其中插入不同的工具调用分支、状态和断点管理、人工审批等复杂流程，就需要用到LangGraph的有向状态图功能，此时LLM、工具或者其他执行操作都被视为节点Node，而节点之间的路由选择（选择下一节点、是否终止Loop或者返回LLM等）则通过条件边Conditional Edge实现，关于LangGraph的简单用法可参考上述项目中的 /demo/demo-langgraph.py。
 
 
 
 
-#### Agent-Writer完善与实践
+
+
+#### Agent-Writer Web页面构建
