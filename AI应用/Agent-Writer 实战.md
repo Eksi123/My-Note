@@ -205,7 +205,8 @@ if __name__ == "__main__":
 
 参考项目：[Eksi123/AI-Agent-Writer-Dev](https://gitee.com/Eksi/ai-agent-writer-dev)
 
-LangChain和LangGraph是构建LLM和Agent应用的重要的开源框架，相较于上面通过自定义函数来实现Agent的过程，LangChain直接封装了LLM调用、工具注册、agent-Loop和execute_tool等复杂的流程，提供给了用户简化的开发方式，除此之外，LangChain还提供了Agent接入文档向量库、数据库、MCP服务器等外部数据的手段，关于LangChain的简单用法可参考上述项目中的 （/demo/demo-langchain.py；LangGraph是整个LangChain生态中实现并扩展Agent-Loop最重要的工具！LangChain通常只用于构建LLM和工具之间循环交互这一简单逻辑，如果要在其中插入一些复杂的固定的流程，如不同的工具调用分支、状态和断点管理、人工审批等，就需要用到LangGraph的有向状态图功能，此时LLM、工具或者其他执行操作都被视为节点Node，而节点之间的路由选择（选择下一节点、是否终止Loop或者返回LLM等）则通过条件边Conditional Edge实现，关于LangGraph的简单用法可参考上述项目中的 /demo/demo-langgraph.py
+![[langgraph节点示意图.png]]
+LangChain和LangGraph是构建LLM和Agent应用的重要的开源框架，相较于上面通过自定义函数来实现Agent的过程，LangChain直接封装了LLM调用、工具注册、agent-Loop和execute_tool等复杂的流程，提供给了用户简化的开发方式，除此之外，LangChain还提供了Agent接入文档向量库、数据库、MCP服务器等外部数据的手段，关于LangChain的简单用法可参考上述项目中的 （/demo/demo-langchain.py；LangGraph是整个LangChain生态中实现并扩展Agent-Loop最重要的工具！LangChain通常只用于构建LLM和工具之间循环交互这一简单逻辑，如果要在其中插入一些复杂的固定的流程，如不同的工具调用分支、状态和断点管理、人工审批等，就需要用到LangGraph的有向状态图功能（简单如上图），此时LLM、工具或者其他执行操作都被视为节点Node，而节点之间的路由选择（选择下一节点、是否终止Loop或者返回LLM等）则通过条件边Conditional Edge实现，关于LangGraph的简单用法可参考上述项目中的 /demo/demo-langgraph.py
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -236,7 +237,7 @@ LangChain和LangGraph是构建LLM和Agent应用的重要的开源框架，相较
 └─────────────────────────────────────────────────────┘
 ```
 
-上面是Agent-Writer的整体项目结构，包括Web UI层、Web 后端服务层、Agent业务逻辑层和Agent核心层，
+上面是Agent-Writer的整体项目结构，除去涉及到GUI的web部分，
 
 
 
