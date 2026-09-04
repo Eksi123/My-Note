@@ -208,36 +208,9 @@ if __name__ == "__main__":
 ![[langgraph节点示意图.png]]
 LangChain和LangGraph是构建LLM和Agent应用的重要的开源框架，相较于上面通过自定义函数来实现Agent的过程，LangChain直接封装了LLM调用、工具注册、agent-Loop和execute_tool等复杂的流程，提供给了用户简化的开发方式，除此之外，LangChain还提供了Agent接入文档向量库、数据库、MCP服务器等外部数据的手段，关于LangChain的简单用法可参考上述项目中的 （/demo/demo-langchain.py；LangGraph是整个LangChain生态中实现并扩展Agent-Loop最重要的工具！LangChain通常只用于构建LLM和工具之间循环交互这一简单逻辑，如果要在其中插入一些复杂的固定的流程，如不同的工具调用分支、状态和断点管理、人工审批等，就需要用到LangGraph的有向状态图功能（简单如上图），此时LLM、工具或者其他执行操作都被视为节点Node，而节点之间的路由选择（选择下一节点、是否终止Loop或者返回LLM等）则通过条件边Conditional Edge实现，关于LangGraph的简单用法可参考上述项目中的 /demo/demo-langgraph.py
 
-```
-┌─────────────────────────────────────────────────────┐
-│                   用户界面层                         │
-│  web/index.html（单文件 SPA：HTML + CSS + JS）       │
-└──────────────────────┬──────────────────────────────┘
-                       │ REST API (/api/*)
-┌──────────────────────┼──────────────────────────────┐
-│              Web 服务层 (web/app.py)                 │
-│  Flask 路由 → @指令解析 → Agent 路由 → 项目管理        │
-└──────────────────────┬──────────────────────────────┘
-                       │
-┌──────────────────────┼──────────────────────────────┐
-│              业务逻辑层                              │
-│  core/workflow/          写作工作流引擎               │
-│  core/agents/            Agent 定义与注册            │
-|  core/prompts/           Agent 角色提示词            |
-│  core/project_manager.py 项目管理                    │
-└──────────────────────┬──────────────────────────────┘
-                       │
-┌──────────────────────┼──────────────────────────────┐
-│              基础设施层                              │
-│  core/agent_graph.py     LangGraph 状态图引擎        │
-│  core/agent_llm.py       LLM 客户端封装              │
-│  core/config_manager.py  配置管理                    │
-│  core/tools/             工具注册表                  │
-│  core/agent_logger.py    日志模块                    │
-└─────────────────────────────────────────────────────┘
-```
+![[agent-writer架构.png]]
 
-上面是Agent-Writer的整体项目结构，除去涉及到GUI的web部分，
+上面是Agent-Writer的开发架构，除去涉及GUI的web页面部分，
 
 参考项目：[[https://gitee.com/Eksi/ai-agent-writer-dev]]
 
