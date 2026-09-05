@@ -201,7 +201,7 @@ if __name__ == "__main__":
             print(f"\n发生错误: {e}\n")
 ```
 
-#### 基于LangChain和LangGraph搭建Agent框架
+#### 基于LangChain和LangGraph搭建Agent Writer
 
 参考项目：[Eksi123/AI-Agent-Writer-Dev](https://gitee.com/Eksi/ai-agent-writer-dev)
 
@@ -217,4 +217,4 @@ LangChain和LangGraph是构建LLM和Agent应用的重要的开源框架，相较
 
 
 
-#### Agent-Writer Web页面构建
+#### 基于Pi搭建Agent-Writer

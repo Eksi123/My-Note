@@ -25,7 +25,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "git实战.md",
+                "file": "AI应用/Agent-Writer 实战.md",
                 "mode": "source",
                 "source": false
               }
@@ -98,7 +98,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "git实战.md",
+                "file": "AI应用/Agent-Writer 实战.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -115,7 +115,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "git实战.md",
+                "file": "AI应用/Agent-Writer 实战.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -138,7 +138,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "git实战.md"
+                "file": "AI应用/Agent-Writer 实战.md"
               }
             }
           }
@@ -161,6 +161,7 @@
   },
   "active": "8f1f633240b049a6",
   "lastOpenFiles": [
+    "git实战.md",
     "AI应用/Agent-Writer 实战.md",
     "我的图库/AI/agent-writer架构.png",
     "我的图库/AI/langgraph节点示意图.png",
@@ -171,7 +172,6 @@
     "Markdown语法.md",
     "AI应用/AI技术发展概览.md",
     "git基本命令.md",
-    "git实战.md",
     "后续任务.md",
     "AI应用/用AI Agent写小说复盘.md",
     "AI应用/大模型微调实战.md",
