@@ -16,7 +16,9 @@
                 "file": "AI应用/Agent-Writer 实战.md",
                 "mode": "source",
                 "source": false
-              }
+              },
+              "icon": "lucide-file",
+              "title": "Agent-Writer 实战"
             }
           }
         ]
@@ -38,8 +40,11 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical"
-              }
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
             }
           },
           {
@@ -54,7 +59,9 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              }
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
             }
           },
           {
@@ -62,7 +69,9 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {}
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
             }
           }
         ]
@@ -93,7 +102,9 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-coming-in",
+              "title": "Agent-Writer 实战 的反向链接列表"
             }
           },
           {
@@ -105,7 +116,9 @@
                 "file": "AI应用/Agent-Writer 实战.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-going-out",
+              "title": "Agent-Writer 实战 的出链列表"
             }
           },
           {
@@ -115,8 +128,12 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true
-              }
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
             }
           },
           {
@@ -125,8 +142,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/Agent-Writer 实战.md"
-              }
+                "file": "AI应用/Agent-Writer 实战.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Agent-Writer 实战 的大纲"
             }
           }
         ]
@@ -138,6 +160,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -148,6 +171,14 @@
   },
   "active": "d1e1f7e3ebb21f99",
   "lastOpenFiles": [
+    "我的图库/AI/vibecoding不擅长.png",
+    "我的图库/AI/vibecoding擅长.png",
+    "我的图库/AI/Agent简图仅供参考.png",
+    "我的图库/AI/agent-writer架构.png",
+    "我的图库/AI/agent-writer web页面.png",
+    "我的图库/AI/web页面展示.png",
+    "AI应用/Agent-Writer 实战.md",
+    "我的图库/AI/langgraph节点示意图.png",
     "Linux命令汇总.md",
     "AI应用/AI技术发展概览.md",
     "关于编程这一块/如何把代码写好？.md",
@@ -160,10 +191,7 @@
     "生活随笔小记/旅行攻略/济州岛三日游（2026年6月）.md",
     "生活随笔小记/旅行攻略/西宁-格尔木（2026年4月）.md",
     "生活随笔小记/旅行攻略/青甘之旅（2025年8月）.md",
-    "AI应用/Agent-Writer 实战.md",
     "git实战.md",
-    "我的图库/AI/agent-writer架构.png",
-    "我的图库/AI/langgraph节点示意图.png",
     "我的图库/AI/langgraph节点示意图.png.crdownload",
     "AI应用/OpenHarness-项目介绍.md",
     "AI应用/Agent Skill 使用与创建.md",
@@ -177,15 +205,10 @@
     "Obsidian使用.md",
     "Mysql基本命令.md",
     "创建自己的网站和应用/2 现代网站架构设计.md",
-    "创建自己的网站和应用/网络那些事儿.md",
     "我的图库/AI/skillsmp.png",
     "我的图库/AI/skill-creator.png",
     "我的图库/AI/SKILL_md.png",
-    "我的图库/AI/qwen3.5_0.8B模型BF16精度下显存对比.png",
     "YQ业务相关知识/测试汇总",
-    "我的图库/AI/qwen3_7B模型BF16精度下显存对比.jpg",
-    "我的图库/AI/qwen3_7B模型BF16精度下显存对比.png",
-    "我的图库/AI/大模型精度对比.png",
     "生活随笔小记/旅行攻略",
     "我的图库/诗文集",
     "我的图库/新建文件夹",

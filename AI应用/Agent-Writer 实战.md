@@ -205,92 +205,86 @@ if __name__ == "__main__":
 
 参考项目：[Eksi123/AI-Agent-Writer-Dev](https://gitee.com/Eksi/ai-agent-writer-dev)
 
-![[langgraph节点示意图.png]]
-LangChain和LangGraph是构建LLM和Agent应用的重要的开源框架，相较于上面通过自定义函数来实现Agent的过程，LangChain直接封装了LLM调用、工具注册、agent-Loop和execute_tool等复杂的流程，提供给了用户简化的开发方式，除此之外，LangChain还提供了Agent接入文档向量库、数据库、MCP服务器等外部数据的手段，关于LangChain的简单用法可参考上述项目中的 （/demo/demo-langchain.py；LangGraph是整个LangChain生态中实现并扩展Agent-Loop最重要的工具！LangChain通常只用于构建LLM和工具之间循环交互这一简单逻辑，如果要在其中插入一些复杂的固定的流程，如不同的工具调用分支、状态和断点管理、人工审批等，就需要用到LangGraph的有向状态图功能（简单如上图），此时LLM、工具或者其他执行操作都被视为节点Node，而节点之间的路由选择（选择下一节点、是否终止Loop或者返回LLM等）则通过条件边Conditional Edge实现，关于LangGraph的简单用法可参考上述项目中的 /demo/demo-langgraph.py
+![[agent-writer web页面.png]]
 
+下面是Agent-Writer的整体项目架构，除去涉及GUI前后端的/web目录和简单演示的/demo目录，整体可分为两部分（1）基础且核心的agent-llm、agent-graph、base-agent以及tools/builtin，
 
-```
-ai-agent-writer-dev/
-├── core/                              # 核心模块
-│   ├── agent_llm.py                  # LLM 客户端封装（支持 OpenAI / Ollama）
-│   ├── agent_logger.py               # 日志模块
-│   ├── agent_graph.py                # LangGraph Agent 状态图（Agent-Loop 实现）
-│   ├── config_manager.py             # 配置管理（运行时动态修改 LLM 配置）
-│   ├── project_manager.py            # 小说项目管理器（创建/加载/切换/删除）
-│   │
-│   ├── agents/                       # Agent 定义
-│   │   ├── base_agent.py             # Agent 基类（封装 LangGraph 调用）
-│   │   ├── novel_writer.py           # @写作 Agent（执行写作工作流）
-│   │   ├── outline_polisher.py       # @大纲润色 Agent
-│   │   ├── summary_generator.py      # @汇总说明 Agent
-│   │   ├── content_polisher.py       # @小说润色 Agent
-│   │   ├── info_query.py             # @信息查询 Agent
-│   │   └── chat_agent.py             # 自由对话 Agent（默认，无 @指令时使用）
-│   │
-│   ├── workflow/                     # 写作工作流引擎
-│   │   ├── writing_workflow.py       # 工作流控制器（大纲审查→写作→逻辑审查）
-│   │   ├── outline_reviewer.py       # 大纲审查逻辑
-│   │   └── logic_reviewer.py         # 正文逻辑审查逻辑
-│   │
-│   ├── tools/                        # Agent 工具系统
-│   │   ├── __init__.py               # 工具注册表（自动加载 + 热加载）
-│   │   ├── builtin/                  # 内置工具
-│   │   │   ├── read_tool.py          # 文件读取（支持行范围）
-│   │   │   ├── write_tool.py         # 文件写入（追加/覆盖模式）
-│   │   │   ├── edit_tool.py          # 文件编辑（文本替换）
-│   │   │   ├── glob_tool.py          # 文件搜索（glob 模式匹配）
-│   │   │   ├── list_tool.py          # 目录列表（文件和文件夹）
-│   │   │   ├── todo_tool.py          # 任务清单管理
-│   │   │   ├── ask_tool.py           # 向用户提问
-│   │   │   └── online_tool.py        # 网络请求（获取网页内容）
-│   │   │
-│   │   └── custom/                   # 用户自定义工具（Skill 格式，热加载）
-│   │       ├── README.md             # 工具开发指南
-│   │       ├── example-word-count/   # 示例：字数统计工具
-│   │       │   ├── SKILL.md          # 工具描述文档
-│   │       │   └── scripts/
-│   │       │       └── word_count.py # 工具实现
-│   │       └── example-file-info/    # 示例：文件信息工具
-│   │           ├── SKILL.md
-│   │           └── scripts/
-│   │               └── file_info.py
-│   │
-│   └── prompts/                      # 系统提示词模板（Markdown 格式）
-│       ├── being_writer.md           # 写作 Agent 提示词
-│       ├── outline_polisher.md       # 大纲润色提示词
-│       ├── content_polisher.md       # 内容润色提示词
-│       ├── outline_review.md         # 大纲审查提示词
-│       └── logic_review.md           # 逻辑审查提示词
-│
-├── web/                              # Web 界面
-│   ├── app.py                        # Flask Web 服务 + REST API
-│   ├── index.html                    # 前端页面入口（HTML 结构）
-│   ├── css/
-│   │   └── style.css                 # 前端样式
-│   └── js/                           # 前端 JavaScript 模块
-│       ├── app.js                    # 全局状态、初始化、工具函数（必须最先加载）
-│       ├── project.js                # 项目 CRUD 与管理
-│       ├── chat.js                   # 对话与 Agent 切换
-│       ├── outline.js                # 大纲面板管理
-│       ├── chapters.js               # 章节目录树与内容管理
-│       └── settings.js               # 设置面板与配置向导
-│
-├── output/                           # 小说产出目录
-│   └── {小说名}/
-│       ├── outline.md                # 大纲
-│       └── chapters/                 # 章节正文
-│           └── 第一卷-命运的邂逅/     # 卷目录：第X卷-{卷名}
-│               └── 第一卷_第1章_初入江湖.md  # 章节文件：第X卷_第Y章_{章节名}.md
-│
-├── config.ini                        # 配置文件（LLM / Ollama / Web Server）
-├── requirements.txt                  # Python 依赖
-└── main.py                           # 命令行入口（支持 --web 参数）
+全部代码由AI生成
 
 ```
-
-上面是参考项目Agent-Writer的项目架构，除去涉及GUI前后端的/web目录下代码，整体代码可分为为分为两部分（1）核心部分的agent-llm、agent-graph、base-agent以及tools/builtin，
-
-
+┌─────────────────────────────────────────────────────────────┐
+│                        main.py                              │
+│                     (程序入口)                               │
+│   解析命令行参数 → 创建 AgentWriter → 启动 CLI/Web 模式        │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    AgentWriter 主类                         │
+│   • 管理所有 Agent 实例（通过 @指令切换）                      │
+│   • 持有 WritingWorkflow 和 ProjectManager                  │
+│   • 解析用户输入，路由到对应 Agent                            │
+└─────────────────────────────────────────────────────────────┘
+                              │
+          ┌───────────────────┼───────────────────┐
+          │                   │                   │
+          ▼                   ▼                   ▼
+┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+│   普通 Agent    │  │  WritingWorkflow│  │ ProjectManager  │
+│ (6个独立Agent)  │  │   (写作工作流)   │  │  (项目管理)       │
+│                 │  │                 │  │                 │
+│ • ChatAgent     │  │ 三阶段编排：     │  │ • 创建/加载项目   │
+│ • NovelWriter   │  │ 1.写作前审查     │  │ • 读写大纲/章节   │
+│ • OutlinePolish │  │ 2.章节写作       │  │ • 列出章节       │
+│ • ContentPolish │  │ 3.写作后审查     │  │                 │
+│ • SummaryGen    │  │   (最多重试3次)  │  │                 │
+│ • InfoQuery     │  │                 │  │                 │
+└────────┬────────┘  └────────┬────────┘  └─────────────────┘
+         │                    │
+         │                    ▼
+         │          ┌─────────────────────┐
+         │          │  PreWritingReviewer │
+         │          │  PostWritingReviewer│
+         │          │  (使用 ChatOpenAI)   │
+         │          └─────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      BaseAgent 基类                         │
+│   • 封装 AgentGraph 调用                                     │
+│   • 管理 SystemPrompt + Tools                               │
+│   • 提供统一的 chat() 接口                                   │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    AgentGraph (核心引擎)                     │
+│   • LangGraph StateGraph 实现                               │
+│   • Agent-Loop: START → llm_node → (工具调用?) → END         │
+│                              ↓ 是                           │
+│                         tool_node → llm_node (循环)         │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      基础设施层                              │
+│                                                             │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐       │
+│  │config_manager│  │ agent_logger │  │    tools/    │       │
+│  │  (配置管理)   │  │  (日志模块)   │  │  (工具系统)   │       │
+│  │              │  │              │  │              │       │
+│  │• LLM配置     │  │• 统一日志     │  │• builtin/    │       │
+│  │• 输出目录    │  │• 调试/错误    │   │• custom/     │       │
+│  │• 热更新      │  │              │   │• invoke_skill│       │
+│  └──────────────┘  └──────────────┘  └──────────────┘       │
+│                                                             │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │                   prompts/ (提示词模板)               │   │
+│  │  • being_writer.md  • outline_polisher.md            │   │
+│  │  • content_polisher.md  • chat_agent.md  ...         │   │
+│  └──────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+```
 
 
 #### 基于Pi搭建Agent-Writer
