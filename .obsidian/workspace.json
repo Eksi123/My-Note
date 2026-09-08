@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Linux命令汇总.md",
+                "file": "AI应用/Agent-Writer 实战.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Linux命令汇总.md",
+                "file": "AI应用/Agent-Writer 实战.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Linux命令汇总.md",
+                "file": "AI应用/Agent-Writer 实战.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Linux命令汇总.md"
+                "file": "AI应用/Agent-Writer 实战.md"
               }
             }
           }
@@ -146,8 +146,9 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "066981d4bd7db136",
+  "active": "d1e1f7e3ebb21f99",
   "lastOpenFiles": [
+    "Linux命令汇总.md",
     "AI应用/AI技术发展概览.md",
     "关于编程这一块/如何把代码写好？.md",
     "创建自己的网站和应用/计算机视角下的“通信”.md",
@@ -172,7 +173,6 @@
     "AI应用/用AI Agent写小说复盘.md",
     "生活随笔小记/我的诗文集.md",
     "我的图库/诗文集/20260807.jpg",
-    "Linux命令汇总.md",
     "AI应用/OpenHarness-项目结构分析.md",
     "Obsidian使用.md",
     "Mysql基本命令.md",
