@@ -146,8 +146,10 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "ef07e51539e7e11e",
+  "active": "066981d4bd7db136",
   "lastOpenFiles": [
+    "YQ业务相关知识/语音快慢系统融合技术方案.pdf",
+    "YQ业务相关知识/未命名",
     "AI应用/Agent-Writer 实战.md",
     "我的图库/AI/agent-writer-writing框架图.png",
     "我的图库/AI/agent-writer框架图.png",
@@ -191,7 +193,6 @@
     "text_data/validate_dataset.py",
     "text_data/real_novel_qa_sharegpt_classical.json",
     "text_data/generate_real_novel_dataset.py",
-    "text_data/real_novel_qa_sharegpt.json",
-    "text_data/convert_to_classical_style.py"
+    "text_data/real_novel_qa_sharegpt.json"
   ]
 }
