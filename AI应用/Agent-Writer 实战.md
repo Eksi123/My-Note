@@ -204,87 +204,16 @@ if __name__ == "__main__":
 #### 基于LangChain和LangGraph搭建Agent Writer
 
 参考项目：[Eksi123/AI-Agent-Writer-Dev](https://gitee.com/Eksi/ai-agent-writer-dev)
-
 ![[agent-writer web页面.png]]
 
-下面是Agent-Writer的整体项目架构，除去涉及GUI前后端的/web目录和简单演示的/demo目录，整体可分为两部分（1）基础且核心的agent-llm、agent-graph、base-agent以及tools/builtin，
+LangChain和LangGraph是构建LLM和Agent应用的重要的开源框架，相较于上面通过自定义函数来实现Agent的过程，LangChain直接封装了LLM调用、工具注册、agent-Loop和execute_tool等复杂的流程，提供给了用户简化的开发方式，除此之外，LangChain还提供了Agent接入文档向量库、数据库、MCP服务器等外部数据的手段，关于LangChain的简单用法可参考上述项目中的 （/demo/demo-langchain.py；LangGraph是整个LangChain生态中实现并扩展Agent-Loop最重要的工具！LangChain通常只用于构建LLM和工具之间循环交互这一简单逻辑，如果要在其中插入一些复杂的固定的流程，如不同的工具调用分支、状态和断点管理、人工审批等，就需要用到LangGraph的有向状态图功能（简单如上图），此时LLM、工具或者其他执行操作都被视为节点Node，而节点之间的路由选择（选择下一节点、是否终止Loop或者返回LLM等）则通过条件边Conditional Edge实现，关于LangGraph的简单用法可参考上述项目中的 /demo/demo-langgraph.py
 
-全部代码由AI生成
+![[agent-writer框架图.png]]
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        main.py                              │
-│                     (程序入口)                               │
-│   解析命令行参数 → 创建 AgentWriter → 启动 CLI/Web 模式        │
-└─────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    AgentWriter 主类                         │
-│   • 管理所有 Agent 实例（通过 @指令切换）                      │
-│   • 持有 WritingWorkflow 和 ProjectManager                  │
-│   • 解析用户输入，路由到对应 Agent                            │
-└─────────────────────────────────────────────────────────────┘
-                              │
-          ┌───────────────────┼───────────────────┐
-          │                   │                   │
-          ▼                   ▼                   ▼
-┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
-│   普通 Agent    │  │  WritingWorkflow│  │ ProjectManager  │
-│ (6个独立Agent)  │  │   (写作工作流)   │  │  (项目管理)       │
-│                 │  │                 │  │                 │
-│ • ChatAgent     │  │ 三阶段编排：     │  │ • 创建/加载项目   │
-│ • NovelWriter   │  │ 1.写作前审查     │  │ • 读写大纲/章节   │
-│ • OutlinePolish │  │ 2.章节写作       │  │ • 列出章节       │
-│ • ContentPolish │  │ 3.写作后审查     │  │                 │
-│ • SummaryGen    │  │   (最多重试3次)  │  │                 │
-│ • InfoQuery     │  │                 │  │                 │
-└────────┬────────┘  └────────┬────────┘  └─────────────────┘
-         │                    │
-         │                    ▼
-         │          ┌─────────────────────┐
-         │          │  PreWritingReviewer │
-         │          │  PostWritingReviewer│
-         │          │  (使用 ChatOpenAI)   │
-         │          └─────────────────────┘
-         │
-         ▼
-┌─────────────────────────────────────────────────────────────┐
-│                      BaseAgent 基类                         │
-│   • 封装 AgentGraph 调用                                     │
-│   • 管理 SystemPrompt + Tools                               │
-│   • 提供统一的 chat() 接口                                   │
-└─────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    AgentGraph (核心引擎)                     │
-│   • LangGraph StateGraph 实现                               │
-│   • Agent-Loop: START → llm_node → (工具调用?) → END         │
-│                              ↓ 是                           │
-│                         tool_node → llm_node (循环)         │
-└─────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│                      基础设施层                              │
-│                                                             │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐       │
-│  │config_manager│  │ agent_logger │  │    tools/    │       │
-│  │  (配置管理)   │  │  (日志模块)   │  │  (工具系统)   │       │
-│  │              │  │              │  │              │       │
-│  │• LLM配置     │  │• 统一日志     │  │• builtin/    │       │
-│  │• 输出目录    │  │• 调试/错误    │   │• custom/     │       │
-│  │• 热更新      │  │              │   │• invoke_skill│       │
-│  └──────────────┘  └──────────────┘  └──────────────┘       │
-│                                                             │
-│  ┌──────────────────────────────────────────────────────┐   │
-│  │                   prompts/ (提示词模板)               │   │
-│  │  • being_writer.md  • outline_polisher.md            │   │
-│  │  • content_polisher.md  • chat_agent.md  ...         │   │
-│  └──────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────┘
-```
+Agent-Writer 是一个基于 langchain + langgraph实现的写作智能体系统，功能包括小说的创建与管理、agent全自动写作、多agent协作、大模型配置及自定义skill等等。Agent-Writer项目的所有代码及配置文件完全借助qwen3.7-plus+Copilot生成！除去涉及web前后端的相关代码和demo演示代码，项目整体的设计思路（可见上图）为：上层，main中AgentWriter用于对话管理及统筹所有agent的执行和切换；中层，所有agent与小说项目直接关联，同时绑定各自的系统提示词和工具（自定义skill通过invoke_skill这一内置工具调取）；下层base_agent构建了所有不同职责agent的基座，其核心逻辑来自于agent_graph有向图。除此之外，本项目为生成小说制定了一个固定的工作流：审查大纲剧情 -> 写作 -> 校对小说内容，具体可见下图
+
+![[agent-writer-writing框架图.png]]
 
 
-#### 基于Pi搭建Agent-Writer
+#### 基于Pi构建Agent-Writer
+

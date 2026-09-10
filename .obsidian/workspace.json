@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "ec2c9110dc8100ed",
+        "id": "c456e9af84fa6e9d",
         "type": "tabs",
         "children": [
           {
-            "id": "d1e1f7e3ebb21f99",
+            "id": "ef07e51539e7e11e",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -40,11 +40,8 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
-                "autoReveal": false
-              },
-              "icon": "lucide-folder-closed",
-              "title": "文件列表"
+                "sortOrder": "alphabetical"
+              }
             }
           },
           {
@@ -59,9 +56,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "搜索"
+              }
             }
           },
           {
@@ -69,9 +64,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "书签"
+              "state": {}
             }
           }
         ]
@@ -102,9 +95,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "Agent-Writer 实战 的反向链接列表"
+              }
             }
           },
           {
@@ -116,9 +107,7 @@
                 "file": "AI应用/Agent-Writer 实战.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "Agent-Writer 实战 的出链列表"
+              }
             }
           },
           {
@@ -128,12 +117,8 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-tags",
-              "title": "标签"
+                "useHierarchy": true
+              }
             }
           },
           {
@@ -142,13 +127,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/Agent-Writer 实战.md",
-                "followCursor": false,
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-list",
-              "title": "Agent-Writer 实战 的大纲"
+                "file": "AI应用/Agent-Writer 实战.md"
+              }
             }
           }
         ]
@@ -160,7 +140,6 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -169,7 +148,7 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "d1e1f7e3ebb21f99",
+  "active": "066981d4bd7db136",
   "lastOpenFiles": [
     "AI应用/Pi-Agent设计框架与理念.md",
     "AI应用/QwenCode智能体系统文件介绍.md",
@@ -215,7 +194,6 @@
     "text_data/validate_dataset.py",
     "text_data/real_novel_qa_sharegpt_classical.json",
     "text_data/generate_real_novel_dataset.py",
-    "text_data/real_novel_qa_sharegpt.json",
-    "text_data/convert_to_classical_style.py"
+    "text_data/real_novel_qa_sharegpt.json"
   ]
 }
