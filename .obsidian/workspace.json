@@ -13,10 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
+                "file": "生活随笔小记/打工人应具备哪些思维？.md",
                 "mode": "source",
                 "source": false
-              }
+              },
+              "icon": "lucide-file",
+              "title": "打工人应具备哪些思维？"
             }
           }
         ]
@@ -38,8 +40,11 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical"
-              }
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
             }
           },
           {
@@ -54,7 +59,9 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              }
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
             }
           },
           {
@@ -62,7 +69,9 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {}
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
             }
           }
         ]
@@ -85,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
+                "file": "生活随笔小记/打工人应具备哪些思维？.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -93,7 +102,9 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-coming-in",
+              "title": "打工人应具备哪些思维？ 的反向链接列表"
             }
           },
           {
@@ -102,10 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
+                "file": "生活随笔小记/打工人应具备哪些思维？.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-going-out",
+              "title": "打工人应具备哪些思维？ 的出链列表"
             }
           },
           {
@@ -115,8 +128,12 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true
-              }
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
             }
           },
           {
@@ -125,8 +142,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "生活随笔小记/打工人应具备哪些思维？（持续更新）.md"
-              }
+                "file": "生活随笔小记/打工人应具备哪些思维？.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "打工人应具备哪些思维？ 的大纲"
             }
           }
         ]
@@ -138,6 +160,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -155,7 +178,7 @@
     "生活随笔小记/未命名.md",
     "2026-09-15.md",
     "未命名.canvas",
-    "生活随笔小记/打工人应具备哪些思维？（持续更新）.md",
+    "生活随笔小记/打工人应具备哪些思维？.md",
     "后续任务.md",
     "生活随笔小记/旅行攻略/拉萨-成都之旅（2026年10月）.md",
     "我的图库/旅行/羊湖_库拉岗日.jpg",
