@@ -240,11 +240,12 @@ git push
 
 ```powershell
 （5）如果想暂存当前分支main-feat的工作内容而不add+commit
-git stash
+git stash push -m "xxx开发进程中"
 git checkout xxx
 ……
 git checkout main-feat
 git stash pop
+或 git stash apply stash@{1}  (stash id可由git stash list获取)
 ```
 ### 分支回滚
 

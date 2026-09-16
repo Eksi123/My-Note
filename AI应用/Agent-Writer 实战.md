@@ -215,5 +215,6 @@ Agent-Writer 是一个基于 langchain + langgraph实现的写作智能体系统
 ![[agent-writer-writing框架图.png]]
 
 
-#### 基于Pi构建Agent-Writer
+#### 基于deepagents增强Agent Writer的功能
 
+RAG、multi-agent协作、memory、harness增强
