@@ -1,4 +1,4 @@
-# miniconda + pip + uv 管理 Python 虚拟环境和三方库
+# conda + pip + uv 管理 Python 虚拟环境和三方库
 
 > 三者定位一句话总结：
 >
