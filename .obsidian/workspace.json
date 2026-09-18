@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/DeepSeek Harness架构逻辑与开发手册.md",
+                "file": "YQ业务相关知识/SDV工作流测试项目开发手册.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/DeepSeek Harness架构逻辑与开发手册.md",
+                "file": "YQ业务相关知识/SDV工作流测试项目开发手册.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/DeepSeek Harness架构逻辑与开发手册.md",
+                "file": "YQ业务相关知识/SDV工作流测试项目开发手册.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/DeepSeek Harness架构逻辑与开发手册.md"
+                "file": "YQ业务相关知识/SDV工作流测试项目开发手册.md"
               }
             }
           }
@@ -148,6 +148,7 @@
   },
   "active": "0536dfc07e87ade0",
   "lastOpenFiles": [
+    "AI应用/DeepSeek Harness架构逻辑与开发手册.md",
     "程序员随笔/vscode调用包检索问题.md",
     "程序员随笔/SQLite使用手册.md",
     "程序员随笔/Qwen Code卸载重装.md",
@@ -178,7 +179,6 @@
     "生活随笔小记/旅行攻略/西宁-格尔木（2026年4月）.md",
     "生活随笔小记/旅行攻略/青甘之旅（2025年8月）.md",
     "生活随笔小记/旅行攻略/济州岛三日游（2026年6月）.md",
-    "生活随笔小记/旅行攻略/海拉尔-额尔古纳-满洲里市（2026年6月）.md",
     "我的图库/旅行/萨普_纳木错.jpg",
     "我的图库/旅行/成都市.jpg",
     "我的图库/旅行/成都夜游.jpg",
