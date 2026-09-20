@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "a358a5c65e27ed0e",
+        "id": "7b2ed24a7c2ffed8",
         "type": "tabs",
         "children": [
           {
-            "id": "0536dfc07e87ade0",
+            "id": "92c0a950495eb80f",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "YQ业务相关知识/SDV工作流测试项目开发手册.md",
+                "file": "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "YQ业务相关知识/SDV工作流测试项目开发手册.md",
+                "file": "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "YQ业务相关知识/SDV工作流测试项目开发手册.md",
+                "file": "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "YQ业务相关知识/SDV工作流测试项目开发手册.md"
+                "file": "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md"
               }
             }
           }
@@ -146,8 +146,16 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "0536dfc07e87ade0",
+  "active": "92c0a950495eb80f",
   "lastOpenFiles": [
+    "YQ业务相关知识/SDV工作流测试项目开发手册.md",
+    "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
+    "AI应用/AI写文/Pi-Agent设计框架与理念.md",
+    "AI应用/AI写文/Skill-creator技能手册介绍.md",
+    "AI应用/AI写文/OpenHarness-项目介绍.md",
+    "AI应用/AI写文/QwenCode智能体系统文件介绍.md",
+    "AI应用/AI写文/DeepSeek Harness架构逻辑与开发手册.md",
+    "AI应用/AI写文",
     "AI应用/DeepSeek Harness架构逻辑与开发手册.md",
     "程序员随笔/vscode调用包检索问题.md",
     "程序员随笔/SQLite使用手册.md",
@@ -170,15 +178,8 @@
     "我的图库/旅行/北京游-酒店住宿.jpg",
     "我的图库/旅行/北京游-南昌至北京航班.png",
     "生活随笔小记/打工人应具备哪些思维？.md",
-    "AI应用/大模型微调实战.md",
-    "生活随笔小记/未命名.md",
-    "2026-09-15.md",
     "未命名.canvas",
-    "生活随笔小记/旅行攻略/拉萨-成都之旅（2026年10月）.md",
     "我的图库/旅行/羊湖_库拉岗日.jpg",
-    "生活随笔小记/旅行攻略/西宁-格尔木（2026年4月）.md",
-    "生活随笔小记/旅行攻略/青甘之旅（2025年8月）.md",
-    "生活随笔小记/旅行攻略/济州岛三日游（2026年6月）.md",
     "我的图库/旅行/萨普_纳木错.jpg",
     "我的图库/旅行/成都市.jpg",
     "我的图库/旅行/成都夜游.jpg",
@@ -193,7 +194,6 @@
     "我的图库/新建文件夹",
     "text_data/validate_dataset.py",
     "text_data/real_novel_qa_sharegpt_classical.json",
-    "text_data/generate_real_novel_dataset.py",
-    "text_data/real_novel_qa_sharegpt.json"
+    "text_data/generate_real_novel_dataset.py"
   ]
 }

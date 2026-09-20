@@ -1,11 +1,3 @@
-# SDV 工作流测试框架 — 项目开发手册
-
-> 本手册面向框架的**开发者与维护者**，重点介绍"测试用例生成与调试"这套系统本身的架构与运行逻辑，而非被测车控业务。
-> 业务流程与场景编写规范见 `AGENTS.md` 与 `knowledge/scenario-data-guide.md`。
->
-> 撰写日期：2026-02　|　对应代码状态：tests/executor、tests/cli、web、tools 全量
-
----
 
 ## 目录
 
