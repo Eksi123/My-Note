@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
+                "file": "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
+                "file": "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
+                "file": "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md"
+                "file": "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md"
               }
             }
           }
@@ -148,6 +148,8 @@
   },
   "active": "92c0a950495eb80f",
   "lastOpenFiles": [
+    "YQ业务相关知识/测试汇总/性能测试介绍.md",
+    "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md",
     "YQ业务相关知识/SDV工作流测试项目开发手册.md",
     "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
     "AI应用/AI写文/Pi-Agent设计框架与理念.md",
@@ -173,11 +175,9 @@
     "git基本命令.md",
     "AI应用/Pi-Agent设计框架与理念.md",
     "AI应用/OpenHarness-项目介绍.md",
-    "生活随笔小记/旅行攻略/带父母游北京.md",
     "我的图库/旅行/北京游-颐和园路线.png",
     "我的图库/旅行/北京游-酒店住宿.jpg",
     "我的图库/旅行/北京游-南昌至北京航班.png",
-    "生活随笔小记/打工人应具备哪些思维？.md",
     "未命名.canvas",
     "我的图库/旅行/羊湖_库拉岗日.jpg",
     "我的图库/旅行/萨普_纳木错.jpg",
