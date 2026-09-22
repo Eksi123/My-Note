@@ -4,19 +4,15 @@
     "type": "split",
     "children": [
       {
-        "id": "7b2ed24a7c2ffed8",
+        "id": "afed0bd27f626b4d",
         "type": "tabs",
         "children": [
           {
-            "id": "92c0a950495eb80f",
+            "id": "86277d5e17dcd0dc",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md",
-                "mode": "source",
-                "source": false
-              }
+              "type": "empty",
+              "state": {}
             }
           }
         ]
@@ -85,7 +81,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +97,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -124,9 +118,7 @@
             "type": "leaf",
             "state": {
               "type": "outline",
-              "state": {
-                "file": "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md"
-              }
+              "state": {}
             }
           }
         ]
@@ -146,11 +138,13 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "92c0a950495eb80f",
+  "active": "86277d5e17dcd0dc",
   "lastOpenFiles": [
-    "YQ业务相关知识/测试汇总/性能测试介绍.md",
-    "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md",
+    "YQ业务相关知识/测试汇总/UI自动化测试思路.md",
     "YQ业务相关知识/SDV工作流测试项目开发手册.md",
+    "生活随笔小记/旅行攻略/拉萨-成都之旅（2026年10月）.md",
+    "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md",
+    "YQ业务相关知识/测试汇总/性能测试介绍.md",
     "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
     "AI应用/AI写文/Pi-Agent设计框架与理念.md",
     "AI应用/AI写文/Skill-creator技能手册介绍.md",
@@ -173,8 +167,6 @@
     "后续任务.md",
     "git实战.md",
     "git基本命令.md",
-    "AI应用/Pi-Agent设计框架与理念.md",
-    "AI应用/OpenHarness-项目介绍.md",
     "我的图库/旅行/北京游-颐和园路线.png",
     "我的图库/旅行/北京游-酒店住宿.jpg",
     "我的图库/旅行/北京游-南昌至北京航班.png",
