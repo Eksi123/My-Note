@@ -11,8 +11,12 @@
             "id": "86277d5e17dcd0dc",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {}
+              "type": "markdown",
+              "state": {
+                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
+                "mode": "source",
+                "source": false
+              }
             }
           }
         ]
@@ -81,6 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -97,6 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -118,7 +124,9 @@
             "type": "leaf",
             "state": {
               "type": "outline",
-              "state": {}
+              "state": {
+                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md"
+              }
             }
           }
         ]
@@ -140,9 +148,9 @@
   },
   "active": "86277d5e17dcd0dc",
   "lastOpenFiles": [
+    "生活随笔小记/旅行攻略/拉萨-成都之旅（2026年10月）.md",
     "YQ业务相关知识/测试汇总/UI自动化测试思路.md",
     "YQ业务相关知识/SDV工作流测试项目开发手册.md",
-    "生活随笔小记/旅行攻略/拉萨-成都之旅（2026年10月）.md",
     "YQ业务相关知识/测试汇总/大模型及Agent应用评测.md",
     "YQ业务相关知识/测试汇总/性能测试介绍.md",
     "AI应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
