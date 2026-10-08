@@ -55,14 +55,14 @@
 
 ### 2.1 运行环境
 
-| 项 | 要求 | 说明 |
-|----|------|------|
-| 操作系统 | Windows（开发主环境）/ Linux 均可 | 代码用 `pathlib`，无平台硬编码；注意默认终端可能是 cmd 或 PowerShell |
-| Python | **3.10+** | 代码使用 `X \| Y` 联合类型标注（如 `dict \| None`） |
-| ADB | 已加入 PATH | 工作流维度执行的唯一通道；NLU 回归不需要 |
-| 车机设备 | USB/Wi-Fi 连接，已 root（框架自动 `adb root`） | 支持多设备（`adb_helper.set_device`） |
+| 项       | 要求                                                           | 说明                                                 |
+| ------- | ------------------------------------------------------------ | -------------------------------------------------- |
+| 操作系统    | Windows（开发主环境）/ Linux 均可                                     | 代码用 `pathlib`，无平台硬编码；注意默认终端可能是 cmd 或 PowerShell    |
+| Python  | **3.10+**                                                    | 代码使用 `X \| Y` 联合类型标注（如 `dict \| None`）             |
+| ADB     | 已加入 PATH                                                     | 工作流维度执行的唯一通道；NLU 回归不需要                             |
+| 车机设备    | USB/Wi-Fi 连接，已 root（框架自动 `adb root`）                         | 支持多设备（`adb_helper.set_device`）                     |
 | 车机端 APK | `faw.car.ccenter.test`（源码包在 `tools/CCenterTest-release.apk`） | 提供 `AdbCommandInstrumentation`，是 PC 与 CCenter 通信的桥 |
-| 网络 | 可访问 NLU 云端网关（wss） | 仅 NLU 回归需要 |
+| 网络      | 可访问 NLU 云端网关（wss）                                            | 仅 NLU 回归需要                                         |
 
 ### 2.2 Python 依赖
 
