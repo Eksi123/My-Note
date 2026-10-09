@@ -1,4 +1,3 @@
-# conda + pip + uv 管理 Python 虚拟环境和三方库
 
 > 三者定位一句话总结：
 >
@@ -204,6 +203,7 @@ uv add requests pandas       # 添加依赖（自动写入 pyproject.toml + 生�
 uv add "numpy>=1.24"         # 带版本约束
 uv remove pandas             # 移除依赖
 uv sync                      # 按 uv.lock 精确复现环境（团队协作核心命令）
+uv lock                      # 重新生成 uv.lock（修改 pyproject.toml 后）
 uv lock --upgrade            # 升级锁文件
 uv run python main.py        # 在项目环境中运行脚本（无需手动激活）
 uv run pytest                # 跑测试同理
