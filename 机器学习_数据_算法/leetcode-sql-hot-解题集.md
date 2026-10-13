@@ -6,15 +6,17 @@
 
 ## 目录
 
-| 类别 | 核心知识点 | 题目数量 |
+| 章节 | 内容 | 条目 |
 |:-----|:-----------|:---------|
-| 基础查询 | WHERE, JOIN, GROUP BY, 聚合函数 | 8 |
-| 连接查询 | INNER JOIN, LEFT JOIN, 自连接 | 10 |
-| 子查询与 CTE | 嵌套子查询、WITH 子句 | 6 |
-| 窗口函数 | ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD | 12 |
-| 日期处理 | DATEDIFF, DATE_FORMAT, 连续问题 | 8 |
-| 条件逻辑 | CASE WHEN, 数据透视 | 5 |
-| 特殊题型 | 中位数、留存率、排名问题 | 6 |
+| 一、SQL 核心知识点速查 | JOIN 类型、窗口函数、聚合与日期函数 | — |
+| 二、基础查询类 | WHERE、LEFT JOIN、自连接、NULL 处理（题 175/176/584/595/183/196/197/181） | 8 题 |
+| 三、连接查询类 | INNER/LEFT JOIN、子查询、DENSE_RANK、CASE WHEN（题 184/185/180/626/608/262/1158/1193） | 8 题 |
+| 四、窗口函数类 | ROW_NUMBER、RANK、DENSE_RANK、LAG/LEAD（题 178/601/571/550/1225 + LAG/LEAD 应用） | 5 题 + 1 技巧 |
+| 五、特殊题型类 | 中位数技巧、连续 N 天模板、TOP N 模板 | 3 模板 |
+| 六、SQL 解题技巧总结 | 连续问题、中位数、排名选择、NULL 处理、日期范围 | — |
+| 附录 | 常用 SQL 函数速查表 | — |
+
+> 注：本解题集共收录 **21 道** LeetCode 数据库热门题（其中题号 571、1225 为会员题）+ 3 个通用解题模板。
 
 ---
 
@@ -396,9 +398,17 @@ SELECT
 FROM Seat
 ORDER BY id;
 
--- 解法 2: 位运算技巧
+-- 解法 2: 位运算技巧（XOR）
+-- 原理：((id-1) ^ 1) + 1 实现 1<->2、3<->4 的成对交换
+-- 注意①：必须用 CASE 兜住"最后一位是奇数 id"的情况，否则会算出不存在的 id
+--         （如 5 个学生时，裸 XOR 会把 id=5 算成 6）
+-- 注意②：MySQL 中 ^ 的优先级高于 +，所以 (id-1)^1+1 等价于 ((id-1)^1)+1；
+--         但其他方言/标准 SQL 优先级不同，显式加括号更可移植
 SELECT 
-    (id - 1) ^ 1 + 1 AS id,
+    CASE 
+        WHEN id % 2 = 1 AND id = (SELECT MAX(id) FROM Seat) THEN id
+        ELSE ((id - 1) ^ 1) + 1
+    END AS id,
     student
 FROM Seat
 ORDER BY id;
@@ -406,7 +416,7 @@ ORDER BY id;
 
 ---
 
-### 13. 树节点（题号 580）
+### 13. 树节点（题号 608）
 **难度**：中等  
 **考察点**：CASE WHEN、UNION
 
@@ -471,7 +481,7 @@ GROUP BY t.request_at;
 
 ---
 
-### 15. 市场分析 I（题号 1917）
+### 15. 市场分析 I（题号 1158）
 **难度**：中等  
 **考察点**：JOIN、GROUP BY、CASE WHEN、日期函数
 
