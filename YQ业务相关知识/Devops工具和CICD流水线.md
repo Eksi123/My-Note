@@ -378,7 +378,7 @@ graph LR
 
 | 环节 | 开源/自建 | 商业/SaaS | 一句话点评 |
 |---|---|---|---|
-| ① 计划协作 | 禅道、Redmine、Taiga、OpenProject、GitLab Issues | Jira、TAPD、PingCode、Teambition、飞书项目 | 小团队用 GitLab Issues 就够，别单独装一套 |
+| ① 计划协作 | 禅道、Redmine、Taiga、OpenProject、**GitLab Issues** | Jira、TAPD、PingCode、Teambition、飞书项目 | 小团队用 GitLab Issues 就够，别单独装一套 |
 | ② 代码托管 | **GitLab CE**、Gitea（极轻）、Gogs、Gerrit（强评审） | GitHub、Gitee、Bitbucket、Azure DevOps | 需要私有化+一体化 → GitLab CE；只要 Git → Gitea |
 | ③ CI 引擎 | **GitLab CI**、Jenkins、Drone、Woodpecker、Tekton、Buildbot | GitHub Actions、云效、CODING、CircleCI、TeamCity | 已用 GitLab 就用 GitLab CI；需要复杂编排/老项目多 → Jenkins |
 | ④ 制品仓库 | **Nexus 3**、JFrog Artifactory OSS、**Harbor**（镜像）、Registry | Artifactory Pro、云厂商制品库 | 镜像用 Harbor，Maven/npm/pypi 用 Nexus |

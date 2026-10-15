@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
+                "file": "程序员随笔/工作内记录.md",
                 "mode": "source",
                 "source": false
               }
@@ -48,7 +48,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "用langfuse做agent应用评测",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -65,8 +65,7 @@
               "state": {}
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -86,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
+                "file": "程序员随笔/工作内记录.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -103,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
+                "file": "程序员随笔/工作内记录.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -126,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md"
+                "file": "程序员随笔/工作内记录.md"
               }
             }
           }
@@ -149,6 +148,7 @@
   },
   "active": "84e8bd7d0615bdaa",
   "lastOpenFiles": [
+    "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
     "创建自己的网站和应用/AI写文/后端基础知识.md",
     "创建自己的网站和应用/AI写文/前端基础知识.md",
     "YQ业务相关知识/测试汇总/AI Agent怎么测.md",
@@ -181,7 +181,6 @@
     "2026-10-12.md",
     "git实战.md",
     "程序员随笔/AI写文/SQLite使用手册.md",
-    "程序员随笔/AI写文/怎么做代码断点调试.md",
     "程序员随笔/AI写文",
     "AI应用/EmbedRAG和grepRAG",
     "AI应用/向量RAG和grepRAG",
