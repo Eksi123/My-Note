@@ -4,19 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "e153f0802e2e1539",
+        "id": "5b7b5284176455ed",
         "type": "tabs",
         "children": [
           {
-            "id": "84e8bd7d0615bdaa",
+            "id": "e594c4c56c28d1cf",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
+                "file": "创建自己的网站和应用/1 LNMP网站框架.md",
                 "mode": "source",
                 "source": false
-              }
+              },
+              "icon": "lucide-file",
+              "title": "1 LNMP网站框架"
             }
           }
         ]
@@ -38,8 +40,11 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical"
-              }
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
             }
           },
           {
@@ -54,7 +59,9 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              }
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
             }
           },
           {
@@ -62,11 +69,12 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {}
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -86,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
+                "file": "创建自己的网站和应用/1 LNMP网站框架.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -94,7 +102,9 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-coming-in",
+              "title": "1 LNMP网站框架 的反向链接列表"
             }
           },
           {
@@ -103,10 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
+                "file": "创建自己的网站和应用/1 LNMP网站框架.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              }
+              },
+              "icon": "links-going-out",
+              "title": "1 LNMP网站框架 的出链列表"
             }
           },
           {
@@ -116,8 +128,12 @@
               "type": "tag",
               "state": {
                 "sortOrder": "frequency",
-                "useHierarchy": true
-              }
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
             }
           },
           {
@@ -126,8 +142,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md"
-              }
+                "file": "创建自己的网站和应用/1 LNMP网站框架.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "1 LNMP网站框架 的大纲"
             }
           }
         ]
@@ -139,6 +160,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
@@ -147,8 +169,13 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "84e8bd7d0615bdaa",
+  "active": "e594c4c56c28d1cf",
   "lastOpenFiles": [
+    "创建自己的网站和应用/1 LNMP网站框架.md",
+    "python虚拟环境和三方库管理.md",
+    "创建自己的网站和应用/AI写文/Vue-Fastapi-Admin前后端项目开发手册.md",
+    "未命名.base",
+    "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
     "创建自己的网站和应用/AI写文/后端基础知识.md",
     "创建自己的网站和应用/AI写文/前端基础知识.md",
     "YQ业务相关知识/测试汇总/AI Agent怎么测.md",
@@ -170,25 +197,20 @@
     "后续任务.md",
     "创建自己的网站和应用/AI写文/wireshark+fiddler排查网络故障和接口请求问题,md",
     "创建自己的网站和应用/AI写文/wireshark+",
-    "创建自己的网站和应用/AI写文/Vue-Fastapi-Admin前后端项目开发手册.md",
     "创建自己的网站和应用/AI写文/开发手册.md",
     "创建自己的网站和应用/AI写文",
     "创建自己的网站和应用/新建文件夹",
     "YQ业务相关知识/SDV工作流测试项目开发手册.md",
     "YQ业务相关知识/AI卡片Agent项目开发手册.md",
     "YQ业务相关知识/AI卡片Agent项目介绍.md",
-    "python虚拟环境和三方库管理.md",
     "2026-10-12.md",
     "git实战.md",
-    "程序员随笔/AI写文/SQLite使用手册.md",
-    "程序员随笔/AI写文/怎么做代码断点调试.md",
     "程序员随笔/AI写文",
     "AI应用/EmbedRAG和grepRAG",
     "AI应用/向量RAG和grepRAG",
     "我的图库/诗文集/20210517-1.jpg",
     "我的图库/诗文集/20261007-2.jpg",
     "我的图库/诗文集/20261004.jpg",
-    "AI应用/AI写文",
     "我的图库/旅行/北京游-颐和园路线.png",
     "我的图库/旅行/北京游-酒店住宿.jpg",
     "我的图库/旅行/北京游-南昌至北京航班.png",
