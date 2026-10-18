@@ -1,24 +1,24 @@
 {
   "main": {
-    "id": "d6590c36565dbbd3",
+    "id": "262baf41d159ed31",
     "type": "split",
     "children": [
       {
-        "id": "5b7b5284176455ed",
+        "id": "058920a08c0ff21b",
         "type": "tabs",
         "children": [
           {
-            "id": "e594c4c56c28d1cf",
+            "id": "ef22d3398390cc26",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "创建自己的网站和应用/1 LNMP网站框架.md",
+                "file": "Linux命令汇总.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "1 LNMP网站框架"
+              "title": "Linux命令汇总"
             }
           }
         ]
@@ -27,15 +27,15 @@
     "direction": "vertical"
   },
   "left": {
-    "id": "be758f3d79e5b659",
+    "id": "313d0f29de0f97ca",
     "type": "split",
     "children": [
       {
-        "id": "4f836c6b9924ac3d",
+        "id": "d8f01bd56b7a2148",
         "type": "tabs",
         "children": [
           {
-            "id": "066981d4bd7db136",
+            "id": "5b0170beae14db93",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
@@ -48,7 +48,7 @@
             }
           },
           {
-            "id": "889a4f469376af19",
+            "id": "8409167c9b208718",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -65,7 +65,7 @@
             }
           },
           {
-            "id": "b70cad399c4e7ec6",
+            "id": "6b9d16c39a303aa0",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
@@ -75,27 +75,25 @@
             }
           }
         ]
-        ]
       }
     ],
     "direction": "horizontal",
-    "width": 277.5
+    "width": 300
   },
   "right": {
-    "id": "de32378412291987",
+    "id": "709eeb22fa8c7184",
     "type": "split",
     "children": [
       {
-        "id": "048204dcbbf8d1e3",
+        "id": "8015bea49917ed04",
         "type": "tabs",
         "children": [
           {
-            "id": "ba2fb62c314fad42",
+            "id": "39dac6090d136728",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
-                "file": "创建自己的网站和应用/1 LNMP网站框架.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -105,25 +103,24 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "1 LNMP网站框架 的反向链接列表"
+              "title": "反向链接"
             }
           },
           {
-            "id": "b5a577fa56f84a1d",
+            "id": "fc34ee0bd56f3f43",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "创建自己的网站和应用/1 LNMP网站框架.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "1 LNMP网站框架 的出链列表"
+              "title": "出链"
             }
           },
           {
-            "id": "63691f0030cc9340",
+            "id": "3be35cdeb327898a",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -138,18 +135,17 @@
             }
           },
           {
-            "id": "64f7f691dece5f1e",
+            "id": "4d47effcb649002e",
             "type": "leaf",
             "state": {
               "type": "outline",
               "state": {
-                "file": "创建自己的网站和应用/1 LNMP网站框架.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "1 LNMP网站框架 的大纲"
+              "title": "大纲"
             }
           }
         ]
@@ -161,63 +157,46 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "bases:新建数据库": false,
       "switcher:打开快速切换": false,
       "graph:查看关系图谱": false,
       "canvas:新建白板": false,
       "daily-notes:打开/创建今天的日记": false,
       "templates:插入模板": false,
-      "command-palette:打开命令面板": false
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
     }
   },
-  "active": "e594c4c56c28d1cf",
+  "active": "ef22d3398390cc26",
   "lastOpenFiles": [
-    "创建自己的网站和应用/1 LNMP网站框架.md",
-    "python虚拟环境和三方库管理.md",
-    "创建自己的网站和应用/AI写文/Vue-Fastapi-Admin前后端项目开发手册.md",
-    "未命名.base",
-    "YQ业务相关知识/测试汇总/AI写文/用langfuse做agent应用评测.md",
-    "创建自己的网站和应用/AI写文/后端基础知识.md",
-    "创建自己的网站和应用/AI写文/前端基础知识.md",
-    "YQ业务相关知识/测试汇总/AI Agent怎么测.md",
-    "程序员随笔/AI写文/Devops工具和CICD流水线.md",
-    "创建自己的网站和应用/AI写文/Devops开发和CI/CD流水线.md",
-    "创建自己的网站和应用/AI写文/Devops开发和CI",
-    "YQ业务相关知识/测试汇总/AI + 测试.md",
-    "创建自己的网站和应用/测试平台开发进展.md",
-    "YQ业务相关知识/测试汇总/未命名.md",
-    "程序员随笔/AI写文/生产环境下的存储方案选择.md",
-    "YQ业务相关知识/控车助手框架.png",
-    "YQ业务相关知识/语音快慢系统融合技术方案.pdf",
-    "YQ业务相关知识/车载垂域大模型微调.md",
-    "YQ业务相关知识/大模型key.md",
-    "程序员随笔/计算机常见概念介绍（持续更新）.md",
-    "程序员随笔/计算机性能参数.md",
-    "程序员随笔/工作内记录.md",
-    "程序员随笔/Qwen Code卸载重装.md",
-    "后续任务.md",
-    "创建自己的网站和应用/AI写文/wireshark+fiddler排查网络故障和接口请求问题,md",
-    "创建自己的网站和应用/AI写文/wireshark+",
-    "创建自己的网站和应用/AI写文/开发手册.md",
-    "创建自己的网站和应用/AI写文",
-    "创建自己的网站和应用/新建文件夹",
-    "YQ业务相关知识/SDV工作流测试项目开发手册.md",
-    "YQ业务相关知识/AI卡片Agent项目开发手册.md",
-    "YQ业务相关知识/AI卡片Agent项目介绍.md",
-    "2026-10-12.md",
-    "git实战.md",
-    "程序员随笔/AI写文",
-    "AI应用/EmbedRAG和grepRAG",
-    "AI应用/向量RAG和grepRAG",
-    "我的图库/诗文集/20210517-1.jpg",
-    "我的图库/诗文集/20261007-2.jpg",
-    "我的图库/诗文集/20261004.jpg",
-    "我的图库/旅行/北京游-颐和园路线.png",
-    "我的图库/旅行/北京游-酒店住宿.jpg",
-    "我的图库/旅行/北京游-南昌至北京航班.png",
-    "未命名.canvas",
-    "我的图库/旅行/羊湖_库拉岗日.jpg",
-    "我的图库/旅行/萨普_纳木错.jpg",
-    "我的图库/旅行/成都市.jpg"
+    "创建自己的网站和应用/AI写文/gateway-demo/mini_gateway.py",
+    "创建自己的网站和应用/AI写文/gateway-demo/user_service.py",
+    "创建自己的网站和应用/AI写文/gateway-demo/demo_client.py",
+    "创建自己的网站和应用/AI写文/gateway-demo",
+    "创建自己的网站和应用/AI写文/gateway-demo/demo_output.txt",
+    "创建自己的网站和应用/AI写文/gateway-demo/__pycache__/user_service.cpython-38.pyc",
+    "创建自己的网站和应用/AI写文/gateway-demo/__pycache__/mini_gateway.cpython-38.pyc",
+    "创建自己的网站和应用/AI写文/gateway-demo/__pycache__",
+    "关于编程这一块/AI写文/计算机是如何组成的.md",
+    "AI技术及应用/AI写文/Skill-creator技能手册介绍.md",
+    "AI技术及应用/AI写文/QwenCode智能体系统文件介绍.md",
+    "AI技术及应用/AI写文/Pi-Agent设计框架与理念.md",
+    "AI技术及应用/AI写文/OpenHarness-项目介绍.md",
+    "AI技术及应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
+    "AI技术及应用/AI写文/DeepSeek Harness架构逻辑与开发手册.md",
+    "AI技术及应用/如何搭建自己的大模型助手.md",
+    "AI技术及应用/用AI Agent写小说复盘.md",
+    "AI技术及应用/关于大模型的思考.md",
+    "AI技术及应用/大模型微调实战.md",
+    "AI技术及应用/EmbRAG和GrepRAG技术对比.md",
+    "AI技术及应用/Vibe Coding工具使用介绍.md",
+    "AI技术及应用/AI技术发展概览.md",
+    "AI技术及应用/AI写文",
+    "AI技术及应用/Agent Skill 使用与创建.md",
+    "AI技术及应用/Agent-Writer 实战.md",
+    "AI技术及应用",
+    "关于编程这一块/AI写文/操作系统简介.md",
+    "关于编程这一块/AI写文",
+    "创建自己的网站和应用/AI写文/何为网关.md",
+    "创建自己的网站和应用/AI写文/RESTful接口设计风格.md"
   ]
 }
