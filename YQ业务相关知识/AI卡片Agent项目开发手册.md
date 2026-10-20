@@ -25,11 +25,11 @@
 
 **MaaS Agent V2**（Model-as-a-Service Agent V2）是一汽（FAW）智能座舱语音/智联业务线（`iov-0054_voice`）下的**云端 AI Agent 服务平台**。项目在开源 **OpenHands Software Agent SDK**（v1.9.1，SWE-Bench 77.6 分的 Agent 框架）基础上进行深度二次开发，面向 **Android 车机端**提供三类核心能力：
 
-| 能力 | 说明 | 承载 Agent |
-|------|------|-----------|
-| **H5 内容卡片生成**（任务C） | 用户自然语言描述 → Agent 规划 → 用户确认 → 生成单文件 H5 卡片（资讯/工具/游戏）→ 截图 → 上传 OBS → MQTT 通知车机 | `AndroidCardMakerAgent` |
-| **卡片数据更新** | 已部署的动态卡片（新闻、天气、股票、菜谱、诗词等）通过 MCP 联网搜索获取当天最新数据并按 `dataFormat` 组装返回 | `DataUpdatedAgent` |
-| **A2UI 交互式渲染** | Agent 通过 A2UI（Agent-to-UI）协议 v0.8 直接驱动前端渲染动态 UI 卡片，支持 HITL（Human-in-the-Loop）人机回环交互 | `default` / `a2ui_debug_agent` |
+| 能力                               | 说明                                                                                                                   | 承载 Agent                         |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **H5 内容卡片生成**（任务C） | 用户自然语言描述 → Agent 规划 → 用户确认 → 生成单文件 H5 卡片（资讯/工具/游戏）→ 截图 → 上传 OBS → MQTT 通知车机 | `AndroidCardMakerAgent`          |
+| **卡片数据更新**             | 已部署的动态卡片（新闻、天气、股票、菜谱、诗词等）通过 MCP 联网搜索获取当天最新数据并按 `dataFormat` 组装返回        | `DataUpdatedAgent`               |
+| **A2UI 交互式渲染**          | Agent 通过 A2UI（Agent-to-UI）协议 v0.8 直接驱动前端渲染动态 UI 卡片，支持 HITL（Human-in-the-Loop）人机回环交互       | `default` / `a2ui_debug_agent` |
 
 ### 1.2 业务背景
 
@@ -53,32 +53,32 @@
 
 ### 2.1 运行环境
 
-| 项目 | 要求 |
-|------|------|
-| Python | **3.12**（`.python-version`，各包 `requires-python >= 3.12`） |
-| 包管理 | **uv**（workspace 模式，要求 uv ≥ 0.8.13，见 `Makefile` 的 `check-uv-version`） |
-| Node.js | 前端构建需要（Vite 5 + TypeScript 5）；部署截图链路需要 Puppeteer（`SCREENSHOT_SCRIPT_PATH`） |
+| 项目     | 要求                                                                                                           |
+| -------- | -------------------------------------------------------------------------------------------------------------- |
+| Python   | **3.12**（`.python-version`，各包 `requires-python >= 3.12`）                                        |
+| 包管理   | **uv**（workspace 模式，要求 uv ≥ 0.8.13，见 `Makefile` 的 `check-uv-version`）                     |
+| Node.js  | 前端构建需要（Vite 5 + TypeScript 5）；部署截图链路需要 Puppeteer（`SCREENSHOT_SCRIPT_PATH`）                |
 | 操作系统 | 部署以 Linux 容器为主；代码含 Windows 兼容分支（`browser_use/impl_windows.py`、terminal 的 subprocess 回退） |
-| 服务端口 | Agent Server 默认 `8000`（uvicorn，`ws=wsproto`）；前端 dev server（Vite） |
+| 服务端口 | Agent Server 默认 `8000`（uvicorn，`ws=wsproto`）；前端 dev server（Vite）                                 |
 
 ### 2.2 后端核心依赖
 
-| 依赖 | 版本约束 | 用途 |
-|------|---------|------|
-| `litellm` | ≥ 1.80.10 | LLM 统一网关（Completion / Responses API） |
-| `fastapi` | ≥ 0.104 | Agent Server REST/WS/SSE 服务 |
-| `uvicorn` + `wsproto` | ≥ 0.31.1 | ASGI 服务器与 WebSocket 实现 |
-| `pydantic` | ≥ 2.12.5 | 全部模型（Agent/Event/Action/Observation）序列化与判别联合 |
-| `fastmcp` | ≥ 2.11.3 | MCP 客户端/工具桥接 |
-| `sqlalchemy` + `aiosqlite` + `alembic` | ≥ 2 / ≥ 0.19 | server 侧持久化与迁移 |
-| `docker` | ≥ 7.1 | DockerWorkspace 沙箱 |
-| `browser-use` | ≥ 0.8.0 | 浏览器自动化 |
-| `libtmux` | ≥ 0.53.0 | terminal 工具的 tmux 后端 |
-| `tenacity` | ≥ 9.1.2 | LLM 调用重试 |
-| `lmnr` | ≥ 0.7.24 | Laminar 可观测性 |
-| `requests` | — | Nacos Open API、OBS 上传、MQTT 推送网关、公网时间校准 |
-| `json_repair` | — | 修复 LLM 产出的非严格 JSON（卡片数据） |
-| `tom-swe` | ≥ 1.0.3 | ToM 咨询工具 |
+| 依赖                                         | 版本约束       | 用途                                                       |
+| -------------------------------------------- | -------------- | ---------------------------------------------------------- |
+| `litellm`                                  | ≥ 1.80.10     | LLM 统一网关（Completion / Responses API）                 |
+| `fastapi`                                  | ≥ 0.104       | Agent Server REST/WS/SSE 服务                              |
+| `uvicorn` + `wsproto`                    | ≥ 0.31.1      | ASGI 服务器与 WebSocket 实现                               |
+| `pydantic`                                 | ≥ 2.12.5      | 全部模型（Agent/Event/Action/Observation）序列化与判别联合 |
+| `fastmcp`                                  | ≥ 2.11.3      | MCP 客户端/工具桥接                                        |
+| `sqlalchemy` + `aiosqlite` + `alembic` | ≥ 2 / ≥ 0.19 | server 侧持久化与迁移                                      |
+| `docker`                                   | ≥ 7.1         | DockerWorkspace 沙箱                                       |
+| `browser-use`                              | ≥ 0.8.0       | 浏览器自动化                                               |
+| `libtmux`                                  | ≥ 0.53.0      | terminal 工具的 tmux 后端                                  |
+| `tenacity`                                 | ≥ 9.1.2       | LLM 调用重试                                               |
+| `lmnr`                                     | ≥ 0.7.24      | Laminar 可观测性                                           |
+| `requests`                                 | —             | Nacos Open API、OBS 上传、MQTT 推送网关、公网时间校准      |
+| `json_repair`                              | —             | 修复 LLM 产出的非严格 JSON（卡片数据）                     |
+| `tom-swe`                                  | ≥ 1.0.3       | ToM 咨询工具                                               |
 
 开发依赖（`pyproject.toml [dependency-groups].dev`）：`pytest`（含 asyncio/xdist/forked/timeout/cov）、`ruff`（lint+format，line-length 88，target py312）、`pyright`（standard 模式）、`pre-commit`、`pyinstaller`（打包 agent-server 独立可执行文件）、`streamlit`、`psutil`、`tabulate`。
 
@@ -88,21 +88,21 @@ React 18 + TypeScript 5 + Vite 5 + TailwindCSS 4 + Zustand 5（状态管理）+ 
 
 ### 2.4 关键环境变量（`.env`）
 
-| 变量 | 说明 |
-|------|------|
-| `LLM_MODEL` / `LLM_CODE_MODEL` | 主推理模型（`dashscope/deepseek-v3.1`）/ 代码模型（`dashscope/qwen3-coder-plus`），走阿里云 DashScope 兼容模式网关 |
-| `LLM_API_KEY` / `LLM_BASE_URL` | DashScope 鉴权与地址 |
-| `OH_CONVERSATIONS_PATH` / `OH_BASH_EVENTS_DIR` | 会话与 bash 事件持久化目录 |
-| `OH_WORKSPACE_PER_CONVERSATION` / `OH_WORKSPACE_PROJECTS_ROOT` | 每会话独立工作区开关及根目录 |
-| `OH_SECRET_KEY` | 持久化敏感字段加密密钥（缺失则 redact，无法跨重启恢复完整状态） |
-| `OH_SESSION_API_KEYS_*` | 会话 API Key 认证列表（空则服务不设防） |
-| `OH_MCP_SERVERS_*_URL` | 百炼 WebSearch/WebParser、高德、天气、体育、股票、菜谱、诗词等 MCP 服务地址 |
-| `DEPLOY_UPLOAD_API_URL` / `DEPLOY_MQTT_PUSH_API_URL` / `DEPLOY_GET_URL_API` | 部署链路：OBS 上传、MQTT 车机推送、短链获取 |
-| `SCREENSHOT_SCRIPT_PATH` | Puppeteer 截图脚本（明/暗双主题） |
-| `NACOS_ENABLED/ADDRESS/NAMESPACE/GROUP/USERNAME/PASSWORD/SERVICE_NAME/PORT` | Nacos 服务注册发现配置 |
-| `UPDATE_UAT_URL` / `UPDATE_LOCAL_URL` | 卡片数据刷新回调网关（注入模板 JS） |
-| `OH_LOG_LLM_COMPLETIONS` / `OH_LOG_LLM_TO_STDOUT` / `OH_LOG_LLM_TRUNCATE_CHARS` | LLM 补全日志开关与截断长度 |
-| `OH_ENABLE_VSCODE` / `OH_ENABLE_VNC` / `OH_PRELOAD_TOOLS` | 可选 VSCode Server / VNC 桌面 / 工具预热 |
+| 变量                                                                                  | 说明                                                                                                                   |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `LLM_MODEL` / `LLM_CODE_MODEL`                                                    | 主推理模型（`dashscope/deepseek-v3.1`）/ 代码模型（`dashscope/qwen3-coder-plus`），走阿里云 DashScope 兼容模式网关 |
+| `LLM_API_KEY` / `LLM_BASE_URL`                                                    | DashScope 鉴权与地址                                                                                                   |
+| `OH_CONVERSATIONS_PATH` / `OH_BASH_EVENTS_DIR`                                    | 会话与 bash 事件持久化目录                                                                                             |
+| `OH_WORKSPACE_PER_CONVERSATION` / `OH_WORKSPACE_PROJECTS_ROOT`                    | 每会话独立工作区开关及根目录                                                                                           |
+| `OH_SECRET_KEY`                                                                     | 持久化敏感字段加密密钥（缺失则 redact，无法跨重启恢复完整状态）                                                        |
+| `OH_SESSION_API_KEYS_*`                                                             | 会话 API Key 认证列表（空则服务不设防）                                                                                |
+| `OH_MCP_SERVERS_*_URL`                                                              | 百炼 WebSearch/WebParser、高德、天气、体育、股票、菜谱、诗词等 MCP 服务地址                                            |
+| `DEPLOY_UPLOAD_API_URL` / `DEPLOY_MQTT_PUSH_API_URL` / `DEPLOY_GET_URL_API`     | 部署链路：OBS 上传、MQTT 车机推送、短链获取                                                                            |
+| `SCREENSHOT_SCRIPT_PATH`                                                            | Puppeteer 截图脚本（明/暗双主题）                                                                                      |
+| `NACOS_ENABLED/ADDRESS/NAMESPACE/GROUP/USERNAME/PASSWORD/SERVICE_NAME/PORT`         | Nacos 服务注册发现配置                                                                                                 |
+| `UPDATE_UAT_URL` / `UPDATE_LOCAL_URL`                                             | 卡片数据刷新回调网关（注入模板 JS）                                                                                    |
+| `OH_LOG_LLM_COMPLETIONS` / `OH_LOG_LLM_TO_STDOUT` / `OH_LOG_LLM_TRUNCATE_CHARS` | LLM 补全日志开关与截断长度                                                                                             |
+| `OH_ENABLE_VSCODE` / `OH_ENABLE_VNC` / `OH_PRELOAD_TOOLS`                       | 可选 VSCode Server / VNC 桌面 / 工具预热                                                                               |
 
 ### 2.5 质量与工程约束
 
@@ -239,12 +239,12 @@ iov-0054_msa_015_maas_agent_v2/
 
 ### 4.2 四包分层（uv workspace monorepo）
 
-| 包 | 版本 | 职责 | 依赖方向 |
-|----|------|------|---------|
-| `openhands-sdk` | 1.9.1 | 核心抽象：Agent/Conversation/LLM/Tool/Event/Security/Skill/Condenser/MCP/Workspace | 无内部依赖 |
-| `openhands-tools` | 1.9.1 | 运行时工具集（通用 + 业务定制），import 即 `register_tool` 自注册 | → sdk |
-| `openhands-agent-server` | 1.9.1 | FastAPI 多用户服务：REST/WS/SSE、会话生命周期、持久化、Nacos | → sdk |
-| `openhands-workspace` | 1.9.1 | Docker/Apptainer/Cloud/RemoteAPI 沙箱，可远程拉起 agent-server | → sdk, agent-server |
+| 包                         | 版本  | 职责                                                                               | 依赖方向             |
+| -------------------------- | ----- | ---------------------------------------------------------------------------------- | -------------------- |
+| `openhands-sdk`          | 1.9.1 | 核心抽象：Agent/Conversation/LLM/Tool/Event/Security/Skill/Condenser/MCP/Workspace | 无内部依赖           |
+| `openhands-tools`        | 1.9.1 | 运行时工具集（通用 + 业务定制），import 即 `register_tool` 自注册                | → sdk               |
+| `openhands-agent-server` | 1.9.1 | FastAPI 多用户服务：REST/WS/SSE、会话生命周期、持久化、Nacos                       | → sdk               |
+| `openhands-workspace`    | 1.9.1 | Docker/Apptainer/Cloud/RemoteAPI 沙箱，可远程拉起 agent-server                     | → sdk, agent-server |
 
 四包通过 **PEP 420 命名空间包**（`openhands.*`）共享命名空间；pyright 以 `extraPaths` 解析跨包 import；uv `[tool.uv.sources]` 声明 workspace 内部依赖。
 
@@ -276,12 +276,12 @@ preset 解析流程（agent_server/agent_presets.py）：
   → 生成完整 StartConversationRequest
 ```
 
-| 预设 | Agent 类 | 模型 | 工具集 | MCP |
-|------|---------|------|--------|-----|
-| `default` | 基类 `Agent` | `${LLM_MODEL}`（deepseek-v3.1），流式 | terminal、file_editor、task_tracker、grep、glob、a2ui_render、send_inquiry | — |
-| `android_card_maker_agent` | `AndroidCardMakerAgent` | `${LLM_CODE_MODEL}`（qwen3-coder-plus），流式 | file_editor、glob、grep、plan_tool、time_tool、chinese_holiday_tool、deploy_tool、card_template_tool | websearch、weather、sports、stock、dinner、poetry |
-| `data_updated_agent` | `DataUpdatedAgent` | `${LLM_CODE_MODEL}`，**非流式** | mcp_result_tool | 同上 6 个 |
-| `a2ui_debug_agent` | 基类 `Agent` + ConfirmRisky(HIGH) + ToolNameSecurityAnalyzer | `${LLM_CODE_MODEL}`，流式 | glob、a2ui_render、memo_get/add/delete、task_tracker | websearch、amap（限定 3 个工具） |
+| 预设                         | Agent 类                                                       | 模型                                            | 工具集                                                                                               | MCP                                               |
+| ---------------------------- | -------------------------------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `default`                  | 基类 `Agent`                                                 | `${LLM_MODEL}`（deepseek-v3.1），流式         | terminal、file_editor、task_tracker、grep、glob、a2ui_render、send_inquiry                           | —                                                |
+| `android_card_maker_agent` | `AndroidCardMakerAgent`                                      | `${LLM_CODE_MODEL}`（qwen3-coder-plus），流式 | file_editor、glob、grep、plan_tool、time_tool、chinese_holiday_tool、deploy_tool、card_template_tool | websearch、weather、sports、stock、dinner、poetry |
+| `data_updated_agent`       | `DataUpdatedAgent`                                           | `${LLM_CODE_MODEL}`，**非流式**         | mcp_result_tool                                                                                      | 同上 6 个                                         |
+| `a2ui_debug_agent`         | 基类 `Agent` + ConfirmRisky(HIGH) + ToolNameSecurityAnalyzer | `${LLM_CODE_MODEL}`，流式                     | glob、a2ui_render、memo_get/add/delete、task_tracker                                                 | websearch、amap（限定 3 个工具）                  |
 
 ### 4.6 关键交互链路设计
 
@@ -406,16 +406,16 @@ Agent 调 a2ui_render(messages=[surfaceUpdate/dataModelUpdate/beginRendering])
 
 **REST/WS/SSE 端点总览**：
 
-| Router | 代表端点 | 说明 |
-|--------|---------|------|
-| conversation_router | `POST /api/conversations`（支持仅传 `agent_name`+`initial_message`）、`GET /search`、`GET /count`、`GET /{id}`、`POST /{id}/pause|resume`、`DELETE /{id}`、`POST /{id}/respond_to_confirmation`、`/generate-title`、`/ask`、`/condense` | 会话 CRUD 与控制 |
-| messages_router | `POST /api/conversations/{id}/messages` | ★统一入口：user_message / hitl_response（inquiry_id+response）/ a2ui_response（request_id、result、routing_mode、surface_id、interaction_id、sequence、meta、vin 透传）。WAITING_FOR_CONFIRMATION 下仅接受确认/拒绝词（中英文词表映射，否则 409）；WAITING_FOR_HUMAN_INPUT 下拒绝普通消息并回 `X-Pending-A2UI-Request-Id` 头引导前端 |
-| sse_router | `GET /api/conversations/{id}/events/stream` | ★SSE：首帧 `event: endpoint` 告知 POST 地址（root_path 感知）；`Last-Event-ID`/`after_event_id` 断点续传（分页 catch-up 上限 500 条）；默认重放尾部 50 条；15s keep-alive；订阅队列 1000 满则丢最旧；优雅停机快速关流 |
-| sockets | `WS /sockets/events/{conversation_id}`、`WS /sockets/bash-events` | 原生 WebSocket 通道（保留兼容，前端可切换） |
-| event_router | `GET/POST /api/conversations/{id}/events`、`/events/search`、`/events/count`、`/events/{event_id}` | 事件读写、分页检索、全文匹配 |
-| data_updated_router | `POST /api/{agent_name}` | ★卡片数据刷新（keyWords/dataFormat），含节假日倒计时快速通道与"时钟类倒计时"排除规则（正则判别） |
-| file_router | `POST /api/file/upload/{path}`、`GET /api/file/download/{path}`、`GET /api/file/download-trajectory/{id}` | 工作区文件上传下载、会话轨迹打包 |
-| git / bash / workspace / skills / tool / vscode / desktop / server_details | 见 §4.6 | Git 变更、bash 执行、工作区浏览、技能同步、工具清单、VSCode/VNC、探活 |
+| Router                                                                     | 代表端点                                                                                                                                      | 说明                                                                                                                                                                                                                                                                                                                                    |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| conversation_router                                                        | `POST /api/conversations`（支持仅传 `agent_name`+`initial_message`）、`GET /search`、`GET /count`、`GET /{id}`、`POST /{id}/pause | resume`、`DELETE /{id}`、`POST /{id}/respond_to_confirmation`、`/generate-title`、`/ask`、`/condense`                                                                                                                                                                                                                         |
+| messages_router                                                            | `POST /api/conversations/{id}/messages`                                                                                                     | ★统一入口：user_message / hitl_response（inquiry_id+response）/ a2ui_response（request_id、result、routing_mode、surface_id、interaction_id、sequence、meta、vin 透传）。WAITING_FOR_CONFIRMATION 下仅接受确认/拒绝词（中英文词表映射，否则 409）；WAITING_FOR_HUMAN_INPUT 下拒绝普通消息并回 `X-Pending-A2UI-Request-Id` 头引导前端 |
+| sse_router                                                                 | `GET /api/conversations/{id}/events/stream`                                                                                                 | ★SSE：首帧 `event: endpoint` 告知 POST 地址（root_path 感知）；`Last-Event-ID`/`after_event_id` 断点续传（分页 catch-up 上限 500 条）；默认重放尾部 50 条；15s keep-alive；订阅队列 1000 满则丢最旧；优雅停机快速关流                                                                                                            |
+| sockets                                                                    | `WS /sockets/events/{conversation_id}`、`WS /sockets/bash-events`                                                                         | 原生 WebSocket 通道（保留兼容，前端可切换）                                                                                                                                                                                                                                                                                             |
+| event_router                                                               | `GET/POST /api/conversations/{id}/events`、`/events/search`、`/events/count`、`/events/{event_id}`                                    | 事件读写、分页检索、全文匹配                                                                                                                                                                                                                                                                                                            |
+| data_updated_router                                                        | `POST /api/{agent_name}`                                                                                                                    | ★卡片数据刷新（keyWords/dataFormat），含节假日倒计时快速通道与"时钟类倒计时"排除规则（正则判别）                                                                                                                                                                                                                                       |
+| file_router                                                                | `POST /api/file/upload/{path}`、`GET /api/file/download/{path}`、`GET /api/file/download-trajectory/{id}`                               | 工作区文件上传下载、会话轨迹打包                                                                                                                                                                                                                                                                                                        |
+| git / bash / workspace / skills / tool / vscode / desktop / server_details | 见 §4.6                                                                                                                                      | Git 变更、bash 执行、工作区浏览、技能同步、工具清单、VSCode/VNC、探活                                                                                                                                                                                                                                                                   |
 
 **EventService（每会话一个，1100+ 行）**：
 
@@ -467,21 +467,21 @@ Agent 调 a2ui_render(messages=[surfaceUpdate/dataModelUpdate/beginRendering])
 
 ### 5.11 定制工具实现细节（openhands-tools）
 
-| 工具 | 名称 | 实现要点 |
-|------|------|---------|
-| **a2ui** | `a2ui_render` | Action：surface_id/request_id/wait_for_user_action/messages/meta。`_coerce_messages_and_attach_meta` model_validator 做**永不抛错**的宽松解析：字符串化 JSON → `_parse_json_array_lenient`（剥 code fence、最多 4 轮反转义、双重解码）；`_normalize_messages` 规范化（丢弃非法项、剥多余键、多键对象按 surfaceUpdate→dataModelUpdate→beginRendering→deleteSurface 顺序拆分为单键对象），修复统计写入 meta（a2uiDroppedMessageItems 等）避免 AgentErrorEvent 重试风暴。发 `UIEngineRequestEvent`；wait_for_user_action=true 时置 WAITING_FOR_HUMAN_INPUT + pending_a2ui_request_id。协议资产在 `a2ui/0.8/`：JSON Schema（server_to_client/client_to_server/standard_catalog_definition）、协议文档、TypeScript eval 评测套件 |
-| **ui_tool / plan_tool** | `ui_tool` / `plan_tool` | 同契约双实现（plan_tool 为 ui_tool 的语义化别名）：仅支持 `plan_result` 类型；payload 包装为 `[{plan_result:{content}}]`；content 结构含 info_summary/card_type/info_category/card_title/time/card_style/should_reject；发出后**无条件**置 WAITING_FOR_HUMAN_INPUT（plan_result 必交互）。前端 `PlanResultRenderer.tsx` 渲染确认卡片 |
-| **hitl** | `send_inquiry` | Action 只有 prompt 字段；executor 是**安全兜底**（返回空响应不阻塞）——真实流程由 `Agent.step` 的 HITL gating 拦截：不执行工具、置 WAITING_FOR_HUMAN_INPUT、由前端渲染 ActionEvent 中的问题，用户回答经 `POST /messages`(type=hitl_response, inquiry_id, response) 注入匹配的 `ObservationEvent(action_id)` 后恢复 |
-| **deploy_tool** | `deploy_tool` | impl 859 行。四个 action：take_screenshot（Puppeteer 脚本，明/暗双主题，并发截图用随机 userDataDir 防 SingletonLock 冲突）、upload_to_obs（遍历工作区 .html/.md/.png 逐个上传，URL 域名替换为 CDN 域名，截图映射 light.png/dark.png）、send_notification（MQTT 推送网关，携带 card_name/category_name/vin/session_id）、execute（串联三步，截图失败仅告警不中断）。从事件流提取上下文：`_get_vin_from_events`（UIEngineResponseEvent.result.vin，兜底 TEST_VIN）、`_get_plan_info`（plan_tool observation 的 card_title/category_name）。环境变量：DEPLOY_UPLOAD_API_URL/DEPLOY_MQTT_PUSH_API_URL/DEPLOY_GET_URL_API/SCREENSHOT_SCRIPT_PATH |
-| **card_template_tool** | `card_template_tool` | 模板源在 `doc/templates/`（20 个 HTML）。`_fill_template`：静态模板（whac_a_mole/tetris/breathing_trainer/learn_characters/health_recipes/bubble_shooter/minesweeper/sudoku/klotski/gomoku）直接拷贝；数据驱动模板注入 `window.loadData`（data 参数）、`window.keyWords`、`window.dataFormat`、替换 [TITLE]/[CARD_TITLE]/[INSTRUCTIONS] 占位符。`robust_json_loads` 四级容错（标准 json → json_repair 修复未转义引号/缺失逗号 → 从尾部闭合符截断重试 → ast.literal_eval 兼容 Python 字面量）；`normalize_data` 递归解析字符串化元素并展平嵌套列表。news/horoscope 有专属数据处理分支（如星座 date 强制为今天） |
-| **mcp_result_tool** | `mcp_result_tool` | Action.data 为搜索结果数组；`coerce_data_to_list` validator 自动 json.loads 字符串化的 data（LLM 常见错误）；Observation 原样回传 data，供 DataUpdatedConversation 从事件流提取 |
-| **active_memory** | `memo_get` / `memo_add` / `memo_delete` | 封装 a2ui-demo 主动记忆 API（POST /memo/get、/memo/add、/memo/del）；mem_id 默认 1234671（用户 id）、vin 默认 test-a2tui；add 要求 datetime 为 YYYY-MM-DD HH:mm:ss 格式、content 禁写敏感信息；delete 的 content_ids 必须来自 memo_get 返回（禁止编造）。memo_add/delete 标记 destructiveHint=True，配合 a2ui_debug_agent 的 ToolNameSecurityAnalyzer 定为 HIGH 风险需确认 |
-| **chinese_holiday_tool** | `chinese_holiday_tool` | 中国法定节假日与农历查询（server 侧 `chinese_holiday.py` 同源实现，供快速通道复用），holiday_countdown 卡片的数据来源 |
-| **time_tool** | `time_tool` | 获取当前系统日期时间；配合"公网 HTTP 服务器 Date 响应头校准"机制（`utils.get_network_time`，容器系统时间不可信时从公网取真实日期，并支持清除网络时间缓存） |
-| **tom_consult** | `tom_consult` | 基于 tom-swe 包的 ToM（Theory of Mind）咨询工具，独立 executor |
-| **delegate** | `delegate` | spawn/delegate 双命令多 Agent 委派（见 §5.5），含 registration.py（register_agent 工厂）与 visualizer.py（并行树可视化） |
-| **browser_use** | `browser_use` | browser-use 库封装，含独立 server.py、Windows 实现分支（impl_windows.py）与 logging_fix |
-| **preset** | — | default（get_default_tools/get_default_agent）、planning（规划 Agent：Glob/Grep/PlanningFileEditor 限写 PLAN.md）、gemini（gemini 系四工具）、gpt5（apply_patch 风格） |
+| 工具                           | 名称                                          | 实现要点                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------ | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **a2ui**                 | `a2ui_render`                               | Action：surface_id/request_id/wait_for_user_action/messages/meta。`_coerce_messages_and_attach_meta` model_validator 做**永不抛错**的宽松解析：字符串化 JSON → `_parse_json_array_lenient`（剥 code fence、最多 4 轮反转义、双重解码）；`_normalize_messages` 规范化（丢弃非法项、剥多余键、多键对象按 surfaceUpdate→dataModelUpdate→beginRendering→deleteSurface 顺序拆分为单键对象），修复统计写入 meta（a2uiDroppedMessageItems 等）避免 AgentErrorEvent 重试风暴。发 `UIEngineRequestEvent`；wait_for_user_action=true 时置 WAITING_FOR_HUMAN_INPUT + pending_a2ui_request_id。协议资产在 `a2ui/0.8/`：JSON Schema（server_to_client/client_to_server/standard_catalog_definition）、协议文档、TypeScript eval 评测套件 |
+| **ui_tool / plan_tool**  | `ui_tool` / `plan_tool`                   | 同契约双实现（plan_tool 为 ui_tool 的语义化别名）：仅支持 `plan_result` 类型；payload 包装为 `[{plan_result:{content}}]`；content 结构含 info_summary/card_type/info_category/card_title/time/card_style/should_reject；发出后**无条件**置 WAITING_FOR_HUMAN_INPUT（plan_result 必交互）。前端 `PlanResultRenderer.tsx` 渲染确认卡片                                                                                                                                                                                                                                                                                                                                                                                                |
+| **hitl**                 | `send_inquiry`                              | Action 只有 prompt 字段；executor 是**安全兜底**（返回空响应不阻塞）——真实流程由 `Agent.step` 的 HITL gating 拦截：不执行工具、置 WAITING_FOR_HUMAN_INPUT、由前端渲染 ActionEvent 中的问题，用户回答经 `POST /messages`(type=hitl_response, inquiry_id, response) 注入匹配的 `ObservationEvent(action_id)` 后恢复                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **deploy_tool**          | `deploy_tool`                               | impl 859 行。四个 action：take_screenshot（Puppeteer 脚本，明/暗双主题，并发截图用随机 userDataDir 防 SingletonLock 冲突）、upload_to_obs（遍历工作区 .html/.md/.png 逐个上传，URL 域名替换为 CDN 域名，截图映射 light.png/dark.png）、send_notification（MQTT 推送网关，携带 card_name/category_name/vin/session_id）、execute（串联三步，截图失败仅告警不中断）。从事件流提取上下文：`_get_vin_from_events`（UIEngineResponseEvent.result.vin，兜底 TEST_VIN）、`_get_plan_info`（plan_tool observation 的 card_title/category_name）。环境变量：DEPLOY_UPLOAD_API_URL/DEPLOY_MQTT_PUSH_API_URL/DEPLOY_GET_URL_API/SCREENSHOT_SCRIPT_PATH                                                                                                 |
+| **card_template_tool**   | `card_template_tool`                        | 模板源在 `doc/templates/`（20 个 HTML）。`_fill_template`：静态模板（whac_a_mole/tetris/breathing_trainer/learn_characters/health_recipes/bubble_shooter/minesweeper/sudoku/klotski/gomoku）直接拷贝；数据驱动模板注入 `window.loadData`（data 参数）、`window.keyWords`、`window.dataFormat`、替换 [TITLE]/[CARD_TITLE]/[INSTRUCTIONS] 占位符。`robust_json_loads` 四级容错（标准 json → json_repair 修复未转义引号/缺失逗号 → 从尾部闭合符截断重试 → ast.literal_eval 兼容 Python 字面量）；`normalize_data` 递归解析字符串化元素并展平嵌套列表。news/horoscope 有专属数据处理分支（如星座 date 强制为今天）                                                                                                                 |
+| **mcp_result_tool**      | `mcp_result_tool`                           | Action.data 为搜索结果数组；`coerce_data_to_list` validator 自动 json.loads 字符串化的 data（LLM 常见错误）；Observation 原样回传 data，供 DataUpdatedConversation 从事件流提取                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **active_memory**        | `memo_get` / `memo_add` / `memo_delete` | 封装 a2ui-demo 主动记忆 API（POST /memo/get、/memo/add、/memo/del）；mem_id 默认 1234671（用户 id）、vin 默认 test-a2tui；add 要求 datetime 为 YYYY-MM-DD HH:mm:ss 格式、content 禁写敏感信息；delete 的 content_ids 必须来自 memo_get 返回（禁止编造）。memo_add/delete 标记 destructiveHint=True，配合 a2ui_debug_agent 的 ToolNameSecurityAnalyzer 定为 HIGH 风险需确认                                                                                                                                                                                                                                                                                                                                                                      |
+| **chinese_holiday_tool** | `chinese_holiday_tool`                      | 中国法定节假日与农历查询（server 侧 `chinese_holiday.py` 同源实现，供快速通道复用），holiday_countdown 卡片的数据来源                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **time_tool**            | `time_tool`                                 | 获取当前系统日期时间；配合"公网 HTTP 服务器 Date 响应头校准"机制（`utils.get_network_time`，容器系统时间不可信时从公网取真实日期，并支持清除网络时间缓存）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **tom_consult**          | `tom_consult`                               | 基于 tom-swe 包的 ToM（Theory of Mind）咨询工具，独立 executor                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **delegate**             | `delegate`                                  | spawn/delegate 双命令多 Agent 委派（见 §5.5），含 registration.py（register_agent 工厂）与 visualizer.py（并行树可视化）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **browser_use**          | `browser_use`                               | browser-use 库封装，含独立 server.py、Windows 实现分支（impl_windows.py）与 logging_fix                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **preset**               | —                                            | default（get_default_tools/get_default_agent）、planning（规划 Agent：Glob/Grep/PlanningFileEditor 限写 PLAN.md）、gemini（gemini 系四工具）、gpt5（apply_patch 风格）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 ### 5.12 前端实现（frontend_simple）
 
@@ -539,15 +539,15 @@ OH_BASH_EVENTS_DIR/              # bash 事件文件
 
 项目自 **2026-01-09** 启动（初始提交 "Initial maas-agent-v2"），至 **2026-09-07** 共 217 次提交，当前处于持续迭代维护期。主要阶段：
 
-| 阶段 | 时间 | 主题 | 关键产出 |
-|------|------|------|---------|
-| **奠基期** | 2026-01 | OpenHands SDK v1.9.1 引入与架构认知 | 《项目认知总结》《AgentServer代码分析》《Agent实现细节》《Agent开发规范与流程》；四包 monorepo 搭建 |
-| **方案期** | 2026-01~02 | AndroidAssistantAgent 三任务方案设计 | 任务A（插件脚本）/任务B（GUI 控件协议）/任务C（H5 卡片）方案 V1、任务C PRD 与技术设计；A2UI 端云闭环协议评估；HITL-as-MCP 调研 |
-| **0305 迭代** | 2026-03 | 卡片 Agent 核心链路成型 | AndroidCardMakerAgent Prompt 改进方案；MCP 启动时机与 agent 初始化配置优化；plan_think/design_result 流式输出方案 v1→v2→v3（确立"文本流式走 LLM token delta、交互等待走 plan_tool"的架构）；ui_tool 流式输出与 HITL 交互统一改造 |
-| **通讯改造期** | 2026-01~03 | 前后端通讯框架演进 | HTTP+SSE 替换 WS 方案调研与落地（对齐 MCP 传输风格，保留 WS 双通道）；前后端接口文档；frontend_simple 后端接口对齐与重写（v20260118） |
-| **0402 迭代** | 2026-04 | 数据更新体系 | 《数据更新技术与Agent设计方案》：DataUpdatedAgent + DataUpdatedConversation + data_updated_router 全链路；news 卡片模板自动/手动刷新机制（防抖 10s、时间戳防缓存、API 地址动态推导） |
-| **主动记忆期** | 2026 中 | 主动记忆 a2ui-demo | memo_get/add/delete 工具封装技术方案与接口文档；a2ui_debug_agent 预设（ConfirmRisky + ToolNameSecurityAnalyzer） |
-| **生产化期** | 2026-07~09 | 稳定性与生产接入 | Nacos 服务注册/心跳/注销（含日志增强）；10 分钟熔断策略；公网时间校准（容器时间不可信）；VIN 码透传修复；并发截图 SingletonLock 修复；json_repair 容错；外链资源获取图片导致截图卡死修复；刷新排队问题修复；各类卡片模板与提示词持续调优（美食榜、每日一句/百科字数控制、星座日期强制今天、中文引号红线规则等） |
+| 阶段                 | 时间       | 主题                                 | 关键产出                                                                                                                                                                                                                                                                                                        |
+| -------------------- | ---------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **奠基期**     | 2026-01    | OpenHands SDK v1.9.1 引入与架构认知  | 《项目认知总结》《AgentServer代码分析》《Agent实现细节》《Agent开发规范与流程》；四包 monorepo 搭建                                                                                                                                                                                                             |
+| **方案期**     | 2026-01~02 | AndroidAssistantAgent 三任务方案设计 | 任务A（插件脚本）/任务B（GUI 控件协议）/任务C（H5 卡片）方案 V1、任务C PRD 与技术设计；A2UI 端云闭环协议评估；HITL-as-MCP 调研                                                                                                                                                                                  |
+| **0305 迭代**  | 2026-03    | 卡片 Agent 核心链路成型              | AndroidCardMakerAgent Prompt 改进方案；MCP 启动时机与 agent 初始化配置优化；plan_think/design_result 流式输出方案 v1→v2→v3（确立"文本流式走 LLM token delta、交互等待走 plan_tool"的架构）；ui_tool 流式输出与 HITL 交互统一改造                                                                              |
+| **通讯改造期** | 2026-01~03 | 前后端通讯框架演进                   | HTTP+SSE 替换 WS 方案调研与落地（对齐 MCP 传输风格，保留 WS 双通道）；前后端接口文档；frontend_simple 后端接口对齐与重写（v20260118）                                                                                                                                                                           |
+| **0402 迭代**  | 2026-04    | 数据更新体系                         | 《数据更新技术与Agent设计方案》：DataUpdatedAgent + DataUpdatedConversation + data_updated_router 全链路；news 卡片模板自动/手动刷新机制（防抖 10s、时间戳防缓存、API 地址动态推导）                                                                                                                            |
+| **主动记忆期** | 2026 中    | 主动记忆 a2ui-demo                   | memo_get/add/delete 工具封装技术方案与接口文档；a2ui_debug_agent 预设（ConfirmRisky + ToolNameSecurityAnalyzer）                                                                                                                                                                                                |
+| **生产化期**   | 2026-07~09 | 稳定性与生产接入                     | Nacos 服务注册/心跳/注销（含日志增强）；10 分钟熔断策略；公网时间校准（容器时间不可信）；VIN 码透传修复；并发截图 SingletonLock 修复；json_repair 容错；外链资源获取图片导致截图卡死修复；刷新排队问题修复；各类卡片模板与提示词持续调优（美食榜、每日一句/百科字数控制、星座日期强制今天、中文引号红线规则等） |
 
 ### 6.2 当前状态
 
