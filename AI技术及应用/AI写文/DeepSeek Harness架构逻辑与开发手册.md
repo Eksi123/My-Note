@@ -2,7 +2,7 @@
 
 > 本手册基于仓库当前源码与官方文档（`README.md`、`AGENTS.md`、`docs/architecture.md`、`docs/development.md`、`docs/cordis-primer.md`、`docs/testing.md`、`packages/README.md`、各核心包 README 等）整理而成，面向希望**理解、运行并二次开发** DeepSeek Harness 的工程师。
 >
-> 官方文档入口：<https://deepseek-harness.github.io/deepseek-harness/>；仓库根目录 `AGENTS.md` 是给 AI 编码代理与贡献者的权威约定，改代码前必读。
+> 官方文档入口：[https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)；仓库根目录 `AGENTS.md` 是给 AI 编码代理与贡献者的权威约定，改代码前必读。
 
 ---
 
@@ -49,13 +49,13 @@
 
 ### 2.1 运行环境要求
 
-| 项目 | 要求 |
-|---|---|
-| Node.js | `^22.19.0 \|\| >=24.0.0`（CI 覆盖 22.19 / 24 / 26） |
-| 包管理器 | pnpm（仓库通过 Corepack 钉住 `pnpm@11.7.0`，执行 `corepack enable`） |
-| Git | ≥ 2.26（安装时会配置 worktree 级 Lefthook 钩子与合并驱动） |
+| 项目             | 要求                                                                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Node.js          | `^22.19.0 \|\| >=24.0.0`（CI 覆盖 22.19 / 24 / 26）                                                                          |
+| 包管理器         | pnpm（仓库通过 Corepack 钉住 `pnpm@11.7.0`，执行 `corepack enable`）                                                     |
+| Git              | ≥ 2.26（安装时会配置 worktree 级 Lefthook 钩子与合并驱动）                                                                  |
 | DeepSeek API Key | 可选；真实模型调用、e2e 测试、demo 需要（`DEEPSEEK_API_KEY`，可选 `DEEPSEEK_BASE_URL`；也可放仓库根 `.env`，切勿提交） |
-| 操作系统 | macOS / Linux / Windows 均支持；Windows 可原生开发，也可用 WSL 2（注意：代码检出、依赖、工具链应放在同一文件系统内） |
+| 操作系统         | macOS / Linux / Windows 均支持；Windows 可原生开发，也可用 WSL 2（注意：代码检出、依赖、工具链应放在同一文件系统内）         |
 
 ### 2.2 首次搭建（从源码运行）
 
@@ -166,7 +166,7 @@ flowchart BT
     subgraph L1["① 底座层（vendor / util / native / 运行时）"]
         cordis["@deepseek-ai/cordis<br/>插件框架：Context · Service · 类型化事件<br/>fiber 生命周期 · ctx.effect 可逆注册"]
         vendorlibs["cosmokit · schemastery<br/>loader / include / group / hmr"]
-        util["packages/util<br/>Branded&lt;B&gt; 品牌 id · 路径 · 超时 · 无损 JSON"]
+        util["packages/util<br/>Branded<B> 品牌 id · 路径 · 超时 · 无损 JSON"]
         nativerun["native/ node-addon-system<br/>+ Node.js ≥22.19 / Electron"]
     end
 
@@ -202,7 +202,7 @@ flowchart BT
         patches["profile/home cordis.patch.yml · --patch overlay<br/>（按 id 整行替换或 insert）"]
     end
 
-    subgraph L7["⑦ 应用外壳层（唯一启动器：dsh --profile &lt;name&gt;）"]
+    subgraph L7["⑦ 应用外壳层（唯一启动器：dsh --profile <name>）"]
         cli["apps/cli · dsh<br/>headless 一次性运行"]
         webapp["host：webserver + Typert API 网关<br/>client：connection/store + 50+ ui-* 插件 + apps/web"]
         sdkapp["sdk：JSON-RPC stdio<br/>TypeScript SDK · Python SDK(python/)"]
@@ -229,15 +229,15 @@ flowchart BT
 
 各层职责与依赖纪律速览：
 
-| 层 | 内容 | 关键纪律 |
-|---|---|---|
-| ① 底座 | vendored Cordis 框架 + 基础库 + `util` 零依赖工具 + 原生扩展 | 框架层被仓库完全拥有（钉住源码副本，`vendor/README.md` 记录全部本地修改）；`scope`、`util` 位于模块图最底层防环 |
-| ② 核心脊柱 | `core/` 六包 + `llm` 抽象 | 一切组合都启动；`agent-loop` 是 `Agent` 接口的默认实现且**可整体替换**；扩展插件只依赖 `dsh-agent` 接口 |
-| ③ 能力接缝 | 各 seam 的 Service Definition 与 Provider | **扩展插件依赖服务定义，永不依赖具体提供者**；一次 provider 替换（local→ssh/沙箱）迁移整个执行世界 |
-| ④ 工具与功能 | `dsh-tool-*` + 各功能域插件 | 新行为只挂文档化扩展点（`ctx.tools` 注册、`agent/*`/`tools/*` 事件）；改 `agent-loop` 本体是最后手段 |
-| ⑤ 数据面 | 持久化、投影、查询、遥测 | 已提交代际永不改写；迁移链一步一包；写者版本常量唯一 |
-| ⑥ 装配 | bundle + boot + patch 层叠 | profile 是唯一组合单位；任何一行配置都可被上层 patch 替换 |
-| ⑦ 应用外壳 | cli / web(host+client) / sdk / acp / desktop | `dsh` CLI 是唯一受支持的 Node 应用启动器（门禁强制）；SDK/ACP 是 profile 而非独立 bin |
+| 层            | 内容                                                           | 关键纪律                                                                                                              |
+| ------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| ① 底座       | vendored Cordis 框架 + 基础库 + `util` 零依赖工具 + 原生扩展 | 框架层被仓库完全拥有（钉住源码副本，`vendor/README.md` 记录全部本地修改）；`scope`、`util` 位于模块图最底层防环 |
+| ② 核心脊柱   | `core/` 六包 + `llm` 抽象                                  | 一切组合都启动；`agent-loop` 是 `Agent` 接口的默认实现且**可整体替换**；扩展插件只依赖 `dsh-agent` 接口   |
+| ③ 能力接缝   | 各 seam 的 Service Definition 与 Provider                      | **扩展插件依赖服务定义，永不依赖具体提供者**；一次 provider 替换（local→ssh/沙箱）迁移整个执行世界             |
+| ④ 工具与功能 | `dsh-tool-*` + 各功能域插件                                  | 新行为只挂文档化扩展点（`ctx.tools` 注册、`agent/*`/`tools/*` 事件）；改 `agent-loop` 本体是最后手段          |
+| ⑤ 数据面     | 持久化、投影、查询、遥测                                       | 已提交代际永不改写；迁移链一步一包；写者版本常量唯一                                                                  |
+| ⑥ 装配       | bundle + boot + patch 层叠                                     | profile 是唯一组合单位；任何一行配置都可被上层 patch 替换                                                             |
+| ⑦ 应用外壳   | cli / web(host+client) / sdk / acp / desktop                   | `dsh` CLI 是唯一受支持的 Node 应用启动器（门禁强制）；SDK/ACP 是 profile 而非独立 bin                               |
 
 > 精确到包的 peer 依赖图是**生成物**：`docs/module-graph.md`（`pnpm run gen-module-graph`，CI 保鲜）；服务→提供者→消费者的能力图见 `docs/capability-seams.md`。上图是按层归纳的逻辑视图。
 
@@ -250,13 +250,13 @@ flowchart BT
 3. **`inject` 声明服务依赖**——加载顺序由服务需求表达，而非手工启动排序。
 4. **类型化事件通信**——通过 TypeScript 声明合并（declaration merging）扩展事件表；按语义选择五种派发模式：
 
-| 模式 | 是否 await | 派发顺序 | 有返回值 | 典型用途 |
-|---|---|---|---|---|
-| `emit` | 否 | 注册序观察 | 无 | 通知 |
-| `waterfall` | 否 | 注册序环绕中间件 | 有 | 拦截/改写/否决（**监听器必须调用 `next()` 才会向下委托**；不调用即短路） |
-| `parallel` | 是 | 并行 | 无 | 扇出（如 `session/flush`） |
-| `serial` | 是 | 注册序 | 有 | 有序初始化（如 `agent/created`） |
-| `bail` | 否 | 注册序直到有人给出 bail 值 | 有 | 首个决策生效 |
+| 模式          | 是否 await | 派发顺序                   | 有返回值 | 典型用途                                                                         |
+| ------------- | ---------- | -------------------------- | -------- | -------------------------------------------------------------------------------- |
+| `emit`      | 否         | 注册序观察                 | 无       | 通知                                                                             |
+| `waterfall` | 否         | 注册序环绕中间件           | 有       | 拦截/改写/否决（**监听器必须调用 `next()` 才会向下委托**；不调用即短路） |
+| `parallel`  | 是         | 并行                       | 无       | 扇出（如 `session/flush`）                                                     |
+| `serial`    | 是         | 注册序                     | 有       | 有序初始化（如 `agent/created`）                                               |
+| `bail`      | 否         | 注册序直到有人给出 bail 值 | 有       | 首个决策生效                                                                     |
 
 5. **注册即可逆副作用**——提示词分节、工具 schema、适配器、监听器都通过 `ctx.effect()` / `ctx.on()` 安装，热重载与卸载时确定性回滚。每个注册表贡献必须证明"可处置"（HMR 安全测试）。
 
@@ -302,36 +302,36 @@ dsh plugin --profile <name> add <pkg>   # 通过 pnpm 管理 profile 的树外�
 
 仓库中主要接缝一览（`ctx.<key>`）：
 
-| Seam | 键 | 典型提供者 | 典型消费者 |
-|---|---|---|---|
-| LLM 适配注册表 | `ctx.llm` | `llm-deepseek`、`llm-pi-ai`、`llm-replay` | agent-loop、compaction |
-| 工具注册表与执行管道 | `ctx.tools` | 全部 `dsh-tool-*` | agent-loop |
-| 会话日志存储 | `ctx.sessions` | core/session | 一切 |
-| 会话持久化 | `ctx.sessionPersistence` | `session-persistence-jsonl` | agent-loop |
-| Bash 执行 | `ctx.shell` | `bash-local`、`bash-sandbox`、`pwsh-local` | tool-bash |
-| 子进程 | `ctx.subprocess` | `subprocess-local`、`subprocess-ssh` | shell、terminal、lsp |
-| 文件系统 | `ctx.fs` | `fs-local`、`fs-sandbox`、`fs-ssh` | tool-fs |
-| 持久终端 | `ctx.terminals` | `terminal-bash` | tool-terminal |
-| 沙箱 | `ctx.sandbox` | `sandbox-local`（bwrap/Landlock/Seatbelt/Win ACL） | bash-sandbox |
-| Web 访问 | `ctx.web`(runtime) | 搜索/抓取提供者 | tool-web |
-| 子代理 | `ctx.subagents` | in-process/fork/dsh-sdk/claude-code/codex/acp | tool-subagent |
-| 压缩 | `ctx.compaction` | `compaction-basic` | pre-step 压力检测 |
-| PTC 执行 | `ctx.ptcRuntime` | `ptc-runtime-node`（沙箱 Node）、python 实验版 | run_code |
-| 审批 | `ctx.approval` | `user-approval` + 权限预设 | 工具管道 ask 分支 |
-| 设置/凭据/存储/遥测 | `ctx.settings`、`ctx.credentials`、`ctx.storage`、`ctx.sessionTelemetry` | 各自 file/env/json/sqlite/otel 提供者 | 全域 |
+| Seam                 | 键                                                                               | 典型提供者                                           | 典型消费者             |
+| -------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------- |
+| LLM 适配注册表       | `ctx.llm`                                                                      | `llm-deepseek`、`llm-pi-ai`、`llm-replay`      | agent-loop、compaction |
+| 工具注册表与执行管道 | `ctx.tools`                                                                    | 全部 `dsh-tool-*`                                  | agent-loop             |
+| 会话日志存储         | `ctx.sessions`                                                                 | core/session                                         | 一切                   |
+| 会话持久化           | `ctx.sessionPersistence`                                                       | `session-persistence-jsonl`                        | agent-loop             |
+| Bash 执行            | `ctx.shell`                                                                    | `bash-local`、`bash-sandbox`、`pwsh-local`     | tool-bash              |
+| 子进程               | `ctx.subprocess`                                                               | `subprocess-local`、`subprocess-ssh`             | shell、terminal、lsp   |
+| 文件系统             | `ctx.fs`                                                                       | `fs-local`、`fs-sandbox`、`fs-ssh`             | tool-fs                |
+| 持久终端             | `ctx.terminals`                                                                | `terminal-bash`                                    | tool-terminal          |
+| 沙箱                 | `ctx.sandbox`                                                                  | `sandbox-local`（bwrap/Landlock/Seatbelt/Win ACL） | bash-sandbox           |
+| Web 访问             | `ctx.web`(runtime)                                                             | 搜索/抓取提供者                                      | tool-web               |
+| 子代理               | `ctx.subagents`                                                                | in-process/fork/dsh-sdk/claude-code/codex/acp        | tool-subagent          |
+| 压缩                 | `ctx.compaction`                                                               | `compaction-basic`                                 | pre-step 压力检测      |
+| PTC 执行             | `ctx.ptcRuntime`                                                               | `ptc-runtime-node`（沙箱 Node）、python 实验版     | run_code               |
+| 审批                 | `ctx.approval`                                                                 | `user-approval` + 权限预设                         | 工具管道 ask 分支      |
+| 设置/凭据/存储/遥测  | `ctx.settings`、`ctx.credentials`、`ctx.storage`、`ctx.sessionTelemetry` | 各自 file/env/json/sqlite/otel 提供者                | 全域                   |
 
 完整的生成版能力图见 `docs/capability-seams.md`，模块依赖图见 `docs/module-graph.md`（均由脚本生成、CI 保鲜）。
 
 ### 4.6 核心脊柱包（`packages/core`）
 
-| 包 | 拥有 | `ctx` 键 |
-|---|---|---|
-| `core/session` | 追加式 `SessionEvent` 日志与内存存储——**单一事实来源** | `ctx.sessions` |
-| `core/system-prompt` | 提示词分节与工具 schema 组装 | `ctx.systemPrompt` |
-| `core/tools` | 作用域工具注册表与受守护的执行管道 | `ctx.tools` |
-| `core/agent` | `Agent` 公共接口、活注册表、发起者作用域、`agent/*` 事件词汇 | `ctx.agents` |
-| `core/agent-loop` | `Agent` 接口的默认具体驱动（React 循环） | `ctx.agentLoop` |
-| `core/scope` | 每代理作用域注册原语（无服务键的纯库，位于模块图底层防环） | — |
+| 包                     | 拥有                                                             | `ctx` 键           |
+| ---------------------- | ---------------------------------------------------------------- | -------------------- |
+| `core/session`       | 追加式 `SessionEvent` 日志与内存存储——**单一事实来源** | `ctx.sessions`     |
+| `core/system-prompt` | 提示词分节与工具 schema 组装                                     | `ctx.systemPrompt` |
+| `core/tools`         | 作用域工具注册表与受守护的执行管道                               | `ctx.tools`        |
+| `core/agent`         | `Agent` 公共接口、活注册表、发起者作用域、`agent/*` 事件词汇 | `ctx.agents`       |
+| `core/agent-loop`    | `Agent` 接口的默认具体驱动（React 循环）                       | `ctx.agentLoop`    |
+| `core/scope`         | 每代理作用域注册原语（无服务键的纯库，位于模块图底层防环）       | —                   |
 
 依赖纪律：**扩展插件依赖 `dsh-agent`（接口），永远不依赖 `dsh-agent-loop`（实现）**，从而 loop 保持可替换。`agent-loop` 把自己注册为 `ctx.agents` 上的 `AgentFactory`，消费者只用 `ctx.agents.create()/resume()`。
 
@@ -481,14 +481,14 @@ assistant 消息含 tool-call
 
 `packages/core/agent-loop/src/`：
 
-| 文件 | 职责 |
-|---|---|
-| `index.ts` | 插件入口：`AgentLoop` 服务、Config schema、声明式 agent 启动、factory 注册 |
-| `agent.ts` | 具体驱动 `ReactLoopAgent`：inbox、turn/step 状态机、取消 |
-| `inbox.ts` | 包内 `ReactLoopInbox`：持久投影、结构化命令、loop 专用认领态 |
-| `tool-calls.ts` | 工具调度：独占屏障 + 有界并行池 |
-| `runtime-context.ts` | 每 step 的运行时上下文快照 |
-| `invariant.ts` | 不变量伴生：从会话日志重建请求 |
+| 文件                   | 职责                                                                         |
+| ---------------------- | ---------------------------------------------------------------------------- |
+| `index.ts`           | 插件入口：`AgentLoop` 服务、Config schema、声明式 agent 启动、factory 注册 |
+| `agent.ts`           | 具体驱动 `ReactLoopAgent`：inbox、turn/step 状态机、取消                   |
+| `inbox.ts`           | 包内 `ReactLoopInbox`：持久投影、结构化命令、loop 专用认领态               |
+| `tool-calls.ts`      | 工具调度：独占屏障 + 有界并行池                                              |
+| `runtime-context.ts` | 每 step 的运行时上下文快照                                                   |
+| `invariant.ts`       | 不变量伴生：从会话日志重建请求                                               |
 
 **创建与拆除是一个回滚覆盖的事务**：构造私有 session/agent/scoped context → await 可选 `setup` → 双注册表进入 → 公告 `session/created` → await 串行 `agent/created` → 释放排队输入。任何一步失败或属主处置都回滚已备资源。拆除顺序：停止并排空驱动 → 解开作用域 → 关闭会话写路径 → detach agent → detach session；每个 detach 绑定精确进入的对象，陈旧 disposer 无法移除后来的同 id 替换者。
 
@@ -553,16 +553,16 @@ assistant 消息含 tool-call
 
 `docs/testing.md` 定义分层（全部命令见根 `AGENTS.md` / `package.json`）：
 
-| 层 | 命令 | 说明 |
-|---|---|---|
-| 单元 | `pnpm run test` | Vitest；测试与代码同域（包级 `tests/`，不是 `src/__tests__/`）；每个注册表必须有 HMR 安全测试（处置 fiber → 断言清除） |
-| 覆盖率门禁 | `pnpm run test:coverage` | **CI 的门禁是它而非 test**：`packages/*/*/src` 逐文件 100%；未覆盖行通常意味着该删的死代码 |
-| 真实 API e2e | `pnpm run test:e2e` | 对真实模型跑；无 `DEEPSEEK_API_KEY` 自动跳过。"我们是 DeepSeek——不要省真实 API 测试" |
-| 期望输出 | `pnpm run test:expected` | 无密钥的组装级 CLI/进程期望（`*.expected.e2e.ts`） |
-| 快照 | `pnpm run test:snapshot` | 录制会话经发行 profile 回放；`record` 重录（需 key）、`refresh` 刷新 |
-| Web 浏览器快照 | `pnpm run test:web` | Chromium 比对 `snapshots/web/` 与 UI 期望输出；CI 强制只读回放 |
-| 性能基准 | `pnpm run test:bench` | `benchmarks/` 用户路径门禁（时间/堆/伸缩预算），计时跑在纯 Node |
-| 静态/文档/卫生 | `doc-sync`、`hygiene`、`constraints`、`duplication`、`lint`、`typecheck` | 详见第 9 节 |
+| 层             | 命令                                                                                 | 说明                                                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| 单元           | `pnpm run test`                                                                    | Vitest；测试与代码同域（包级 `tests/`，不是 `src/__tests__/`）；每个注册表必须有 HMR 安全测试（处置 fiber → 断言清除） |
+| 覆盖率门禁     | `pnpm run test:coverage`                                                           | **CI 的门禁是它而非 test**：`packages/*/*/src` 逐文件 100%；未覆盖行通常意味着该删的死代码                          |
+| 真实 API e2e   | `pnpm run test:e2e`                                                                | 对真实模型跑；无 `DEEPSEEK_API_KEY` 自动跳过。"我们是 DeepSeek——不要省真实 API 测试"                                    |
+| 期望输出       | `pnpm run test:expected`                                                           | 无密钥的组装级 CLI/进程期望（`*.expected.e2e.ts`）                                                                        |
+| 快照           | `pnpm run test:snapshot`                                                           | 录制会话经发行 profile 回放；`record` 重录（需 key）、`refresh` 刷新                                                    |
+| Web 浏览器快照 | `pnpm run test:web`                                                                | Chromium 比对 `snapshots/web/` 与 UI 期望输出；CI 强制只读回放                                                            |
+| 性能基准       | `pnpm run test:bench`                                                              | `benchmarks/` 用户路径门禁（时间/堆/伸缩预算），计时跑在纯 Node                                                           |
+| 静态/文档/卫生 | `doc-sync`、`hygiene`、`constraints`、`duplication`、`lint`、`typecheck` | 详见第 9 节                                                                                                                 |
 
 关键纪律：
 
@@ -582,18 +582,18 @@ assistant 消息含 tool-call
 
 dsh 不是一个"聊天机器人框架"，而是一个**已经能读写文件、执行命令、上网检索、委派子任务、被人工审批约束、且全程可回放的智能体运行时**。这意味着大量产品的"最后一公里"（工具执行、安全围栏、会话持久化、前端）它已经替你做完，你要补的往往只是**领域知识 + 领域工具 + 你自己的产品外壳**。典型产品机会：
 
-| 产品方向 | 产品描述 | 主要复用的 dsh 能力 | 建议技术路线 |
-|---|---|---|---|
-| **企业内部编码/运维 Agent 平台** | 给团队一个带审批、可审计的"AI 同事"：修 bug、跑测试、写周报、处理告警工单 | Web UI 多会话、沙箱执行、审批与权限预设、会话持久化与检索、OTel 遥测 | 路线一（profile 定制）→ 路线二（接入内部系统的工具插件） |
-| **垂直领域智能体**（法律、金融、数据分析、客服运营） | 领域工具 + 领域提示词 + 合规围栏的专业助手 | 系统提示分节、`ctx.tools` 领域工具、`tools/pre-execute` 合规门、技能（skill）加载、preset 按会话换人格 | 路线二（工具/钩子/技能插件） |
-| **CI/CD 与事件驱动自动化** | GitHub Issue/Webhook 进来，自动开一个会话修代码、发 PR、回报结果 | webhook 入站 + Workspace Session、headless 一次性运行、hooks 桥（复用 Claude Code/Codex 钩子配置）、goal/ralph 长任务 | 路线一 + 路线二（webhook 规则、自定义工具） |
-| **自有品牌的桌面 AI 助手** | 白牌 Electron 应用：本地文件助手、个人知识库操作器 | desktop 应用形态（无网络端口、帧管道 IPC）、沙箱、目录选择器 UI | 路线四（参照 `apps/desktop` 做自有壳） |
-| **把 Agent 能力嵌入你的 SaaS/App** | 你的产品后端里"长出"一个会干活的 agent，而不是只做对话 | TS/Python SDK（JSON-RPC stdio）、`sdk-minimal` 最小受控树、session-query 检索 | 路线四（SDK 嵌入）→ 需要时路线二 |
-| **IDE / 编辑器 / 自有前端集成** | 在自己的编辑器、Web 控制台、微信小程序后台里驱动 agent | ACP 自动化协议、SDK、`session/event` 流 + Remote 网关（自建 UI 只消费事件流） | 路线二（协议桥/`ConversationNodeDefinition`）或 SDK 直连 |
-| **多模型/私有化推理产品** | 接自有推理集群、国产模型、OpenAI 兼容端点，做信创/私有化交付 | `ctx.llm` 适配器接缝、凭据 seam（`CredentialRef` 引用而非明文）、设置卡片体系 | 路线二（LLM 适配器插件） |
-| **Agent 生态工具**（面向 dsh 用户的插件） | 发布到社区的 `dsh-plugin`：新工具、新 MCP 桥、新 UI 卡片、新提供商 | 全部扩展点；`dsh plugin add` 即装即用；Web UI 实时热重载便于开发 | 路线二 → 路线三（若要进上游/自维护 fork） |
-| **长任务/无人值守产品**（自动巡检、批量重构、Ralph 式冲刺） | 目标驱动、可续跑、有回合上限的自动化工作流 | goal 域、workflow + ralph 工具、jobs 后台任务、schedule 定时跟进、guard 循环卫生 | 路线一 + 路线二（工作流策略插件） |
-| **教学/研究平台** | 可替换 loop、可回放会话、可注入观察点的 agent 实验环境 | `llm-replay` 无密钥回放、快照体系、scope/preset 多智能体、experimental Agent Teams | 路线四（替换脊柱做实验变体） |
+| 产品方向                                                          | 产品描述                                                                  | 主要复用的 dsh 能力                                                                                                   | 建议技术路线                                               |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| **企业内部编码/运维 Agent 平台**                            | 给团队一个带审批、可审计的"AI 同事"：修 bug、跑测试、写周报、处理告警工单 | Web UI 多会话、沙箱执行、审批与权限预设、会话持久化与检索、OTel 遥测                                                  | 路线一（profile 定制）→ 路线二（接入内部系统的工具插件）  |
+| **垂直领域智能体**（法律、金融、数据分析、客服运营）        | 领域工具 + 领域提示词 + 合规围栏的专业助手                                | 系统提示分节、`ctx.tools` 领域工具、`tools/pre-execute` 合规门、技能（skill）加载、preset 按会话换人格            | 路线二（工具/钩子/技能插件）                               |
+| **CI/CD 与事件驱动自动化**                                  | GitHub Issue/Webhook 进来，自动开一个会话修代码、发 PR、回报结果          | webhook 入站 + Workspace Session、headless 一次性运行、hooks 桥（复用 Claude Code/Codex 钩子配置）、goal/ralph 长任务 | 路线一 + 路线二（webhook 规则、自定义工具）                |
+| **自有品牌的桌面 AI 助手**                                  | 白牌 Electron 应用：本地文件助手、个人知识库操作器                        | desktop 应用形态（无网络端口、帧管道 IPC）、沙箱、目录选择器 UI                                                       | 路线四（参照 `apps/desktop` 做自有壳）                   |
+| **把 Agent 能力嵌入你的 SaaS/App**                          | 你的产品后端里"长出"一个会干活的 agent，而不是只做对话                    | TS/Python SDK（JSON-RPC stdio）、`sdk-minimal` 最小受控树、session-query 检索                                       | 路线四（SDK 嵌入）→ 需要时路线二                          |
+| **IDE / 编辑器 / 自有前端集成**                             | 在自己的编辑器、Web 控制台、微信小程序后台里驱动 agent                    | ACP 自动化协议、SDK、`session/event` 流 + Remote 网关（自建 UI 只消费事件流）                                       | 路线二（协议桥/`ConversationNodeDefinition`）或 SDK 直连 |
+| **多模型/私有化推理产品**                                   | 接自有推理集群、国产模型、OpenAI 兼容端点，做信创/私有化交付              | `ctx.llm` 适配器接缝、凭据 seam（`CredentialRef` 引用而非明文）、设置卡片体系                                     | 路线二（LLM 适配器插件）                                   |
+| **Agent 生态工具**（面向 dsh 用户的插件）                   | 发布到社区的 `dsh-plugin`：新工具、新 MCP 桥、新 UI 卡片、新提供商      | 全部扩展点；`dsh plugin add` 即装即用；Web UI 实时热重载便于开发                                                    | 路线二 → 路线三（若要进上游/自维护 fork）                 |
+| **长任务/无人值守产品**（自动巡检、批量重构、Ralph 式冲刺） | 目标驱动、可续跑、有回合上限的自动化工作流                                | goal 域、workflow + ralph 工具、jobs 后台任务、schedule 定时跟进、guard 循环卫生                                      | 路线一 + 路线二（工作流策略插件）                          |
+| **教学/研究平台**                                           | 可替换 loop、可回放会话、可注入观察点的 agent 实验环境                    | `llm-replay` 无密钥回放、快照体系、scope/preset 多智能体、experimental Agent Teams                                  | 路线四（替换脊柱做实验变体）                               |
 
 **判断你要不要动代码的快速口径**：
 
@@ -605,13 +605,13 @@ dsh 不是一个"聊天机器人框架"，而是一个**已经能读写文件、
 
 dsh 自带五种官方产品形态（都是 profile，不是不同的代码库），二次开发时**先选对交付形态**，再决定改造深度：
 
-| 形态 | 启动方式 | 适合的产品 | 改造入手点 |
-|---|---|---|---|
-| **Web UI** | `dsh web` | 内部平台、多用户浏览器产品、演示环境 | `packages/client` 的 `ui-*` 插件树 + Slots；主题/品牌插件（参考 `ui-brand-official`）；locale 字典做多语言 |
-| **Headless CLI** | `dsh --profile headless "任务"` | CI/CD 步骤、批处理、脚本化自动化、后端调用 | 通常零改造；用 `--patch` 注入你的工具与策略即可 |
-| **TS/Python SDK** | `dsh --profile sdk`（由 SDK 拉起） | 把 agent 嵌入你的 SaaS、App、桌面软件 | `sdk-minimal` 裁剪出受控最小树；SDK 侧用 turns API |
-| **ACP 服务器** | `dsh --profile acp` | 对接支持 Agent Client Protocol 的编辑器/自动化客户端 | 一般零改造，直接作为被集成方 |
-| **Electron 桌面** | `apps/desktop` | 白牌桌面助手、离线/本地优先产品 | 参照 desktop 打包链做自有壳；无端口设计天然适合本地分发 |
+| 形态                    | 启动方式                             | 适合的产品                                           | 改造入手点                                                                                                       |
+| ----------------------- | ------------------------------------ | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Web UI**        | `dsh web`                          | 内部平台、多用户浏览器产品、演示环境                 | `packages/client` 的 `ui-*` 插件树 + Slots；主题/品牌插件（参考 `ui-brand-official`）；locale 字典做多语言 |
+| **Headless CLI**  | `dsh --profile headless "任务"`    | CI/CD 步骤、批处理、脚本化自动化、后端调用           | 通常零改造；用 `--patch` 注入你的工具与策略即可                                                                |
+| **TS/Python SDK** | `dsh --profile sdk`（由 SDK 拉起） | 把 agent 嵌入你的 SaaS、App、桌面软件                | `sdk-minimal` 裁剪出受控最小树；SDK 侧用 turns API                                                             |
+| **ACP 服务器**    | `dsh --profile acp`                | 对接支持 Agent Client Protocol 的编辑器/自动化客户端 | 一般零改造，直接作为被集成方                                                                                     |
+| **Electron 桌面** | `apps/desktop`                     | 白牌桌面助手、离线/本地优先产品                      | 参照 desktop 打包链做自有壳；无端口设计天然适合本地分发                                                          |
 
 产品化时的组合思路：**同一个领域插件包，可以同时插进多个形态**（插件挂在服务键与事件上，与前端形态无关）。例如一套"金融合规工具 + 审批策略"插件，Web 版给分析师用、headless 版进夜间批处理、SDK 版嵌进公司 App——这正是能力接缝架构的商业价值。
 
@@ -791,16 +791,16 @@ pnpm run check:all        # 本地全量门禁（自愿，不是默认要求）
 
 ## 10. 常见问题与排查建议
 
-| 症状 | 排查方向 |
-|---|---|
-| profile 加载失败："double-register ctx.fs" | 在沙箱化 fs 提供者之上又插入了 `dsh-fs-local`；保持单一文件写入路径 |
-| Windows 上没有 bash 工具 | 基座按平台门控：win32 挂 PowerShell 双行（`pwsh-sandbox`/`tool-pwsh`），bash 行被 `disabled: !!js process.platform === 'win32'`；切换须成对启停 |
-| 插件加载了但服务缺失 | 检查是否混用了默认导出与具名导出（Loader 会丢弃函数插件命名空间）；可选服务用 `ctx.get(name)` |
-| 测试单独跑通过、并发跑失败 | spec 缺陷而非 runner 不稳定：端口/路径/子进程须在 teardown 自持（见 `dsh-ci-test-reliability` 技能） |
-| `typecheck`/`lint` 报 Remote 声明缺失 | 公开的 typecheck/lint 会先生成 Host-for-Client Typert 契约；确认跑的是公开命令而非内部 `*:contracts-ready` |
-| 模型看不到你注入的内容 | 确认注入走了 session 事件（模型可见 ⟺ 已记录）；`agent.inject()` 不唤醒空闲 agent，等下一条唤醒消息 |
-| 沙箱阻止 gh/pnpm/构建 | 仅在有沙箱证据时，用最小宿主升级重试原命令；绝不绕过测试失败或产品沙箱 |
-| 想看运行时到底装了什么 | `dsh --profile <name> --dump-config`；配置字段全集见生成的 `docs/config-catalog.md` |
+| 症状                                       | 排查方向                                                                                                                                              |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| profile 加载失败："double-register ctx.fs" | 在沙箱化 fs 提供者之上又插入了 `dsh-fs-local`；保持单一文件写入路径                                                                                 |
+| Windows 上没有 bash 工具                   | 基座按平台门控：win32 挂 PowerShell 双行（`pwsh-sandbox`/`tool-pwsh`），bash 行被 `disabled: !!js process.platform === 'win32'`；切换须成对启停 |
+| 插件加载了但服务缺失                       | 检查是否混用了默认导出与具名导出（Loader 会丢弃函数插件命名空间）；可选服务用 `ctx.get(name)`                                                       |
+| 测试单独跑通过、并发跑失败                 | spec 缺陷而非 runner 不稳定：端口/路径/子进程须在 teardown 自持（见 `dsh-ci-test-reliability` 技能）                                                |
+| `typecheck`/`lint` 报 Remote 声明缺失  | 公开的 typecheck/lint 会先生成 Host-for-Client Typert 契约；确认跑的是公开命令而非内部 `*:contracts-ready`                                          |
+| 模型看不到你注入的内容                     | 确认注入走了 session 事件（模型可见 ⟺ 已记录）；`agent.inject()` 不唤醒空闲 agent，等下一条唤醒消息                                                |
+| 沙箱阻止 gh/pnpm/构建                      | 仅在有沙箱证据时，用最小宿主升级重试原命令；绝不绕过测试失败或产品沙箱                                                                                |
+| 想看运行时到底装了什么                     | `dsh --profile <name> --dump-config`；配置字段全集见生成的 `docs/config-catalog.md`                                                               |
 
 ### 进一步阅读路线
 
