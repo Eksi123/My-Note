@@ -49,14 +49,14 @@ Pi 的设计遵循一套**激进极简主义**原则：
 
 ### 🔑 核心原则
 
-| 原则 | 说明 |
-|:----:|------|
+|         原则         | 说明                                                                              |
+| :-------------------: | --------------------------------------------------------------------------------- |
 | 🪶 **极简核心** | 只提供 `read`、`write`、`edit`、`bash` 四个基础工具，其他一切通过扩展实现 |
-| 🔌 **插件化** | 扩展（Extensions）、技能（Skills）、提示模板（Prompts）、主题（Themes）全部可插拔 |
-| 📦 **包共享** | 通过 Pi Packages 在 npm/git 上分享扩展组合 |
-| 🌳 **会话分支** | 类 Git 的树状会话结构，支持任意点分支与回溯 |
-| 🔒 **安全隔离** | 项目信任机制，区分全局/项目级资源加载 |
-| ⚡ **多模式** | 交互 TUI / 打印 / RPC / SDK 四种运行模式 |
+|  🔌 **插件化**  | 扩展（Extensions）、技能（Skills）、提示模板（Prompts）、主题（Themes）全部可插拔 |
+|  📦 **包共享**  | 通过 Pi Packages 在 npm/git 上分享扩展组合                                        |
+| 🌳 **会话分支** | 类 Git 的树状会话结构，支持任意点分支与回溯                                       |
+| 🔒 **安全隔离** | 项目信任机制，区分全局/项目级资源加载                                             |
+|  ⚡ **多模式**  | 交互 TUI / 打印 / RPC / SDK 四种运行模式                                          |
 
 ---
 
@@ -1184,6 +1184,7 @@ packages/coding-agent/src/
 > ✍️ 本文档通过分析 Pi 的源码、文档和 README 整理而成
 >
 > 🔗 更多信息请参考：
+>
 > - 📖 [Pi 完整文档](https://github.com/earendil-works/pi-mono/tree/main/packages/coding-agent/docs)
 > - 💬 [Pi Discord 社区](https://discord.com/invite/3cU7Bz4UPx)
 > - 🐦 [作者 Twitter](https://x.com/badlogicgames)
