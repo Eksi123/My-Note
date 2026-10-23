@@ -8,7 +8,7 @@
 
 1. [OpenHands SDK 整体介绍](#一openhands-sdk-整体介绍)
 2. [完整项目大纲](#二完整项目大纲)
-3. [各模块功能细节](#三各模块功能细节)
+3. [核心模块通俗详解（精简版）](#三核心模块通俗详解精简版)
 4. [Agent 运行逻辑深度剖析](#四agent-运行逻辑深度剖析)
 5. [实战：设计一个 AI 旅游攻略规划 Agent（TripSmith）](#五实战设计一个-ai-旅游攻略规划-agenttripsmith)
 6. [总结与学习路线](#六总结与学习路线)
@@ -261,211 +261,343 @@ openhands-agent-server/openhands/agent_server/
 
 ---
 
-## 三、各模块功能细节
+## 三、核心模块通俗详解（精简版）
 
-### 3.1 LLM 层：一个类管住所有模型
+> 本章用大白话讲清各模块"是什么、怎么实现、怎么用"，细节速查表附在各节末尾。
 
-`LLM`（`llm/llm.py`）是整个框架唯一的模型出口，核心能力：
+### 3.1 核心三角：Agent、Conversation、Event
 
-**双传输 API**。同时支持 Chat Completions（`completion()`）和 OpenAI Responses API（`responses()`），每条路径都有同步/异步两个版本（`acompletion`/`aresponses`）。异步链路全程贯通：`LLM.acompletion() → _atransport_call() → tenacity retry → condenser acondense() → Agent.astep() → LocalConversation.arun()`。
+这三个模块是框架的"心脏"，缺一不可。先记住一个类比：
 
-**可靠性机制**：
+- **Agent** = 司机（决定往哪开、踩油门还是刹车）
+- **Conversation** = 交通规则（红绿灯、限速、事故处理）
+- **Event** = 行车记录仪（全程录像，出事可以回放）
 
-- **tenacity 重试**：对瞬态错误（`RateLimitError`、`BadGatewayError`、`ServiceUnavailableError`、`LiteLLMTimeout`）自动指数退避；异步硬超时放在重试装饰器内部，使每次超时都可重试
-- **异常分类映射**：各家厂商报错统一映射为 `LLMContextWindowExceedError`（触发压缩）、`LLMAuthenticationError`（直接失败）、`LLMContentPolicyViolationError`（注入提示后继续）、`LLMMalformedConversationHistoryError`（Anthropic 畸形工具历史，走压缩恢复）等类型
-- **FallbackStrategy**：主模型不可用时按策略切换备用模型
-- **特性注册表**（`utils/model_features.py`）：以"模型/供应商能力"表达行为差异（是否支持视觉、思考块、并行工具调用），避免在 `llm.py` 里散落 if-else
+#### ① Agent 决策引擎（`agent/`）——一个"死循环"的思考-执行机器
 
-**流式与指标**。`on_token` 回调支持同步/异步（`AnyTokenCallbackType` 联合类型，`_invoke_token_callback()` 透明分发）；`llm.metrics.accumulated_cost` 实时累计花费，`ConversationStats` 汇总整场对话的 Token 用量。
+核心就一句话：**不断循环"问→想→做→看结果"**，直到 LLM 说"搞定了"。
 
-**多模型路由**。`RouterLLM`（`llm/router/base.py`）继承自 `LLM`，持有 `llms_for_routing` 字典，通过 `select_llm()` 在运行时按任务特征选路——对上层完全透明，Agent 感知不到背后是多个模型。配合内置的 `SwitchLLMTool` / `ClassifyAndSwitchLLMTool`，Agent 甚至可以自己决定"这步用便宜模型、那步用强模型"。
+```
+while 没完成任务:
+    1. 问老板（LLM）："现在该干啥？"
+    2. 老板给指示（要么说话，要么要调工具）
+    3. 如果要调工具 → 执行工具 → 拿到结果
+    4. 把结果记下来，继续下一轮
+```
 
-**密钥安全**。`api_key` 是 `SecretStr`，序列化走 `pydantic_secrets.serialize_secret()`：默认掩码，显式 `expose_secrets` 或加密 cipher 才输出明文；日志、持久化、WebSocket 全链路不泄露。
+`step()` 是核心方法，每轮做三件事：**组装消息**（把历史事件转成 LLM 能看懂的格式）→ **发给 LLM**（拿到回复）→ **处理回复**（纯文本记成消息；工具调用则生成动作、过安全关卡、执行）。
 
-### 3.2 事件系统：框架的总线与"黑匣子"
+几个重要的实现细节：
 
-**基类**（`event/base.py`）：
+- **自愈机制**：LLM 给出格式错误的工具参数时，框架自动修复；修不了就把错误信息喂回去让 LLM 自己纠正，不崩溃
+- **并行执行**：LLM 一次给多个工具调用时，线程池并发执行（受 `tool_concurrency_limit` 限制）
+- **Finish 截断**：一批动作里出现"完成"信号后，其后的动作直接丢弃
+- **视觉降级**：非视觉模型收到图片时，替换成文字引用或代查工具
+
+#### ② Conversation 对话编排层（`conversation/`）——带状态机的"调度中心"
+
+想象成一个**带红绿灯的十字路口**，管三件事：
+
+**状态机（红绿灯）**：
+
+```
+IDLE（空闲等消息）──run()──▶ RUNNING（正在跑）
+                              ├── 完成 → FINISHED
+                              ├── 出错 → ERROR
+                              ├── 卡住 → STUCK
+                              ├── 暂停 → PAUSED
+                              └── 高危操作 → WAITING_FOR_CONFIRMATION（等用户批准）
+```
+
+**并发控制（交警指挥）**：Agent 正在跑时用户突然发消息怎么办？用 **FIFO 公平锁**让 `send_message()` 和 `run()` 排队抢锁，谁先来谁先用；改状态必须加锁，防止多线程竞争。
+
+**持久化与恢复（行车记录仪）**：每个事件都追加写到文件里；重启后把文件重读一遍，对话就恢复了——"聊一半明天接着聊"就是这么实现的。
+
+其他机制：**卡死检测**（发现 Agent 反复用相同参数调同一工具，就注入提示推它换思路）、**目标系统**（用 LLM 判定"用户目标是否真正达成"）。
+
+#### ③ Event 事件系统（`event/`）——只能追加的"黑匣子"
+
+设计哲学是**事件溯源**：一切行为都是不可变事件，只能追加、不能修改。
+
+| 事件类型                                                                                         | 含义                                       | 例子                                     |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------ | ---------------------------------------- |
+| `SystemPromptEvent`                                                                            | 系统提示词（必须在事件流头部）             | "你是一个编程助手..."                    |
+| `MessageEvent`                                                                                 | 用户或 Agent 说话                          | 用户："帮我写个排序算法"                 |
+| `ActionEvent`                                                                                  | Agent 要调工具                             | `thought="先看目录"`、`command="ls"` |
+| `ObservationEvent`                                                                             | 工具执行结果                               | `exit_code=0`、`stdout="..."`        |
+| `Condensation`                                                                                 | 上下文压缩"墓碑"                           | "前 50 条事件被摘要替换了"               |
+| `TokenEvent` / `SecurityAnalysisEvent` / `HookExecutionEvent` / `ConversationErrorEvent` | 用量统计 / 安全分析 / Hook 记录 / 运行错误 | —                                       |
+
+关键实现：
+
+- **双向投影**："事件是真相之源，消息只是投影"。发给 LLM 前用 `events_to_messages()` 把事件流转成消息序列（同批并行工具调用合并成一条 assistant 消息，省 token）
+- **持久化**：`EventLog` 落盘，带文件锁防多进程写坏
+- **兼容性铁律**：旧事件永远能加载——删字段不许报错，要静默丢弃（生产系统随时可能恢复几个月前的对话）
+- **一份日志三方消费**：存文件（恢复用）、推 UI（实时显示）、当脚本（重放调试）
+
+#### ④ 三者协作：一轮完整对话的流程
+
+```
+1. 用户发消息 → send_message() → MessageEvent 入事件日志
+2. run() → 状态变 RUNNING → 循环调 Agent.step()
+3. 每轮 step()：
+   a. 读事件日志 → 转成 LLM 消息（投影）
+   b. 发给 LLM → 拿到回复（比如要执行 ls）
+   c. 生成 ActionEvent → 安全检查 → 要不要用户确认
+   d. 执行工具 → ObservationEvent 入日志
+   e. 没完成 → 下一轮
+4. LLM 说"搞定了" → FINISHED
+5. 全程：事件日志实时落盘 + WebSocket 推前端；重启后重放恢复
+```
+
+### 3.2 LLM 层：一个类管住所有模型（速查）
+
+`LLM`（`llm/llm.py`）是框架唯一的模型出口，基于 LiteLLM 统一网关，一套代码切换 OpenAI/Anthropic/Bedrock/本地模型。
+
+| 能力       | 说明                                                                                                  |
+| ---------- | ----------------------------------------------------------------------------------------------------- |
+| 双传输 API | Chat Completions 和 OpenAI Responses API 都支持，各有同步/异步版本                                    |
+| 自动重试   | tenacity 指数退避，限流/网关错误/超时自动重试                                                         |
+| 异常分类   | 各家报错统一映射：上下文超长→触发压缩；认证失败→直接报错；内容违规→注入提示继续                    |
+| 降级切换   | `FallbackStrategy` 主模型挂了自动切备用                                                             |
+| 多模型路由 | `RouterLLM` 运行时按任务选模型，Agent 无感知；配合 `SwitchLLMTool` 甚至能自己决定"这步用便宜模型" |
+| 密钥安全   | `api_key` 是 `SecretStr`，日志/持久化/WebSocket 全链路默认掩码不泄露                              |
+| 流式与指标 | `on_token` 回调实时吐字；`accumulated_cost` 累计花费                                              |
+
+### 3.3 工具层：Action → Executor → Observation 三元组（速查）
+
+**协议**：每个工具 = 动作模型（Pydantic，参数自动进 LLM 函数调用 Schema）+ 执行器 + 观察结果。`description` 字段直接就是给 LLM 看的提示词。
+
+**注册表**：`register_tool(name, class)` 注册；实例化延迟到对话创建时——`create()` 届时拿到 `ConversationState`（含 workspace 工作目录）。`list_usable_tools()` 过滤环境不可用的工具（如没装 Chromium 就隐藏浏览器工具）。
+
+**SDK 内置工具**（不接触环境）：
+
+| 工具                                             | 作用                                                  |
+| ------------------------------------------------ | ----------------------------------------------------- |
+| `FinishTool`                                   | 任务完成信号，可带 `response_schema` 强制结构化产出 |
+| `ThinkTool`                                    | 只思考不行动，推理外化                                |
+| `InvokeSkillTool`                              | 按需激活技能                                          |
+| `SwitchLLMTool` / `ClassifyAndSwitchLLMTool` | 运行时切换/自动选模型                                 |
+| `VisionInspectTool`                            | 非视觉模型的图片代查                                  |
+
+**环境工具**（openhands-tools 包）：
+
+| 工具                           | 要点                                                                                    |
+| ------------------------------ | --------------------------------------------------------------------------------------- |
+| `TerminalTool`               | 持久 shell 会话（跨调用保留 cwd/env）；支持向运行中进程喂输入；静默超时会软暂停请求确认 |
+| `FileEditorTool`             | view/create/str_replace/insert/undo_edit 五命令；str_replace 要求唯一匹配；可回滚       |
+| `TaskTrackerTool`            | todo/in_progress/done 任务清单——Agent 的"外部工作记忆"，长任务防迷失                  |
+| `TaskToolSet` / `Delegate` | 委派子代理：单个阻塞可恢复 / 多个并行执行                                               |
+| `GrepTool` / `GlobTool`    | 搜索双通道，rg → grep → Python 三级回退保跨平台                                       |
+| `BrowserToolSet`             | Playwright 浏览器操作（导航/点击/截图）                                                 |
+
+### 3.4 Context 层：技能与压缩（速查）
+
+- **AgentContext**：提示词扩展的中央容器（技能清单、消息后缀、仓库上下文、密钥清单）
+- **Skills 技能系统**：`SKILL.md`（YAML frontmatter + Markdown 正文）。核心是**渐进式披露**——平时只把名字+描述注入提示词，Agent 觉得相关才调 `InvokeSkillTool` 加载全文，避免撑爆上下文。触发器三种：常驻（None）、关键词（KeywordTrigger）、路径/任务（PathTrigger/TaskTrigger）
+- **Condenser 压缩器**：解决"只能追加的事件日志如何遗忘"。机制：压缩以 `Condensation` "墓碑"事件表达，`View` 实时应用墓碑得到有效视图。**软触发**（超 240 条或 token 上限，失败可跳过）；**硬触发**（上下文溢出或用户显式压缩，必须成功，兜底全量重置）。策略：保护头部 2 条（系统提示+首条用户消息永不压缩）+ 近期事件，中段交给 LLM 摘要，未来的压缩是"摘要的摘要"
+
+### 3.5 Subagent / Hooks / MCP / Plugin / Settings（速查）
+
+- **Subagent**：带 YAML frontmatter 的 `.md` 文件就是一个子代理（正文=系统提示词），四级目录扫描加载，注册**先到先得**；也可 `register_agent()` 编程注册。内置四个：general-purpose、bash-runner、code-explorer、web-researcher。通过 TaskToolSet（单个阻塞）或 Delegate（多个并行）调用
+- **Hooks**：6 个挂载点（PreToolUse 拦截 / PostToolUse / UserPromptSubmit 屏蔽 / SessionStart / SessionEnd / Stop 拒绝收工强制返工）× 3 种执行器（command 脚本 / prompt 单次 LLM / agent 带工具完整评估）。典型用法：PreToolUse 拦 `rm -rf /`；Stop hook 跑语法检查不合格打回
+- **MCP**：把外部 MCP 服务器（stdio/SSE/HTTP）的工具适配成 SDK 工具，支持 OAuth
+- **Plugin**：skills+hooks+MCP+agents 打包分发，兼容 Claude Code 插件格式，支持 `github:org/repo@ref` 远程安装
+- **Settings**：结构化设置模型，可导出 JSON Schema 给 UI 渲染表单；带 `schema_version` 迁移链，老配置永远可加载
+
+### 3.6 Workspace：Agent 的"办公桌"
+
+#### 它是什么
+
+Workspace 就是 **Agent 干活时能碰到的文件系统**。Agent 像坐在办公桌前的人，读写文件、跑命令都被限定在"桌面"范围内。
+
+#### 怎么实现的：一个接口，多种实现
+
+```
+Workspace 接口（读写文件、跑命令、Git 操作）
+    ├── LocalWorkspace     → 直接用本机文件系统
+    ├── DockerWorkspace    → 操作 Docker 容器内的文件系统
+    ├── ApptainerWorkspace → Apptainer 容器（HPC 场景）
+    ├── AgentSandbox       → K8s 上的沙箱（CRD）
+    ├── CloudWorkspace     → OpenHands Cloud 远程环境
+    └── RemoteWorkspace    → 通过 REST API 操作远程文件系统
+```
+
+关键机制：
+
+- **Conversation 工厂自动分派**：传本地路径就用 `LocalConversation` + `LocalWorkspace`，传远程配置就用 `RemoteConversation`——**Agent 代码一行不用改**（这就是"本地/远程同构"）
+- **远程 Workspace 走 API**：所有操作（含 Git）转成 HTTP 请求，如 `/api/git/changes`
+- **Git worktree 隔离**：本地 git 仓库型工作空间会在 `/tmp/conversation-worktrees/<对话ID>/<仓库名>` 建 worktree，多对话互不干扰
+
+#### 怎么用
 
 ```python
-class Event(DiscriminatedUnionMixin, ABC):
-    model_config = ConfigDict(extra="forbid", frozen=True)  # 不可变 + 拒绝未知字段
-    id: EventID            # UUID
-    timestamp: str
-    source: SourceType     # "user" | "agent" | "environment"
-    parent_id: EventID | None  # 事件树：支持对话分叉，兄弟分支共享 parent_id
+# 本地使用（开发调试）
+conversation = Conversation(
+    agent=agent,
+    workspace=LocalWorkspace(working_dir="/home/user/my-project"),
+)
+
+# 切换到 Docker 沙箱（生产环境）——Agent 代码完全不变
+conversation = Conversation(
+    agent=agent,
+    workspace=DockerWorkspace(image="python:3.12", ...),
+)
 ```
 
-**事件家族**（按用途分类）：
+类比：Workspace 像**云桌面**——公司用 Windows、在家用 Mac，桌面环境可以是同一套；Agent 不关心"办公桌"是实体还是虚拟的。
 
-| 事件                       | 含义                                                                                   | 关键字段                                                                                                                                                                                                               |
-| -------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SystemPromptEvent`      | 系统提示词，**必须位于事件流头部**（index 0/1，`Agent.init_state()` 断言保证） | llm_message                                                                                                                                                                                                            |
-| `MessageEvent`           | 用户或 Agent 的普通消息                                                                | llm_message（role + content）                                                                                                                                                                                          |
-| `ActionEvent`            | Agent 决定调用工具                                                                     | `thought`（思考过程）、`action`（结构化参数）、`tool_name`、`tool_call_id`、`llm_response_id`（同批并行调用共享）、`security_risk`（LLM 预测的风险）、`summary`（约 10 词的动作摘要）、`critic_result` |
-| `ObservationEvent`       | 工具执行结果                                                                           | observation（含 `to_llm_content` 投影）                                                                                                                                                                              |
-| `Condensation`           | 上下文压缩"墓碑"（类似 Cassandra/Kafka 的 tombstone）                                  | 记录哪些事件被摘要替换                                                                                                                                                                                                 |
-| `TokenEvent`             | Token 用量                                                                             | usage                                                                                                                                                                                                                  |
-| `SecurityAnalysisEvent`  | 安全分析结果                                                                           | risk/metadata                                                                                                                                                                                                          |
-| `HookExecutionEvent`     | Hook 执行记录                                                                          | hook_event_type、decision                                                                                                                                                                                              |
-| `ConversationErrorEvent` | 运行错误                                                                               | code（如 MaxIterationsReached）、detail                                                                                                                                                                                |
+#### ⚠️ LocalWorkspace 的隔离真相（重要）
 
-**双向投影**：`LLMConvertibleEvent.events_to_messages()` 把事件流重放为 LLM 消息序列。它不是简单遍历——同一次 LLM 响应产生的多个 `ActionEvent`（并行函数调用）会按 `llm_response_id` 合并为一条 assistant 消息；相邻可合并的 user 消息也会拼接。这是"事件是真相之源，消息只是投影"架构的关键实现。
+**LocalWorkspace 本身不做文件系统硬隔离。** 它只是把 `working_dir` 告诉工具、把"别出这个目录"写进提示词——这是**君子协定**：Agent 跑的本机 shell 和你自己的用户权限一样，理论上它能碰你权限内的任何文件。
 
-**持久化**：`EventLog`（`conversation/event_store.py`）基于 `FileStore` 落盘，带 `.eventlog.lock` 文件锁保证多进程安全，`.eventlog-len-{N}.marker` 侧车文件让写入者一次 `exists()` 就能校验长度。事件按索引和 EventID 双索引，读取带缓存。
+类比：雇了个人在书房干活，跟他说"别出书房"，但门锁没上，他非要出去拦不住。
 
-**兼容性铁律**：旧事件**永远**必须能加载。删除事件字段时不许直接 `extra="forbid"` 拒绝，而要注册永久性的 `_DEPRECATED_FIELDS` 校验器静默丢弃旧字段——生产系统随时可能恢复几个月前的对话。
+**工具虽然拿到了工作目录，但没有内置的路径边界检查**——TerminalTool 就是普通 shell 会话，FileEditorTool 传绝对路径也能改。真正的防护靠下面 3.8 节的多层防线，或者干脆换容器：
 
-### 3.3 Agent 层：决策引擎的全部细节
+| Workspace 类型     | 隔离程度              | 适用场景                 |
+| ------------------ | --------------------- | ------------------------ |
+| LocalWorkspace     | ❌ 无硬隔离，靠软防护 | 本地开发调试，信任 Agent |
+| DockerWorkspace    | ✅ 容器隔离           | 生产环境、不可信代码     |
+| AgentSandbox (K8s) | ✅ Pod 级隔离         | 多租户云服务             |
 
-`Agent`（`agent/agent.py`）是冻结的 Pydantic 模型（无状态、可跨对话共享），核心字段：`llm`、`tools`（`Tool` 引用列表）、`agent_context`、`condenser`、`tool_concurrency_limit`、`security_analyzer` 等。
+类比：LocalWorkspace = 让外包在你家干活；DockerWorkspace = 给他独立工作间；K8s 沙箱 = 整栋楼每户独立门禁。**需要硬隔离就换 Workspace 配置，代码不用改。**
 
-**初始化（`init_state()`）**：把 `SystemPromptEvent` 钉在事件流头部，断言任何用户 `MessageEvent` 不得先于它出现——这是全仓库强制的"LLM 消息构造不变量"（system 必须先于第一条 user），condenser、goal judge、安全分析器等所有独立 LLM 调用同样遵守。
+### 3.7 Agent Server：把 Agent 变成 Web 服务
 
-**单步决策（`_step()`）** 完整流程见第四章。这里补充几个易被忽略的细节：
+#### 它是什么
 
-- **畸形工具调用自愈**：`fix_malformed_tool_arguments()` / `normalize_tool_call()` 会修复 LLM 产出的不规范 JSON 参数；修复失败抛 `FunctionCallValidationError`，错误文本作为 user 消息回灌，让 LLM 下一轮自我纠正——而不是崩溃
-- **非视觉模型的图片降级**：用户发了图片但模型不支持视觉时，若注册了 `VisionInspectTool` 就把图片替换为引用并暴露代查工具；否则直接生成一条解释性 assistant 消息并结束本轮
-- **安全风险预测**：`add_security_risk_prediction=True` 让 LLM 在生成工具调用的同时输出 `security_risk` 字段，联动确认策略
-- **并行工具执行**：`ParallelToolExecutor` 按 `tool_concurrency_limit` 并发执行同一响应中的多个动作，全部产出后才进入下一轮采样
-- **Finish 截断**：一批动作中若出现 `FinishAction`，其后的动作被丢弃（`_truncate_at_finish`），避免"已完成还在执行"
+把 Agent 运行时包装成 **HTTP + WebSocket 服务**，任何能发请求的语言都能驱动 Agent。
 
-**Critic 混入**（`critic_mixin.py`）：可选的自我批评环节，用另一个 LLM 对动作和历史打分，结果写入 `ActionEvent.critic_result`。
+类比：SDK 直用 = 自己开车；Agent Server = 叫网约车（发指令，Agent 在服务器后台跑）。
 
-**ACP 代理**（`acp_agent.py`）：通过 Agent Client Protocol 把外部 Agent（如 Claude Code、Codex）当作 SDK Agent 使用——系统提示词和工具由 ACP 服务器管理，SDK 只发占位 SystemPromptEvent 供可视化。
+#### 怎么实现的
 
-### 3.4 工具层：协议、注册表与内置工具全家福
+技术栈 FastAPI + uvicorn，入口 `agent-server`（或 `python -m openhands.agent_server`），默认端口 8000。30+ 路由分几大类：
 
-**三元组协议**（`tool/tool.py` + `tool/schema.py`）：
+| 路由类别                 | 干嘛的                           | 例子                                  |
+| ------------------------ | -------------------------------- | ------------------------------------- |
+| 对话生命周期             | 创建/删除/列表/恢复              | `POST /api/conversations`           |
+| 对话运行                 | 发消息/跑/暂停/中断              | `POST /api/conversations/{id}/run`  |
+| 事件订阅                 | WebSocket 实时推事件流           | `WS /api/conversations/{id}/events` |
+| 确认与安全               | 批准/拒绝高危操作                | `POST .../confirm`                  |
+| Workspace 文件           | 读写工作空间文件（静态站点服务） | `GET .../workspace/...`             |
+| Bash / Git               | 远程执行命令、查 Git 状态        | `POST .../bash`                     |
+| 设置/模型/密钥           | 动态改配置                       | `PUT /api/settings`                 |
+| MCP/Skills/Hooks/Plugins | 管理扩展                         | `GET /api/skills`                   |
+| Fork/导航/压缩           | 对话分叉、上下文压缩             | `POST .../fork`                     |
+| OpenAI 兼容网关          | 把 Agent 当 OpenAI API 用        | `POST /v1/chat/completions`         |
+
+三个特别有用的机制：
+
+- **Workspace 静态站点服务**：Agent 生成的 HTML 直接通过 URL 访问（自动处理 Content-Type/ETag/Range），前端 iframe 嵌入即可，不用自建文件服务器。**注意只出不进**——有下载路由、没有上传 API
+- **`--import-modules` 注入自定义工具**：启动时加载你的工具模块，里面 `register_tool()` 过就能用
+- **Warm-pool 休眠模式**：`OH_DEFERRED_INIT` 开启后服务器不立即初始化，收到请求才唤醒（未就绪时 API 返回 503），适合云端按需扩容
+
+#### 怎么用
+
+```bash
+# 最简启动
+agent-server
+# 带自定义工具 + 指定端口
+agent-server --import-modules my_tools --port 8080
+# 公网部署（必须带密钥）
+SESSION_API_KEY=my-secret-key agent-server --host 0.0.0.0
+```
 
 ```python
-class Action(BaseModel):        # LLM 填写的输入参数（自动生成 JSON Schema）
-    ...
-class Observation(BaseModel):   # 执行结果
-    @property
-    def to_llm_content(self) -> Sequence[TextContent | ImageContent]:
-        ...                     # 投影回 LLM 消息的内容
-class ToolExecutor(ABC, Generic[ActionT, ObservationT]):
-    def __call__(self, action, conversation=None) -> ObservationT: ...
-class ToolDefinition(BaseModel, Generic[ActionT, ObservationT]):
-    description: str            # 直接进入 LLM 函数调用 Schema —— 描述即提示词
-    action_type / observation_type / executor
-    @classmethod
-    def create(cls, conv_state, **params) -> Sequence[ToolDefinition]: ...
+import httpx
+SERVER = "http://localhost:8000"
+
+# 1. 创建对话（携带 Agent 全量配置）
+conv_id = httpx.post(f"{SERVER}/api/conversations", json={
+    "agent": {"llm": {"model": "gpt-4o"},
+              "tools": [{"name": "terminal"}, {"name": "file_editor"}]}
+}).json()["id"]
+
+# 2. 发消息 + 跑起来
+httpx.post(f"{SERVER}/api/conversations/{conv_id}/messages", json={"content": "帮我写一个 Flask API"})
+httpx.post(f"{SERVER}/api/conversations/{conv_id}/run")
+
+# 3. WebSocket 实时监听 Agent 在干嘛（伪代码）
+#    async for event in ws: print(event)
+
+# 4. 查看生成的文件
+print(httpx.get(f"{SERVER}/api/conversations/{conv_id}/workspace/main.py").text)
 ```
 
-**注册表**（`tool/registry.py`）：`register_tool(name, class_or_instance)` 注册；`Tool(name=..., params=...)` 只是轻量引用（spec），实例化延迟到对话创建时——`create()` 类方法届时拿到 `ConversationState`，从而获得 workspace 工作目录等运行时信息。一个 ToolSet 可以一次产出多个工具（如 `BrowserToolSet`）。`list_usable_tools()` 过滤环境不可用的工具（如无 Chromium 时的浏览器工具，`is_usable()` 钩子），agent-server 的 `/server_info` 直接消费它。
+前端也可以直接用官方 TypeScript 客户端（`clients/typescript`），它镜像了全部 REST/WS 契约，省去手写 API 层。
 
-**SDK 内置工具**（不接触环境，`tool/builtins/`）：
-
-| 工具                         | 作用                                                                                          |
-| ---------------------------- | --------------------------------------------------------------------------------------------- |
-| `FinishTool`               | 任务完成信号；可带 `response_schema` 强制结构化产出                                         |
-| `ThinkTool`                | 只思考不行动，推理外化                                                                        |
-| `InvokeSkillTool`          | 按需激活 AgentSkills 技能（仅当加载了技能时自动挂载）                                         |
-| `SwitchLLMTool`            | 运行时切换 LLM（工具在 worker 线程执行，通过 `_step_holds_state_lock` 避免与 run 循环死锁） |
-| `ClassifyAndSwitchLLMTool` | 先分类任务再自动选模型                                                                        |
-| `VisionInspectTool`        | 非视觉模型的图片代查                                                                          |
-
-**环境工具**（openhands-tools）细节举要：
-
-- **TerminalTool**：持久 shell 会话（跨调用保留 cwd/env）。`TerminalAction(command, is_input, timeout)`——`is_input=True` 时是向运行中进程喂输入（支持 `ENTER`/`BS` 等控制键名）；无 timeout 时命令静默 `NO_CHANGE_TIMEOUT_SECONDS` 秒会软暂停请求确认；`exit_code=-1` 表示软超时进程未结束。还内置"参数形态检测"：LLM 误把 Python 字典塞进 `command` 时返回专门的纠错提示
-- **FileEditorTool**：`view/create/str_replace/insert/undo_edit` 五命令；`str_replace` 要求 `old_str` 唯一匹配；`undo_edit` 可回滚该文件最后一次编辑；长输出自动截断标记 `<response clipped>`；状态跨调用持久
-- **TaskTrackerTool**：`view/plan` 两命令维护任务清单，状态 `todo/in_progress/done`——Agent 的"外部工作记忆"，长任务防迷失
-- **TaskToolSet**：`TaskAction(description, prompt, subagent_type, resume)` 委派子代理任务，阻塞等待结果；`resume` 传 task_id 可续跑之前的子任务
-- **Delegate 工具**：`DelegateAction.tasks: dict[str, str]`（子代理名 → 任务），多子代理**并行**执行（线程池），按输入顺序收集结果
-- **GrepTool/GlobTool**：搜索双通道，rg → 系统 grep → Python 三级回退保证跨平台可用
-
-### 3.5 Context 层：AgentContext、Skills 与 Condenser
-
-**AgentContext**（`context/agent_context.py`）是提示词扩展的中央容器，统一管理：
-
-- `skills`：技能列表（渐进式披露，见下）
-- `system_message_suffix` / `user_message_suffix`：追加到系统/用户消息的文本
-- 仓库上下文（repo skills）、运行时上下文（主机、工作目录、密钥清单、当前时间）
-- `secrets`：以 `${VAR}` 形式在提示词中引用、执行时展开的密钥
-
-**Skills 技能系统**（`skills/`）：遵循 AgentSkills 规范的 `SKILL.md`（YAML frontmatter：`name`/`description`/`license` + Markdown 正文）。核心机制是**渐进式披露**：默认只把技能的 name+description（截断至 1024 字符）注入系统提示词的 `<available_skills>` 区；Agent 判断相关时调用 `InvokeSkillTool` 才加载全文——避免技能库膨胀撑爆上下文。三种触发器：
-
-- `trigger=None`：始终激活（仓库级规范）
-- `KeywordTrigger(keywords=[...])`：用户消息含关键词时激活
-- `PathTrigger`（gitignore 风格 glob，`**`/`*`/`?`）/ `TaskTrigger`：路径或任务条件激活
-
-技能可从项目目录、用户目录（`~/.openhands/skills/`）和 marketplace（默认 `OpenHands/extensions` 仓库，含 uv/deno 等公共技能）加载。
-
-**Condenser 压缩器**（`context/condenser/`）：解决"append-only 事件日志如何遗忘"的问题。机制：
-
-1. 事件日志只能追加，压缩以 `Condensation` "墓碑"事件表达（记录被替换区间与摘要）
-2. `View` 类实时应用墓碑，维护"当前对 LLM 有效的事件视图"
-3. **触发**：软触发（视图超过 `max_size=240` 条或 `max_tokens` 上限——压缩失败可跳过下轮再试）；硬触发（上下文溢出异常或用户显式 `conversation.condense()`——必须成功，否则 `hard_context_reset` 全量摘要重置）
-4. **策略**：`LLMSummarizingCondenser` 保护头部 `keep_first=2` 条事件（系统提示+首条用户消息永不压缩）和后半段近期事件，把前半段交给 LLM 摘要；未来的压缩会"摘要的摘要"，重要信息得以保留。这个平衡点经过基准测试验证：控制单次补全成本、降低缓存重建频率、保住早期与近期上下文
-
-### 3.6 Conversation 层：状态机、并发与持久化
-
-**执行状态机**（`ConversationExecutionStatus`）：
+#### Workspace 与 Agent Server 怎么配合
 
 ```
-IDLE ──run()──▶ RUNNING ──agent finish──▶ FINISHED（先过 Stop Hooks）
-                  │  ├──pause()──▶ PAUSED        │
-                  │  ├──高危动作──▶ WAITING_FOR_CONFIRMATION ──批准──▶ RUNNING
-                  │  ├──异常──▶ ERROR            └──hook 拒绝──▶ RUNNING（注入反馈继续）
-                  └──循环检测──▶ STUCK
-另有 DELETING（删除中）；FINISHED/ERROR/STUCK 为终态（is_terminal）
+你的客户端代码（Python/TS/浏览器）
+       │ REST + WebSocket
+       ▼
+Agent Server（FastAPI 服务）──调度──▶ Conversation（对话运行时）
+                                          │ 读写文件、跑命令
+                                          ▼
+                                     Workspace（文件系统抽象）
+                                     本地 / Docker / 云端
 ```
 
-**并发控制**：`ConversationState` 自带状态锁；`send_message()` 与 `run()` 通过 `FIFOLock` 公平排队。run 循环持有锁执行 `agent.step()`，期间 `switch_llm` 这类在 worker 线程上改状态的工具通过 `_step_holds_state_lock` 标志跳过重复加锁（防死锁，issue #3485）。FINISHED 后循环不立即退出而是再检查一次——允许收尾瞬间并发到达的用户消息把状态翻回 IDLE 继续处理，消息不丢失。
+一句话：**Workspace 解决"Agent 在哪干活"，Agent Server 解决"怎么远程操控 Agent"。**
 
-**插件懒加载**（`_ensure_agent_ready()`）：插件在首次 `send_message()`/`run()` 时才加载：解析 `PluginSource`（本地路径或 `github:org/repo@ref`）→ 合并插件的 skills/MCP 配置/hooks/agents → 与显式 `hook_config` 组合（显式 hooks 先跑）→ 执行 SessionStart hooks。注册顺序即优先级：**先到先得**（显式注册 > 插件 > 项目级文件代理 > 用户级文件代理 > 内置）。
+### 3.8 防护机制全景（Harness 防护）
 
-**持久化与恢复**：`persistence_dir` + `conversation_id` 落盘 `ConversationState`（含 Agent 配置快照——恢复时可检测工具/LLM 变更）与 EventLog；重启后重放事件即恢复。中断：`interrupt()` 取消在飞的 `arun()` 任务，`asyncio.CancelledError` 从 LLM HTTP 流一路穿透到对话循环（LLM/Agent 都是冻结无状态模型，无需逐层中断 API），状态置 PAUSED 并发 `InterruptEvent`。
+OpenHands 的防护是**纵深防御**，分五层：
 
-**卡死检测**（`stuck_detector.py`）：扫描近期事件识别重复模式（同工具同参数循环、重复报错），触发 STUCK 或注入 nudge 消息推 Agent 换思路。
+#### ① 事前预防——动手前先打招呼
 
-**目标系统**（`goal/`）：`GoalJudge` 用 LLM 判定"用户目标是否真正达成"，`controller/runner` 编排达成前的持续迭代。
+| 机制         | 通俗解释                                                                                                                                                |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 提示词约束   | 系统提示词告诉 Agent"别做危险操作、别出工作目录"。像新员工入职培训，大部分时候管用但非铁律                                                              |
+| LLM 风险预测 | Agent 生成工具调用时，让 LLM **顺带**预测风险等级（LOW/MEDIUM/HIGH），写进 `security_risk` 字段——零额外调用。像让司机自己评估"这操作危不危险" |
 
-### 3.7 Subagent 层：文件定义的多代理体系
+#### ② 事中拦截——要动手时卡住
 
-**Markdown 文件代理**：带 YAML frontmatter 的 `.md` 文件即一个子代理定义，发现目录（优先级从高到低）：
+| 机制                | 通俗解释                                                                                                                                                                |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shell 命令 AST 解析 | 把命令解析成语法树识别危险模式（`rm -rf /`、`curl \| bash`、`../` 逃逸）。像安检机扫行李                                                                           |
+| 确认策略            | 三档：NeverConfirm（直接执行）/ 按风险确认（HIGH 必须批准）/ AlwaysConfirm（步步批准）。高危动作触发 `WAITING_FOR_CONFIRMATION`，run 循环挂起等人。像大额转账要验证码 |
+| Hooks 拦截          | PreToolUse hook 可在执行前 deny（如"含 sudo 就拒绝"）；UserPromptSubmit 可屏蔽用户消息。像监控软件发现访问不良网站自动断网                                              |
+| 第三方分析器        | ToolShield / GraySwan / 纵深防御模块可叠加。像文件柜密码锁+指纹+刷卡多层                                                                                                |
 
-```
-{project}/.agents/agents/*.md
-{project}/.openhands/agents/*.md
-~/.agents/agents/*.md
-~/.openhands/agents/*.md
-```
+#### ③ 事后兜底——失控时强制刹车
 
-frontmatter 支持的键：`name`、`description`（可含 `<example>` 触发示例）、`tools`、`skills`、`model`（`inherit` 复用父 LLM 或指定档案名）、`max_iteration_per_run`、`max_budget_per_run`、`hooks`、`mcp_config`、`permission_mode`（`always_confirm`/`never_confirm`/`confirm_risky`）、`condenser`、`color`。**Markdown 正文成为子代理的系统提示词**（以 `system_message_suffix` 追加）。未知键保留在 `metadata`。解析/注册失败都是非致命的：记警告、跳过、继续。
+| 机制                               | 通俗解释                                                                                         |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 预算限制 `max_budget_per_run`    | 超过花费上限强制停止，防烧钱。像信用卡单日限额                                                   |
+| 迭代限制 `max_iteration_per_run` | 默认 500 轮，超了报 MaxIterationsReached。像跑步机 30 分钟自动停                                 |
+| 卡死检测                           | 识别"同工具同参数循环/反复报同错"，注入 nudge 推它换思路或直接置 STUCK。像导航提示"您已偏离路线" |
+| Finish 截断                        | 完成信号之后的动作全部丢弃。像交卷后不能再答题                                                   |
 
-**编程式注册**：
+#### ④ 自我审视——Agent 自己检查自己
 
-```python
-register_agent(name="my_agent", factory_func=create_fn, description="...")
-```
+| 机制            | 通俗解释                                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------------------- |
+| Critic 自我批评 | 可选环节，动作后自问"做对了吗"。像写完代码自己 review                                                       |
+| 异常优雅降级    | 参数格式错→喂回错误让 LLM 自纠；内容违规→提示换说法；上下文超长→触发压缩。像答错了老师让重做而不是给零分 |
 
-`factory_func` 接收 `LLM` 返回 `Agent`。子代理通过 `TaskToolSet`（单个、阻塞、可 resume）或 `Delegate`（多个、并行）被调用；子代理继承父代理解析后的 MCP 配置（`inherit_mcp_config`），不重复合并插件服务器。
+#### ⑤ 系统级防护——防外部攻击（Agent Server）
 
-**内置子代理**：`general-purpose`（全能）、`bash-runner`（命令执行）、`code-explorer`（代码追踪）、`web researcher`（网页调研）——TaskTool 的描述文本里直接内嵌了每类的正例，引导 LLM 正确路由。
+| 机制         | 通俗解释                                                                                      |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| 绑定守卫     | 没配 `SESSION_API_KEY` 只绑 127.0.0.1，配了才绑 0.0.0.0——防裸奔。像路由器没密码只开局域网 |
+| 路径穿越防护 | workspace 文件路由拦截 `../../etc/passwd` 类攻击                                            |
+| 密钥安全     | `SecretStr` 全链路默认掩码，日志/持久化/WebSocket 不泄露。像卡号显示 `**** 1234`          |
 
-### 3.8 Hooks、Security、MCP、Plugin、Settings
+**防护总表**：
 
-**Hooks**：6 个挂载点 × 3 种执行器。
+| 阶段 | 机制                                     | 作用                     |
+| ---- | ---------------------------------------- | ------------------------ |
+| 事前 | 提示词约束、LLM 风险预测                 | 提前打招呼、评估风险     |
+| 事中 | Shell AST、确认策略、Hooks、第三方分析器 | 危险操作卡住等批准       |
+| 事后 | 预算/迭代限制、卡死检测、Finish 截断     | 失控强制刹车             |
+| 自省 | Critic、异常降级                         | 自己检查自己、错误不崩溃 |
+| 系统 | 绑定守卫、路径防护、密钥掩码             | 防外部攻击与泄露         |
 
-- 事件类型：`PreToolUse`（工具执行前，可拦截）、`PostToolUse`（执行后）、`UserPromptSubmit`（用户消息提交时，可屏蔽）、`SessionStart`/`SessionEnd`（客户端本地执行）、`Stop`（Agent 声称完成时，可拒绝停止并注入反馈强制返工）
-- 执行器类型：`command`（子进程脚本，stdin 收 JSON 格式的 `HookEvent`，stdout 回 `HookDecision`: allow/deny + feedback）、`prompt`（单次 LLM 补全评估）、`agent`（带工具的完整 Agent 评估，`max_iterations` 限步）
-- 典型用法：PreToolUse 拦 `rm -rf /`；Stop hook 跑 `python -m py_compile` 强制语法合格才准收工
-
-**Security**：纵深防御。`risk.py` 定义风险等级；`llm_analyzer.py` 让主 LLM 顺带预测每个动作风险（零额外调用）；`toolshield_llm_analyzer.py`/`grayswan/` 接第三方分析器；`shell_parser.py` 把 shell 命令解析成 AST 识别危险结构；`confirmation_policy.py` 决定何种风险需要人工确认（联动 `WAITING_FOR_CONFIRMATION` 状态）。
-
-**MCP**：`mcp_config={"name": MCPServer(command=..., args=...)}` 声明 stdio/SSE/HTTP 服务器；`MCPClient` 管理连接与生命周期；远端工具被适配为 `MCPToolDefinition` 融入统一执行体系；`oauth.py` 支持完整 OAuth 授权流。序列化保持紧凑（`exclude_none/exclude_defaults`），SDK 自有 `MCPServer` 模型仅在 FastMCP 边界转换为对方类型。
-
-**Plugin**：兼容 Claude Code 插件目录格式——`.claude-plugin/plugin.json` 清单 + `skills/` + `hooks/hooks.json` + `.mcp.json` + `agents/` + `commands/`，一个目录打包分发光谱全套扩展；`PluginSource` 支持 `github:org/repo@ref` 远程安装。
-
-**Settings**：`AgentSettings`/`ConversationSettings`（含 `confirmation_mode`、`security_analyzer`）是规范化设置模型，`export_settings_schema()` 导出带元数据（分节、prominence、选项枚举）的 JSON Schema 供任意 UI 渲染表单；持久化带 `schema_version`（当前 v8）迁移链 + 黄金夹具 + CI 兼容性门禁，保证老配置永远可加载。
-
-### 3.9 Workspace 与 Agent Server
-
-**Workspace**：SDK 侧抽象（`LocalWorkspace`/`RemoteWorkspace`/`AsyncRemoteWorkspace`）+ openhands-workspace 包的实现（docker/apptainer/agent_sandbox/cloud/remote_api）。RemoteWorkspace 的 git 操作走 `/api/git/changes`、`/api/git/diff`（path 查询参数用斜杠规范化——Windows 兼容）。git 仓库型本地工作空间的对话 worktree 位于 `/tmp/conversation-worktrees/<conversation_id>/<repo_name>`。
-
-**Agent Server**：FastAPI + uvicorn，入口 `agent-server`（`python -m openhands.agent_server`）。默认端口 8000；未配置认证时默认只绑 127.0.0.1，配置 `SESSION_API_KEY` 后才绑 0.0.0.0（绑定守卫防裸奔）。30+ 路由模块覆盖：对话生命周期、事件订阅（WebSocket）、运行/暂停/中断、确认与安全、模型切换、fork/导航/压缩、goals、运行时与凭证、bash 会话、文件、git、工作空间服务与 VSCode 集成、设置与密钥、MCP（含 OAuth）、LLM/Agent/Meta 档案、技能、插件、hooks、子代理、Canvas 扩展、OpenAI 兼容网关、持久化与限额、webhook 与遥测。`--import-modules`/`--extra-python-path` 支持启动时注入自定义工具模块（PyInstaller 二进制同样有效）。`OH_DEFERRED_INIT` 开启 warm-pool 休眠模式（`InitService` 管理 dormant→initializing→ready，未就绪时 `/api/*` 返回 503）。
+回到 3.6 的问题：**LocalWorkspace 的目录限制就靠上面①~④这些软防护**。想要硬隔离两条路：自己写 PreToolUse Hook 校验路径（越界就 deny），或者换 DockerWorkspace 物理隔离（推荐，代码零改动）。
 
 ---
 
@@ -746,7 +878,7 @@ uv run agent-server --host 127.0.0.1 --port 8000 `
 
 #### ① ItineraryTool —— 行程唯一真相源（工作量：小，~200 行）
 
-**为什么必须有**：对话上下文会被 Condenser 压缩，纯靠 LLM 记忆管理"第 2 天下午改去了宽窄巷子"必然出错。参照第 3.4 节工具协议，行程必须外部化为结构化文件。
+**为什么必须有**：对话上下文会被 Condenser 压缩，纯靠 LLM 记忆管理"第 2 天下午改去了宽窄巷子"必然出错。参照第 3.3 节工具协议，行程必须外部化为结构化文件。
 
 ```python
 class ItineraryAction(Action):
@@ -868,7 +1000,7 @@ client tool 的前端执行器（`clientTools.ts`）：WS 收到 `tool_name ∈ 
 
 1. **社交平台抓取的合规性（最大风险）**：小红书/抖音等有严格反爬与用户协议限制。对策：优先 Tavily 搜索 + fetch 公开网页（攻略站、马蜂窝公开游记、景区官网）；BrowserToolSet 只用于无登录墙的公开页面；**产品定位为"聚合公开资料并标注来源"，不绕过登录、不破验证码、不采集用户隐私数据**；渲染进攻略的图片只用可商用来源或纯文字引用+链接。
 2. **实时数据的时效性**：天气/路况是快照。对策：`realtime/` 文件名带抓取时间戳，攻略页面显著标注"数据截至 X 时"；RenderGuideTool 对超过 24h 的快照给 LLM 返回警告，触发重查。
-3. **长对话上下文丢失**：Condenser 压缩可能丢掉早期偏好细节。对策：所有硬信息（预算/忌口/必去清单）在 intake 阶段就 `create_trip` 落库——**外部化记忆永远优先于上下文记忆**（框架设计哲学，见 3.5 节）。
+3. **长对话上下文丢失**：Condenser 压缩可能丢掉早期偏好细节。对策：所有硬信息（预算/忌口/必去清单）在 intake 阶段就 `create_trip` 落库——**外部化记忆永远优先于上下文记忆**（框架设计哲学，见 3.4 节）。
 4. **子代理结果不回流**：web-researcher 的产出必须写文件而不是只留在子对话事件流里（TaskObservation 只带摘要）。对策：子代理定义中强制"结论写入 research/*.md"，主 Agent 的提示词规定"引用前必读文件"。
 5. **成本失控**：浏览器 + 多子代理 + 渲染迭代很烧 token。对策：每攻略设 `max_budget_per_run`；检索类子代理路由到便宜模型（RouterLLM 或子代理 frontmatter 里 `model: <profile>`）；`ConversationStats` 在前端展示实时花费。
 
