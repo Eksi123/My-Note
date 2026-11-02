@@ -308,16 +308,16 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \
 
 固定脚本不叫自动化，能**按情况做判断**才叫。语法是 `${{ <上下文>.<字段> }}`：
 
-| 上下文             | 内容                                                     |
-| ------------------ | -------------------------------------------------------- |
-| `github`         | 事件全部信息：`ref`、`event_name`、`actor`、`sha`、`run_id` |
-| `secrets`        | 加密的敏感信息                                            |
-| `vars`           | 仓库/环境级非敏感配置变量                                  |
-| `env`            | 环境变量                                                  |
-| `jobs.<id>`      | 其他 Job 的输出（需先 `needs`）                          |
-| `steps.<id>`     | 同 Job 内前面 Step 的输出与结论                           |
-| `matrix`         | 矩阵参数                                                  |
-| `inputs`         | 手动触发/复用工作流传入的参数                             |
+| 上下文          | 内容                                               |
+| ------------ | ------------------------------------------------ |
+| `github`     | 事件全部信息：`ref`、`event_name`、`actor`、`sha`、`run_id` |
+| `secrets`    | 加密的敏感信息                                          |
+| `vars`       | 仓库/环境级非敏感配置变量                                    |
+| `env`        | 环境变量                                             |
+| `jobs.<id>`  | 其他 Job 的输出（需先 `needs`）                           |
+| `steps.<id>` | 同 Job 内前面 Step 的输出与结论                            |
+| `matrix`     | 矩阵参数                                             |
+| `inputs`     | 手动触发/复用工作流传入的参数                                  |
 
 ```yaml
 if: github.ref == 'refs/heads/main'                  # 只有 main 才执行
