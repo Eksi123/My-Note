@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "机器学习_数据_算法/统计学核心知识汇总.md",
+                "file": "关于编程这一块/编程与应用开发核心知识汇总.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "机器学习_数据_算法/统计学核心知识汇总.md",
+                "file": "关于编程这一块/编程与应用开发核心知识汇总.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "机器学习_数据_算法/统计学核心知识汇总.md",
+                "file": "关于编程这一块/编程与应用开发核心知识汇总.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "机器学习_数据_算法/统计学核心知识汇总.md"
+                "file": "关于编程这一块/编程与应用开发核心知识汇总.md"
               }
             }
           }
@@ -148,11 +148,11 @@
   },
   "active": "ef22d3398390cc26",
   "lastOpenFiles": [
+    "机器学习_数据_算法/统计学核心知识汇总.md",
     "关于编程这一块/AI写文/程序产品的几种应用形态.md",
     "为人处世警言.md",
     "关于编程这一块/AI写文/Github自动化工具.md",
     "关于编程这一块/AI写文/主流编程语言的编译执行与环境管理.md",
-    "机器学习_数据_算法/统计学核心知识汇总.md",
     "Linux命令汇总.md",
     "创建自己的网站和应用/AI写文/gateway-demo/mini_gateway.py",
     "创建自己的网站和应用/AI写文/gateway-demo/user_service.py",
