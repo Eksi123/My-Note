@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "b50deab53b418271",
+        "id": "8484372b78b23a66",
         "type": "tabs",
         "children": [
           {
-            "id": "785f9ed517ed6392",
+            "id": "029297adcbdc7d00",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -69,8 +69,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "709eeb22fa8c7184",
@@ -147,8 +146,13 @@
       "command-palette:打开命令面板": false
     }
   },
-  "active": "5b0170beae14db93",
+  "active": "029297adcbdc7d00",
   "lastOpenFiles": [
+    "商业与产品/主流商业模式和产品类型介绍.md",
+    "商业与产品/程序产品的几种应用形态.md",
+    "YQ业务相关知识/测试汇总/AI Agent怎么测.md",
+    "商业与产品",
+    "关于编程这一块/编程与应用开发核心知识汇总.md",
     "生活随笔小记/我喜欢的音乐集.md",
     "简历及面试准备.md",
     "其他文件/公考全面扫盲PPT-2024.pptx",
@@ -157,11 +161,9 @@
     "计算机程序常用指令大全.md",
     "修身养性警言.md",
     "机器学习_数据_算法/统计学核心知识汇总.md",
-    "关于编程这一块/编程与应用开发核心知识汇总.md",
     "python虚拟环境和三方库管理.md",
     "未命名 1.base",
     "未命名.base",
-    "关于编程这一块/AI写文/程序产品的几种应用形态.md",
     "关于编程这一块/AI写文/Github自动化工具.md",
     "关于编程这一块/AI写文/主流编程语言的编译执行与环境管理.md",
     "机器学习_数据_算法/数学-概率论与统计学知识汇总.md",
@@ -172,7 +174,6 @@
     "创建自己的网站和应用/AI写文/gateway-demo",
     "创建自己的网站和应用/AI写文/gateway-demo/demo_output.txt",
     "创建自己的网站和应用/AI写文/gateway-demo/__pycache__/user_service.cpython-38.pyc",
-    "创建自己的网站和应用/AI写文/gateway-demo/__pycache__/mini_gateway.cpython-38.pyc",
     "关于编程这一块/AI写文/计算机是如何组成的.md",
     "AI技术及应用/AI写文/Skill-creator技能手册介绍.md",
     "AI技术及应用/AI写文/QwenCode智能体系统文件介绍.md",
@@ -182,8 +183,6 @@
     "AI技术及应用/AI写文/DeepSeek Harness架构逻辑与开发手册.md",
     "AI技术及应用/如何搭建自己的大模型助手.md",
     "AI技术及应用/用AI Agent写小说复盘.md",
-    "AI技术及应用/关于大模型的思考.md",
-    "AI技术及应用/大模型微调实战.md",
-    "AI技术及应用/EmbRAG和GrepRAG技术对比.md"
+    "AI技术及应用/关于大模型的思考.md"
   ]
 }

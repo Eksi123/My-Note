@@ -1,5 +1,5 @@
 ---
-date: 2026-10-13
+date: 2026-11-11
 ---
 
 参考链接：[如何测试一个 Agent？从效果评测到 Trace 观测 · 测试之家](https://testerhome.com/topics/44544)
@@ -10,3 +10,6 @@ date: 2026-10-13
 	[AI 赋能测试实践 08：当 51 万行源码裸奔，我们该如何给最强 AI 智能体做测试（下） · 测试之家](https://testerhome.com/topics/44036)
 参考链接：[Agent 测试详解 | CodeDocs](https://wieszheng.github.io/ai/testing/agent-testing)
 参考链接：[Agent 沙箱测试科普 · 测试之家](https://testerhome.com/articles/44829)
+
+
+AI Agent产品经过了三年的野蛮生长，现在基本达到了一个
