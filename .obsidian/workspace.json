@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "关于编程这一块/编程与应用开发核心知识汇总.md",
+                "file": "商业与经济/生活中的经济学.md",
                 "mode": "source",
                 "source": false
               }
@@ -85,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "关于编程这一块/编程与应用开发核心知识汇总.md",
+                "file": "商业与经济/生活中的经济学.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -102,7 +102,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "关于编程这一块/编程与应用开发核心知识汇总.md",
+                "file": "商业与经济/生活中的经济学.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -125,7 +125,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "关于编程这一块/编程与应用开发核心知识汇总.md"
+                "file": "商业与经济/生活中的经济学.md"
               }
             }
           }
@@ -148,11 +148,16 @@
   },
   "active": "029297adcbdc7d00",
   "lastOpenFiles": [
+    "关于编程这一块/编程与应用开发核心知识汇总.md",
+    "商业与经济/经济与生活.md",
+    "商业与经济/生活中的经济学.md",
+    "商业与经济/主流商业模式和产品类型介绍.md",
+    "商业与经济/程序产品的几种应用形态.md",
+    "商业与经济",
     "商业与产品/主流商业模式和产品类型介绍.md",
     "商业与产品/程序产品的几种应用形态.md",
     "YQ业务相关知识/测试汇总/AI Agent怎么测.md",
     "商业与产品",
-    "关于编程这一块/编程与应用开发核心知识汇总.md",
     "生活随笔小记/我喜欢的音乐集.md",
     "简历及面试准备.md",
     "其他文件/公考全面扫盲PPT-2024.pptx",
@@ -173,16 +178,11 @@
     "创建自己的网站和应用/AI写文/gateway-demo/demo_client.py",
     "创建自己的网站和应用/AI写文/gateway-demo",
     "创建自己的网站和应用/AI写文/gateway-demo/demo_output.txt",
-    "创建自己的网站和应用/AI写文/gateway-demo/__pycache__/user_service.cpython-38.pyc",
     "关于编程这一块/AI写文/计算机是如何组成的.md",
     "AI技术及应用/AI写文/Skill-creator技能手册介绍.md",
     "AI技术及应用/AI写文/QwenCode智能体系统文件介绍.md",
     "AI技术及应用/AI写文/Pi-Agent设计框架与理念.md",
     "AI技术及应用/AI写文/OpenHarness-项目介绍.md",
-    "AI技术及应用/AI写文/Claude Code CLI和Claude Agent SDK.md",
-    "AI技术及应用/AI写文/DeepSeek Harness架构逻辑与开发手册.md",
-    "AI技术及应用/如何搭建自己的大模型助手.md",
-    "AI技术及应用/用AI Agent写小说复盘.md",
-    "AI技术及应用/关于大模型的思考.md"
+    "AI技术及应用/AI写文/Claude Code CLI和Claude Agent SDK.md"
   ]
 }
